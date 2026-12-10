@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>aac4me</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="aac4me: core-word communication boards with your own pictures and recorded voices.">
+<script src="scope.js?v=aac4me1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<script src="config.js?v=aac4me1"></script>
+<script src="hubs/shared/vsset.js?v=aac4me1"></script>
+<script src="pics.js?v=aac4me1"></script>
+<script src="hubs/shared/themes.js?v=aac4me1"></script>
+<style>
+:root{--ink:#1d1626;--mute:#6b6478;--line:#e4dcef;--soft:#f6f1fb;--acc:#ffcf3f}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:600 14px Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff8ec,#f3ecfb)}
+button{font:inherit;cursor:pointer;color:inherit}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14px;height:calc(100% - 58px)}
+.embed .app{padding:0}.view .app{height:100%}
+.talk{display:flex;flex-direction:column;gap:8px;min-height:0;height:100%}
+/* message bar */
+.msg{display:flex;gap:6px;align-items:stretch;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);padding:6px;min-height:84px}
+.strip{flex:1;display:flex;gap:4px;align-items:center;overflow-x:auto;cursor:pointer;padding:0 4px;border-radius:10px}
+.strip:hover{background:#fffbe6}
+.strip .w{display:flex;flex-direction:column;align-items:center;min-width:54px;font-weight:900;font-size:13px}
+.strip .w .tdpic{width:40px;height:40px}.strip .w .tdpic-emoji{font-size:30px}
+.strip .ph{color:var(--mute);font-weight:800}
+.mb{border:2px solid var(--ink);background:#fff;border-radius:12px;font-weight:900;min-width:64px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.mb b{font-size:22px;line-height:1}.mb.spk{background:#58c96b;color:#fff;min-width:80px}.mb:active{transform:scale(.96)}
+/* grid */
+.gridwrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.crumb{display:flex;align-items:center;gap:8px;font:700 16px Fredoka,Nunito,sans-serif;min-height:30px}
+.crumb button{border:2px solid var(--ink);background:var(--acc);border-radius:10px;padding:4px 12px;font-weight:900}
+.grid{flex:1;display:grid;gap:6px;min-height:0}
+.key{position:relative;border:3px solid var(--kc,#ccc);background:var(--kb,#fff);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;min-height:0;overflow:hidden;font-weight:900;user-select:none;-webkit-user-select:none;touch-action:manipulation;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.key .tdpic{width:min(64px,70%);height:min(64px,55%);max-height:60%;object-fit:contain}.key .tdpic-emoji{font-size:clamp(18px,4.2vmin,46px)}
+.key span.wd{font-size:clamp(11px,1.9vmin,19px);line-height:1.05;text-align:center}
+.key.fold::after{content:"";position:absolute;top:0;right:0;border-width:0 18px 18px 0;border-style:solid;border-color:transparent var(--kc,#999) transparent transparent}
+.key.empty{background:transparent;border:2px dashed rgba(0,0,0,.08);box-shadow:none}
+.key.hid{visibility:hidden}
+.key.press{transform:scale(.94);filter:brightness(.92)}
+.build .key{cursor:pointer}.build .key.sel{outline:4px solid #1d1626;outline-offset:2px}
+.build .key.hidlvl{opacity:.35}
+.build .key.empty{border-color:#c9bfd8;color:var(--mute)}
+.side{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:0 3px 0 var(--ink);padding:12px;overflow:auto;max-height:100%}
+.side h3{font:700 16px Fredoka,Nunito,sans-serif;margin:14px 0 6px}.side h3:first-child{margin-top:0}
+.note{color:var(--mute);font-size:12.5px;margin:2px 0 6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:6px 11px;font-weight:900;box-shadow:0 2px 0 var(--ink)}
+.btn.sm{padding:4px 9px;font-size:13px}.btn.y{background:var(--acc)}.btn[aria-pressed=true]{background:var(--acc)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px}
+.cats button{border:3px solid var(--kc);background:var(--kb);border-radius:10px;padding:5px;font-weight:900;font-size:12px;text-align:left}
+.cats button[aria-pressed=true]{outline:3px solid var(--ink)}
+input[type=text],select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 8px;width:100%}
+label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13px;margin-bottom:6px}
+.chk{display:flex;gap:6px;align-items:center;font-weight:800}
+.key .mic{display:none;position:absolute;top:3px;left:5px;font-size:13px}.build .key .mic{display:block}
+.recbox{border:2px solid var(--line);border-radius:12px;padding:8px;margin-top:8px;background:var(--soft)}
+.btn.rec{background:#e2453c;color:#fff;animation:recp 1s infinite}@keyframes recp{50%{opacity:.7}}
+.picbtn{width:72px;height:72px;border:2px dashed var(--ink);border-radius:12px;background:#fff;display:grid;place-items:center}
+.picbtn .tdpic{width:56px;height:56px}.picbtn .tdpic-emoji{font-size:40px}
+.kbd{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.kbd button{border:2px solid #c9bfd8;background:#fff;border-radius:10px;font:900 20px Nunito,sans-serif;padding:8px 0}
+.lvl{display:flex;gap:4px}.lvl button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 10px;font-weight:900}.lvl button[aria-pressed=true]{background:var(--acc)}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}
+ .pp{page-break-after:always;padding:6mm}.pp h2{font:700 18pt Fredoka,Nunito,sans-serif;margin:0 0 4mm}
+ .pg{display:grid;gap:2mm}.pk{border:1.2mm solid var(--kc);background:var(--kb);border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5mm;font:900 11pt Nunito,sans-serif;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pk .tdpic{width:16mm;height:16mm;object-fit:contain}.pk .tdpic-emoji{font-size:30pt}.pk.e{border:none;background:none}}
+.view .side{display:none}
+@media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.talk{min-height:80vh}}
+</style>
+</head>
+<body>
+<div class="app">
+ <section class="talk" id="talk">
+  <div class="msg"><div class="strip" id="strip" title="Tap to say it all" role="button" aria-label="Message. Tap to speak."></div>
+   <button class="mb spk" id="spk"><b>🔊</b>Speak</button><button class="mb" id="kbBtn"><b>⌨️</b>ABC</button><button class="mb" id="del"><b>⌫</b>Back</button><button class="mb" id="clr"><b>🗑️</b>Clear</button></div>
+  <div class="gridwrap"><div class="crumb" id="crumb"></div><div class="grid" id="grid"></div></div>
+ </section>
+ <aside class="side" id="side"></aside>
+</div>
+<div id="printArea"></div>
+<script src="hubs/shared/sensory.js?v=aac4me1"></script>
+<script src="hubs/shared/lock.js?v=aac4me1"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
+if(q.get("embed"))document.body.classList.add("embed");if(q.get("view"))document.body.classList.add("view");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PIC=(p,cls)=>window.TDPics?TDPics.html(p,cls||"tdpic"):`<span class="tdpic tdpic-emoji">${esc(p||"")}</span>`;
+const FARM=window.VS&&VS.pack&&VS.pack()==="farm";
+
+/* ---------- color by kind of word (a modified Fitzgerald key) ---------- */
+const CAT={pron:["People & pronouns","#f2c200","#fff6c9"],verb:["Actions","#2bb673","#dff7e8"],noun:["Things","#ff9f43","#ffe9d3"],desc:["Describing","#4d96ff","#e1ecff"],
+ prep:["Little words","#9b6fd1","#efe6fb"],q:["Questions","#e85d9b","#fde3ef"],neg:["No / not","#e2453c","#fde0dd"],soc:["Social","#ff7eb6","#ffe6f1"],misc:["Other","#8a929c","#f2f3f5"],fold:["Folder","#5a4a6e","#ece6f5"]};
+/* k: word, p: picture, c: kind, l: level (1 shows first), f: folder page id */
+const K=(w,p,c,l,f)=>({w,p,c,l:l||1,f:f||""});
+function corePage(){const farm=FARM;return[
+ K("I","🙋","pron",1),K("you","👉","pron",2),K("want","🤲","verb",1),K("like","👍","verb",2),K("go","🟢","verb",1),K("stop","✋","verb",1),K("more","➕","misc",1),K("all done","✅","soc",1),
+ K("it","📦","pron",2),K("that","👇","pron",3),K("get","🫴","verb",2),K("make","🛠️","verb",3),K("help","🆘","verb",1),K("look","👀","verb",2),K("not","🚫","neg",2),K("yes","👍","soc",1),
+ K("my","🫵","pron",3),K("eat","🍽️","fold",1,"eat"),K("drink","🥤","fold",1,"drink"),K(farm?"do":"play",farm?"🧑‍🌾":"🧸","fold",1,"play"),K("open","📖","verb",2),K("turn","🔄","verb",3),K("put","📥","verb",3),K("no","👎","neg",1),
+ K("in","📥","prep",3),K("on","🔛","prep",3),K("up","⬆️","prep",2),K("down","⬇️","prep",2),K("big","🐘","desc",3),K("little","🐭","desc",3),K("feel","😊","fold",2,"feel"),K("please","🙏","soc",2),
+ K("what","❓","q",2),K("where","🗺️","q",3),K("who","🧑","q",3),K("people","👥","fold",3,"people"),K("places","🏠","fold",2,"places"),K("hurt","🤕","fold",2,"body"),K(farm?"farm":"school",farm?"🚜":"🏫","fold",3,"spot"),K("thank you","💐","soc",2)]}
+const N=(list,c)=>list.map(([w,p])=>K(w,p,c||"noun",1));
+function folders(){const farm=FARM;return{
+ eat:N([["apple","🍎"],["banana","🍌"],["sandwich","🥪"],["pizza","🍕"],["crackers","🍘"],["chips","🥔"],["cookie","🍪"],["yogurt","🥣"],["cheese","🧀"],["carrots","🥕"],["eggs","🍳"],["chicken","🍗"],["pasta","🍝"],["soup","🍲"],["snack","🍿"],["hungry","😋"]]),
+ drink:N([["water","💧"],["milk","🥛"],["juice","🧃"],["coffee","☕"],["tea","🍵"],["soda","🥤"],["hot","🔥"],["cold","🧊"],["thirsty","👅"],["cup","🥤"]]),
+ play:farm?N([["chickens","🐔"],["eggs","🥚"],["goats","🐐"],["feed","🌾"],["water","🚿"],["garden","🌱"],["weed","🌿"],["harvest","🥕"],["clean","🧹"],["tools","🧰"],["gloves","🧤"],["boots","🥾"],["tractor","🚜"],["break","☕"],["lunch","🥪"],["done","✅"]],"verb")
+  :N([["ball","⚽"],["blocks","🧱"],["music","🎵"],["puzzle","🧩"],["iPad","📱"],["bubbles","🫧"],["swing","🛝"],["book","📖"],["color","🖍️"],["game","🎲"],["cars","🚗"],["dolls","🪆"],["outside","🌳"],["dance","💃"],["tickle","🤗"],["break","🧸"]]),
+ feel:N([["happy","😀"],["sad","😢"],["mad","😠"],["scared","😨"],["tired","😴"],["sick","🤒"],["calm","😌"],["excited","🤩"],["worried","😟"],["frustrated","😤"],["silly","🤪"],["proud","💪"],["bored","🥱"],["hurt","🤕"],["hungry","😋"],["okay","🙂"]],"desc"),
+ people:N([["me","🙋"],["you","👉"],["mom","👩"],["dad","👨"],[farm?"staff":"teacher",farm?"🧑‍🌾":"🧑‍🏫"],["friend","🧑‍🤝‍🧑"],["nurse","🧑‍⚕️"],["family","👪"],["brother","👦"],["sister","👧"],["boss","🧑‍💼"],["everyone","👥"]],"pron"),
+ places:N([["home","🏠"],["bathroom","🚻"],["outside","🌳"],[farm?"barn":"classroom",farm?"🛖":"🏫"],["kitchen","🍳"],["store","🛒"],[farm?"van":"bus",farm?"🚐":"🚌"],["garden","🌱"],["nurse","🏥"],["quiet room","🛋️"],["car","🚗"],["park","🏞️"]]),
+ body:N([["head","🗣️"],["tummy","🤰"],["hand","✋"],["foot","🦶"],["mouth","👄"],["ear","👂"],["eye","👁️"],["back","🧍"],["tooth","🦷"],["knee","🦵"],["hurts","🤕"],["itchy","🐜"]]),
+ spot:farm?N([["chickens","🐔"],["goats","🐐"],["cows","🐄"],["pigs","🐖"],["horses","🐴"],["hay","🌾"],["eggs","🥚"],["garden","🌱"],["barn","🛖"],["tractor","🚜"],["bucket","🪣"],["shovel","🪏"],["wash","🧼"],["sweep","🧹"],["break","☕"],["clock in","🕘"]])
+  :N([["read","📖"],["write","✏️"],["math","🔢"],["computer","💻"],["recess","🛝"],["lunch","🍱"],["art","🎨"],["music","🎵"],["gym","🏃"],["line up","🚶"],["bathroom","🚻"],["break","🧸"],["homework","📝"],["bus","🚌"],["friends","🧑‍🤝‍🧑"],["done","✅"]])}}
+function fit(list,n){const a=list.slice(0,n);while(a.length<n)a.push(null);return a}
+function mkBoard(name,desc,cols,rows,page,folds,level){const n=cols*rows,pages={core:fit(page,n)};for(const k in (folds||{}))pages[k]=fit(folds[k],n);return{name,desc,cols,rows,level:level||3,pages}}
+const PRESETS={
+ core40:mkBoard("Core 40","Same spots every time. Levels add words",8,5,corePage(),folders(),1),
+ first12:mkBoard("First words","12 big buttons to start",4,3,[K("want","🤲","verb"),K("more","➕","misc"),K("all done","✅","soc"),K("help","🆘","verb"),K("yes","👍","soc"),K("no","👎","neg"),K("stop","✋","verb"),K("go","🟢","verb"),K("eat","🍽️","verb"),K("drink","🥤","verb"),K(FARM?"break":"play",FARM?"☕":"🧸","verb"),K("bathroom","🚻","noun")]),
+ feelings:mkBoard("Feelings check-in","I feel… and what I need",4,4,[K("I feel","🙋","pron"),K("happy","😀","desc"),K("sad","😢","desc"),K("mad","😠","desc"),K("I need","🤲","verb"),K("scared","😨","desc"),K("tired","😴","desc"),K("sick","🤒","desc"),K("break","🛋️","noun"),K("calm","😌","desc"),K("worried","😟","desc"),K("hurt","🤕","desc"),K("hug","🤗","noun"),K("help","🆘","verb"),K("quiet","🤫","desc"),K("okay","🙂","desc")]),
+ snack:mkBoard("Snack time","Ask for food and drinks",5,3,[K("I want","🤲","verb"),K("more","➕","misc"),K("all done","✅","soc"),K("please","🙏","soc"),K("thank you","💐","soc"),K("cracker","🍘","noun"),K("apple","🍎","noun"),K("cheese","🧀","noun"),K("cookie","🍪","noun"),K("pretzel","🥨","noun"),K("water","💧","noun"),K("milk","🥛","noun"),K("juice","🧃","noun"),K("help","🆘","verb"),K("yucky","🤢","desc")]),
+ daily:mkBoard("Daily living","Bathroom, dressing and care",6,4,[K("I need","🤲","verb"),K("help","🆘","verb"),K("bathroom","🚻","noun"),K("wash hands","🧼","verb"),K("brush teeth","🪥","verb"),K("shower","🚿","verb"),K("all done","✅","soc"),K("wait","⏳","verb"),K("get dressed","👕","verb"),K("shoes","👟","noun"),K("coat","🧥","noun"),K("towel","🧻","noun"),K("yes","👍","soc"),K("no","👎","neg"),K("hot","🔥","desc"),K("cold","🧊","desc"),K("hurt","🤕","desc"),K("tired","😴","desc"),K("eat","🍽️","verb"),K("drink","🥤","verb"),K("medicine","💊","noun"),K("nurse","🧑‍⚕️","pron"),K("break","🛋️","noun"),K("go","🟢","verb")]),
+ farmcrew:mkBoard("Farm crew","Talk about farm jobs",6,4,[K("I","🙋","pron"),K("need","🤲","verb"),K("help","🆘","verb"),K("done","✅","soc"),K("break","☕","noun"),K("water","💧","noun"),K("feed","🌾","verb"),K("clean","🧹","verb"),K("collect","🧺","verb"),K("plant","🌱","verb"),K("carry","📦","verb"),K("more","➕","misc"),K("chickens","🐔","noun"),K("eggs","🥚","noun"),K("goats","🐐","noun"),K("garden","🥕","noun"),K("tools","🧰","noun"),K("gloves","🧤","noun"),K("yes","👍","soc"),K("no","👎","neg"),K("where","🗺️","q"),K("finished","🏁","soc"),K("cold","🧊","desc"),K("hot","🔥","desc")]),
+ yesno:mkBoard("Yes / No","Two big buttons",2,1,[K("yes","👍","soc"),K("no","👎","neg")])};
+if(window.VS&&VS.holiday&&VS.holiday())PRESETS.holiday=mkBoard("Holidays","Talk about the holidays",6,4,[K("I","🙋","pron"),K("want","🤲","verb"),K("open","📖","verb"),K("more","➕","misc"),K("all done","✅","soc"),K("yes","👍","soc"),
+ K("present","🎁","noun"),K("tree","🎄","noun"),K("Santa","🎅","pron"),K("snow","❄️","noun"),K("cookie","🍪","noun"),K("no","👎","neg"),
+ K("make","🛠️","verb"),K("sing","🎶","verb"),K("bake","🔥","verb"),K("cocoa","☕","noun"),K("lights","💡","noun"),K("help","🆘","verb"),
+ K("happy","😀","desc"),K("excited","🤩","desc"),K("thank you","💐","soc"),K("family","👪","pron"),K("Happy holidays","🌟","soc"),K("my turn","🙋","soc")]);
+let B=JSON.parse(JSON.stringify(PRESETS.core40)),page="core",msg=[],build=false,selI=-1;
+let OPT={speakEach:true,autoHome:true,rate:1,voice:""};
+try{OPT=Object.assign(OPT,JSON.parse(localStorage.getItem("vs:aacOpt")||"{}"))}catch(e){}
+try{const h=location.hash.match(/c=([^&]+)/);if(h)B=JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){}
+try{if(!location.hash&&localStorage.getItem("vs:aacNow"))B=JSON.parse(localStorage.getItem("vs:aacNow"))}catch(e){}
+const save=()=>{try{localStorage.setItem("vs:aacNow",JSON.stringify(B))}catch(e){}};
+const saveOpt=()=>{try{localStorage.setItem("vs:aacOpt",JSON.stringify(OPT))}catch(e){}};
+
+/* ---------- speech ---------- */
+let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=()=>{loadV();if(build)side()}}catch(e){}
+/* voices read a lone capital letter as a letter ("capital I"), so speak those as words */
+const SPOKEN={"i":"eye","a":"uh"};
+function speakable(t){t=String(t||"").trim();if(/^[A-Za-z]$/.test(t))return SPOKEN[t.toLowerCase()]||t.toLowerCase();return t.replace(/^I\b/,"I").replace(/\bI\b(?=\s*$)/,"eye")}
+function say(t){stopAll();sayTTS(t)}
+function sayTTS(t){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(speakable(t));u.rate=OPT.rate||1;const v=VOICES.find(v=>v.name===OPT.voice);if(v)u.voice=v;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,Math.max(3000,String(t).length*250))}catch(e){res()}})}
+
+/* ---------- 🎙️ recorded voices: kept on this device (IndexedDB), a button keeps only the recording's id (k.r) ---------- */
+const VDB=new Promise(res=>{try{const r=indexedDB.open("vs-aac-voice",1);r.onupgradeneeded=()=>r.result.createObjectStore("rec");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+async function vput(id,blob){const db=await VDB;if(!db)throw new Error("no db");const buf=await blob.arrayBuffer();return new Promise((res,rej)=>{const tx=db.transaction("rec","readwrite");tx.objectStore("rec").put({type:blob.type,buf},id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function vget(id){const db=await VDB;if(!db)return null;return new Promise(res=>{try{const r=db.transaction("rec").objectStore("rec").get(id);r.onsuccess=()=>{const v=r.result;res(v?new Blob([v.buf],{type:v.type||"audio/webm"}):null)};r.onerror=()=>res(null)}catch(e){res(null)}})}
+const RECURL=new Map(),AUD=new Audio();AUD.preload="auto";let TOKEN=0;
+async function preloadRecs(){const ids=new Set();for(const id in B.pages)(B.pages[id]||[]).forEach(k=>k&&k.r&&ids.add(k.r));
+ for(const id of ids){if(RECURL.has(id))continue;const b=await vget(id);if(b)RECURL.set(id,URL.createObjectURL(b))}drawGrid()}
+function stopAll(){TOKEN++;try{speechSynthesis.cancel()}catch(e){}try{AUD.pause()}catch(e){}}
+function playRec(id){const u=RECURL.get(id);if(!u)return Promise.resolve(false);
+ return new Promise(res=>{AUD.onended=()=>res(true);AUD.onerror=()=>res(false);AUD.src=u;try{AUD.currentTime=0}catch(e){}const p=AUD.play();if(p&&p.catch)p.catch(()=>res(false))})}
+/* plays my recording if the button has one, otherwise the computer voice */
+async function speakIt(it,t){if(it.r&&RECURL.has(it.r)){const ok=await playRec(it.r);if(ok||t!==TOKEN)return}if(t!==TOKEN)return;await sayTTS(it.say||it.w)}
+function speakOne(it){stopAll();return speakIt(it,TOKEN)}
+async function speakMsg(){if(!msg.length)return;stopAll();const t=TOKEN;
+ if(!msg.some(m=>m.r&&RECURL.has(m.r))){await sayTTS(msg.map(m=>m.w).join(" "));return}
+ for(const m of msg){if(t!==TOKEN)return;await speakIt(m,t)}}
+
+/* ---------- drawing the board ---------- */
+const keyStyle=c=>{const k=CAT[c]||CAT.misc;return `--kc:${k[1]};--kb:${k[2]}`};
+function drawGrid(){const g=$("#grid"),P=B.pages[page]||[];g.style.gridTemplateColumns=`repeat(${B.cols},1fr)`;g.style.gridTemplateRows=`repeat(${B.rows},1fr)`;
+ g.innerHTML=P.map((k,i)=>{if(!k)return `<div class="key empty" data-i="${i}">${build?"＋":""}</div>`;const lvlHide=(k.l||1)>(B.level||3);
+  if(lvlHide&&!build)return `<div class="key hid" data-i="${i}"></div>`;
+  return `<button class="key ${k.f?"fold":""} ${build&&i===selI?"sel":""} ${lvlHide?"hidlvl":""}" data-i="${i}" style="${keyStyle(k.f&&k.c!=="fold"?k.c:k.c)}" aria-label="${esc(k.w)}${k.f?" (more words)":""}">${k.r&&RECURL.has(k.r)?`<span class="mic" title="Says it in your recorded voice">🎙️</span>`:""}${PIC(k.p)}<span class="wd">${esc(k.w)}</span></button>`}).join("");
+ $("#crumb").innerHTML=page==="core"?(build?`<span>Main board</span>`:""):`<button id="home">⬅ Back</button><span>${esc(folderName(page))}</span>`;
+ const h=$("#home");if(h)h.onclick=()=>{page="core";selI=-1;drawGrid();if(build)side()}}
+function folderName(id){const k=(B.pages.core||[]).find(k=>k&&k.f===id);return k?k.w:id}
+function drawStrip(){$("#strip").innerHTML=msg.length?msg.map(k=>`<span class="w">${k.p?PIC(k.p):""}<span>${esc(k.w)}</span></span>`).join(""):`<span class="ph">Tap words to build a message. Tap here to say it.</span>`}
+$("#grid").addEventListener("pointerdown",e=>{const el=e.target.closest(".key");if(!el||el.classList.contains("hid"))return;el.classList.add("press");setTimeout(()=>el.classList.remove("press"),140)});
+$("#grid").addEventListener("click",e=>{const el=e.target.closest(".key");if(!el)return;const i=+el.dataset.i,P=B.pages[page],k=P[i];
+ if(build){selI=i;if(!k){P[i]=K("new word","⭐","misc",1);save()}drawGrid();side();return}
+ if(!k||(k.l||1)>(B.level||3))return;
+ if(k.f){if(!B.pages[k.f])B.pages[k.f]=fit([],B.cols*B.rows);page=k.f;if(OPT.speakEach)speakOne(k);drawGrid();return}
+ msg.push({w:k.say||k.w,p:k.p,r:k.r||""});drawStrip();if(OPT.speakEach)speakOne(k);if(page!=="core"&&OPT.autoHome){page="core";drawGrid()}});
+$("#strip").onclick=()=>speakMsg();
+$("#spk").onclick=()=>speakMsg();
+$("#del").onclick=()=>{msg.pop();drawStrip()};
+$("#clr").onclick=()=>{msg=[];drawStrip()};
+/* ⌨️ spell a word */
+$("#kbBtn").onclick=()=>{let w="";const box=document.createElement("div");box.style.cssText="position:fixed;inset:0;background:rgba(29,22,38,.45);display:grid;place-items:center;z-index:50";
+ box.innerHTML=`<div style="background:#fff;border:2px solid #1d1626;border-radius:18px;padding:14px;width:min(720px,94vw)"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font:700 18px Fredoka,Nunito">⌨️ Spell it</b><button class="btn sm" data-x>✕ Close</button></div>
+  <div id="kw" style="font:900 32px Nunito;min-height:48px;border:2px solid #e4dcef;border-radius:12px;padding:4px 10px;margin-bottom:8px"></div>
+  <div class="kbd">${"QWERTYUIOPASDFGHJKL'ZXCVBNM.?!".split("").map(c=>`<button data-k="${c}">${c}</button>`).join("")}</div>
+  <div class="row" style="margin-top:8px"><button class="btn" data-k=" " style="flex:1">space</button><button class="btn" data-bk>⌫</button><button class="btn" data-say>🔊 Say</button><button class="btn y" data-add>＋ Add to message</button></div></div>`;
+ document.body.appendChild(box);const up=()=>box.querySelector("#kw").textContent=w;
+ box.onclick=e=>{const b=e.target.closest("button");if(!b&&e.target===box){box.remove();return}if(!b)return;if(b.dataset.x!==undefined){box.remove();return}
+  if(b.dataset.k!==undefined){w+=b.dataset.k.toLowerCase();up()}if(b.dataset.bk!==undefined){w=w.slice(0,-1);up()}if(b.dataset.say!==undefined&&w)say(w);
+  if(b.dataset.add!==undefined&&w.trim()){msg.push({w:w.trim(),p:"🔤"});drawStrip();if(OPT.speakEach)say(w);box.remove()}}};
+
+/* ---------- 🛠️ Build ---------- */
+const SIZES=[[2,1],[3,2],[4,3],[5,3],[4,4],[6,4],[8,5],[10,6]];
+function resize(c,r){const old=B;for(const id in B.pages){const P=B.pages[id],np=new Array(c*r).fill(null);P.forEach((k,i)=>{const x=i%old.cols,y=Math.floor(i/old.cols);if(k&&x<c&&y<r)np[y*c+x]=k});B.pages[id]=np}B.cols=c;B.rows=r;selI=-1}
+function side(){const P=B.pages[page]||[],k=P[selI];
+ const ed=k?`<h3>✏️ This button</h3><div class="row" style="align-items:flex-start"><button class="picbtn" id="kpic" aria-label="Change picture">${PIC(k.p)}</button><div style="flex:1"><label class="f">Word<input type="text" id="kw" value="${esc(k.w)}" maxlength="30"></label><label class="f">Says (if different)<input type="text" id="ks" value="${esc(k.say||"")}" maxlength="80" placeholder="${esc(k.w)}"></label></div></div>
+  <div class="row" style="margin-top:2px"><button class="btn sm" id="kfind">🔎 Find a picture</button><label class="btn sm" style="display:inline-flex;align-items:center">📷 My photo<input type="file" accept="image/*" hidden id="kph"></label>${k.p?`<button class="btn sm" id="knop">No picture</button>`:""}</div>
+  <p class="note" id="kphm" role="status">Take a photo or pick one from your phone or computer. It's made small and kept on this device.</p>
+  <div class="recbox" id="krec"></div>
+  <div class="note">Kind of word (sets the color)</div><div class="cats">${Object.entries(CAT).filter(([c])=>c!=="fold").map(([c,[n,b,f]])=>`<button data-kc="${c}" style="--kc:${b};--kb:${f}" aria-pressed="${k.c===c}">${esc(n)}</button>`).join("")}</div>
+  ${page==="core"?`<div class="row" style="margin-top:8px"><span class="note" style="margin:0">Shows at level</span><div class="lvl">${[1,2,3].map(l=>`<button data-kl="${l}" aria-pressed="${(k.l||1)===l}">${l}</button>`).join("")}</div></div>
+  <label class="chk" style="margin-top:8px"><input type="checkbox" id="kf" ${k.f?"checked":""}> Opens a page of more words (a folder)</label>${k.f?`<button class="btn sm" id="kgo" style="margin-top:4px">📂 Edit the "${esc(k.w)}" page</button>`:""}`:""}
+  <div class="row" style="margin-top:10px"><button class="btn sm" id="ksay">🔊 Hear it</button><button class="btn sm" id="kdel">🗑️ Empty this spot</button></div>
+  <p class="note">Tip: keep words in the same spot so hands learn where they are. To change a board, add words in empty spots or turn on a higher level.</p>`
+  :`<h3>✏️ Edit a button</h3><p class="note">Tap any button on the board to change its word, picture or color. Tap an empty ＋ spot to add a word.</p>`;
+ $("#side").innerHTML=ed+`
+ <h3>📏 Level</h3><p class="note">Hidden words keep their spots, so nothing moves when you add more.</p><div class="lvl">${[1,2,3].map(l=>`<button data-lv="${l}" aria-pressed="${(B.level||3)===l}">Level ${l}</button>`).join("")}</div>
+ <h3>🔲 Board size</h3><div class="row">${SIZES.map(([c,r])=>`<button class="btn sm" data-sz="${c}x${r}" aria-pressed="${B.cols===c&&B.rows===r}">${c}×${r}</button>`).join("")}</div>
+ <h3>✨ Pictures</h3><button class="btn sm" id="allSym">🔎 Use picture symbols for every word</button><p class="note">Picture symbols by ARASAAC. Emoji stay for any word without a match.</p>
+ <h3>🔊 Voice</h3><label class="f">Voice<select id="vc"><option value="">Default</option>${VOICES.map(v=>`<option ${OPT.voice===v.name?"selected":""}>${esc(v.name)}</option>`).join("")}</select></label>
+ <div class="row"><span class="note" style="margin:0">Slow</span><input type="range" id="rt" min=".6" max="1.4" step=".1" value="${OPT.rate}" style="flex:1"><span class="note" style="margin:0">Fast</span></div>
+ <label class="chk"><input type="checkbox" id="se" ${OPT.speakEach?"checked":""}> Say each word when tapped</label><label class="chk"><input type="checkbox" id="ah" ${OPT.autoHome?"checked":""}> Go back to the main board after a folder word</label>
+ <h3>🖨️ Print a communication board</h3><div class="row"><button class="btn sm y" id="prOne">This page</button><button class="btn sm" id="prAll">Main board + all folders</button></div>
+ <label class="chk" style="margin-top:6px"><input type="checkbox" id="prLvl" checked> Only print words at this level</label>`;
+ const E=$("#side"),re=()=>{save();drawGrid();side()};
+ if(k){E.querySelector("#kw").oninput=e=>{k.w=e.target.value;save();drawGrid()};E.querySelector("#ks").oninput=e=>{k.say=e.target.value;save()};
+  E.querySelector("#kpic").onclick=E.querySelector("#kfind").onclick=()=>{if(window.TDPics&&TDPics.open)TDPics.open({query:k.w,title:`Picture for "${k.w}"`,onPick:v=>{k.p=v||"";re()}});else{const v=prompt("Emoji or picture link:",k.p);if(v!==null){k.p=v;re()}}};
+  E.querySelector("#kph").onchange=e=>{const f=e.target.files[0];if(!f)return;const m=E.querySelector("#kphm");m.textContent="Making it small…";
+   if(window.TDPics&&TDPics.album)TDPics.album(()=>{if(window.TDAlbum&&TDAlbum.add)TDAlbum.add(f,{from:"Uploaded"}).catch(()=>{})});
+   shrinkPhoto(f).then(u=>{k.p=u;re()}).catch(()=>{m.textContent="That file didn't open as a picture. Try a JPG or PNG."})};
+  const knop=E.querySelector("#knop");if(knop)knop.onclick=()=>{k.p="";re()};
+  recUI(k);
+  E.querySelectorAll("[data-kc]").forEach(b=>b.onclick=()=>{k.c=b.dataset.kc;re()});E.querySelectorAll("[data-kl]").forEach(b=>b.onclick=()=>{k.l=+b.dataset.kl;re()});
+  const kf=E.querySelector("#kf");if(kf)kf.onchange=()=>{if(kf.checked){k.f=k.f||("f"+Date.now().toString(36));if(!B.pages[k.f])B.pages[k.f]=fit([],B.cols*B.rows);k.c="fold"}else{k.f="";if(k.c==="fold")k.c="misc"}re()};
+  const kg=E.querySelector("#kgo");if(kg)kg.onclick=()=>{page=k.f;selI=-1;drawGrid();side()};
+  E.querySelector("#ksay").onclick=()=>speakOne(k);E.querySelector("#kdel").onclick=()=>{P[selI]=null;selI=-1;re()}}
+ E.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{B.level=+b.dataset.lv;re()});
+ E.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>{const [c,r]=b.dataset.sz.split("x").map(Number);resize(c,r);re()});
+ E.querySelector("#allSym").onclick=async e=>{if(!window.TDPics||!TDPics.autoFind)return;const bt=e.target;bt.disabled=true;let n=0;const all=[];for(const id in B.pages)B.pages[id].forEach(k=>k&&all.push(k));
+  for(const k of all){if(TDPics.isImg&&TDPics.isImg(k.p))continue;bt.textContent=`Finding… ${++n} of ${all.length}`;const u=await TDPics.autoFind(k.w);if(u)k.p=u}bt.disabled=false;re()};
+ E.querySelector("#vc").onchange=e=>{OPT.voice=e.target.value;saveOpt();say("Hello")};E.querySelector("#rt").onchange=e=>{OPT.rate=+e.target.value;saveOpt();say("Hello")};
+ E.querySelector("#se").onchange=e=>{OPT.speakEach=e.target.checked;saveOpt()};E.querySelector("#ah").onchange=e=>{OPT.autoHome=e.target.checked;saveOpt()};
+ E.querySelector("#prOne").onclick=()=>printBoards([page]);E.querySelector("#prAll").onclick=()=>printBoards(["core",...Object.keys(B.pages).filter(id=>id!=="core"&&(B.pages.core||[]).some(k=>k&&k.f===id))])}
+/* 📷 make a photo small enough to keep with the board */
+function shrinkPhoto(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+ const s=320,c=document.createElement("canvas"),z=Math.min(1,s/Math.max(im.width,im.height));c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);
+ const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82))};im.src=fr.result};fr.readAsDataURL(f)})}
+/* 🎙️ record my own voice for a button */
+let REC=null;
+function recUI(k){const box=$("#krec");if(!box)return;const has=k.r&&RECURL.has(k.r),can=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+ if(REC&&REC.k===k){box.innerHTML=`<b>🎙️ Recording… say "${esc(k.say||k.w)}"</b><div class="row" style="margin-top:6px"><button class="btn sm rec" id="rstop">⏹️ Stop (${REC.left}s)</button></div>`;box.querySelector("#rstop").onclick=()=>stopRec();return}
+ box.innerHTML=`<b>🎙️ My voice</b>${has?` <span class="note">· this button uses your recording</span>`:""}
+  ${can?`<div class="row" style="margin-top:6px"><button class="btn sm ${has?"":"y"}" id="rgo">🎙️ ${has?"Record again":"Record my voice"}</button>${has?`<button class="btn sm" id="rplay">▶️ Play it</button><button class="btn sm" id="rdel">🗑️ Use the computer voice</button>`:""}</div>
+  <p class="note">Record yourself, a parent, a friend or the student saying it. Tapping the button plays the recording. Up to 10 seconds. Kept on this device only.</p>`
+  :`<p class="note">This browser can't record. Try Chrome or Safari, and open the page in its own tab.</p>`}<p class="note" id="rmsg" role="status"></p>`;
+ const g=box.querySelector("#rgo");if(g)g.onclick=()=>startRec(k);
+ const pl=box.querySelector("#rplay");if(pl)pl.onclick=()=>{stopAll();playRec(k.r)};
+ const d=box.querySelector("#rdel");if(d)d.onclick=()=>{k.r="";save();drawGrid();side()}}
+async function startRec(k){stopAll();let st;
+ try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+ catch(e){const m=$("#rmsg");if(m)m.textContent="The microphone is blocked. Allow the microphone for this site (the 🔒 or ⓘ by the address), or open Talk in its own tab, then try again.";return}
+ const mr=new MediaRecorder(st),parts=[];REC={k,mr,st,left:10};
+ mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+ mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearInterval(REC&&REC.tm);REC=null;
+  const blob=new Blob(parts,{type:mr.mimeType||parts[0]&&parts[0].type||"audio/webm"});
+  if(blob.size<800){side();const m=$("#rmsg");if(m)m.textContent="Nothing was heard. Try again a little closer to the mic.";return}
+  const id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{await vput(id,blob)}catch(e){side();const m=$("#rmsg");if(m)m.textContent="Couldn't save the recording on this device (private browsing can block it).";return}
+  RECURL.set(id,URL.createObjectURL(blob));k.r=id;save();drawGrid();side();playRec(id)};
+ mr.start();REC.tm=setInterval(()=>{if(!REC)return;REC.left--;if(REC.left<=0)stopRec();else recUI(k)},1000);recUI(k)}
+function stopRec(){if(REC&&REC.mr.state!=="inactive")REC.mr.stop()}
+function printBoards(ids){const lv=$("#prLvl")&&$("#prLvl").checked;
+ $("#printArea").innerHTML=ids.map(id=>{const P=B.pages[id]||[];return `<div class="pp"><h2>${esc(id==="core"?B.name:folderName(id))}</h2><div class="pg" style="grid-template-columns:repeat(${B.cols},1fr);grid-auto-rows:${Math.min(42,Math.floor(230/B.rows))}mm">${P.map(k=>!k||(lv&&(k.l||1)>(B.level||3))?`<div class="pk e"></div>`:`<div class="pk" style="${keyStyle(k.c)}">${PIC(k.p)}<span>${esc(k.w)}</span></div>`).join("")}</div></div>`}).join("");
+ const imgs=[...document.querySelectorAll("#printArea img")];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,3000)}))).then(()=>{try{window.print()}catch(e){}})}
+addEventListener("resize",()=>{});
+drawGrid();drawStrip();preloadRecs();
+/* 🎒 Pick · 🛠️ Build · 💬 Talk */
+const SHELL=VSShell({remember:true,title:"Talk (AAC)",icon:"💬",savedKey:"vs:aacBoards",presets:PRESETS,playLabel:"💬 Talk",
+ emoji:p=>{const k=(p.pages&&p.pages.core||[]).find(Boolean);return k?k.p:"💬"},chips:p=>[...new Set((p.pages&&p.pages.core||[]).filter(Boolean).map(k=>(CAT[k.c]||CAT.misc)[1]))].slice(0,6),
+ load:o=>{B=o;page="core";selI=-1;msg=[];save();drawGrid();drawStrip();if(build)side();preloadRecs().then(()=>{if(build)side()})},current:()=>B,named:n=>{B.name=n;save()},
+ onScreen:s=>{build=s==="build";document.body.classList.toggle("build",build);selI=-1;page="core";drawGrid();if(build)side()}});
+</script>
+</body>
+</html>
