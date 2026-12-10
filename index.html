@@ -92,7 +92,7 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .plmod{position:fixed;inset:0;z-index:70;background:rgba(20,16,24,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
 .plmodin{background:#fffaf2;border:3px solid var(--ink);border-radius:18px;padding:12px;max-width:1000px;width:100%}.plmodin h3{margin:10px 0 6px}
 .plbc{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:8px;border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;font:800 15px Nunito,sans-serif}.plbc small{color:var(--mute);font-weight:700}.plbc .plprev{--ccs:24px}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;background:#141018;color:#fff;border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.25)}.toast[hidden]{display:none}
+.syncErr{background:#ffd9d4!important}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;background:#141018;color:#fff;border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.25)}.toast[hidden]{display:none}
 .ctools{margin-left:auto;display:flex;gap:6px}.crumb .ctools .btn{font-size:13px;background:#fff;padding:4px 10px}.crumb .ctools .btn[aria-pressed=true]{background:var(--acc)}
 .msg{min-width:0}.mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.mcol .strip{flex:1}
 .cc{display:flex;align-items:center;gap:6px;min-width:0}.cc[hidden],.strip[hidden]{display:none}
@@ -141,6 +141,7 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 <div id="printArea"></div>
 <script src="hubs/shared/sensory.js?v=aac4me4"></script>
 <script src="hubs/shared/lock.js?v=aac4me2"></script>
+<script src="sync.js?v=aac4me5"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
@@ -488,7 +489,11 @@ function drawCC(){const el=$("#cc");if(!el)return;window.CC_ON=!!CC;$("#strip").
 const PLK="aac:plans",KINDS=["Story","Lesson","Activity","Routine","Other"];
 const uid=()=>Math.random().toString(36).slice(2,9);
 let PLANS=(()=>{try{return JSON.parse(localStorage.getItem(PLK)||"[]")}catch(e){return[]}})();
-let plT=0;const savePlans=(now)=>{clearTimeout(plT);const go=()=>{try{localStorage.setItem(PLK,JSON.stringify(PLANS))}catch(e){toast("Couldn't save. This browser's storage may be full.")}};now?go():plT=setTimeout(go,300)};
+/* each plan gets a new "updated" time when it changes, so sync knows which copy is newer */
+const noUpd=o=>{const c=Object.assign({},o);delete c.updated;return JSON.stringify(c)};
+let PLH={};PLANS.forEach(p=>{if(!p.updated)p.updated=Date.now();PLH[p.id]=noUpd(p)});
+function stampPlans(){PLANS.forEach(p=>{const j=noUpd(p);if(PLH[p.id]!==j){p.updated=Date.now();PLH[p.id]=j}})}
+let plT=0;const savePlans=(now,fromSync)=>{clearTimeout(plT);const go=()=>{if(!fromSync)stampPlans();try{localStorage.setItem(PLK,JSON.stringify(PLANS))}catch(e){toast("Couldn't save. This browser's storage may be full.")}if(!fromSync&&window.aacSync)aacSync.changed()};now?go():plT=setTimeout(go,300)};
 const newLine=t=>({id:uid(),t:t||"",r:""});
 const newVer=(name)=>({id:uid(),name:name||"Version 1",board:null,words:[],lines:[newLine()]});
 const linesWord=k=>k==="Story"?"Pages":k==="Lesson"?"Steps":k==="Routine"?"Steps":"Lines";
@@ -518,7 +523,7 @@ function closePlans(){if(PL.box){PL.box.remove();PL.box=null}savePlans(true)}
 function drawPlans(){const box=PL.box;if(!box)return;const fs=document.activeElement&&box.contains(document.activeElement)&&document.activeElement.isContentEditable;if(fs)return;
  if(PL.view==="edit"&&plan())return drawEditor(box);PL.view="list";
  const q=PL.q.toLowerCase(),list=PLANS.filter(p=>(!PL.kind||p.kind===PL.kind)&&(!q||p.title.toLowerCase().includes(q)||p.versions.some(v=>v.lines.some(l=>l.t.toLowerCase().includes(q)))));
- box.innerHTML=`<div class="plbar"><b class="plT">Stories &amp; lessons</b><span class="lsSp"></span>${KINDS.map(k=>`<button class="btn sm" data-new="${k}">+ New ${k.toLowerCase()}</button>`).join("")}<button class="btn sm" data-a="x">Close</button></div>
+ box.innerHTML=`<div class="plbar"><b class="plT">Stories &amp; lessons</b><span class="lsSp"></span>${KINDS.map(k=>`<button class="btn sm" data-new="${k}">+ New ${k.toLowerCase()}</button>`).join("")}<button class="btn sm syncBtn">${window.aacSync?aacSync.label():"Sync"}</button><button class="btn sm" data-a="x">Close</button></div>
  <div class="plbar"><input type="search" id="plq" placeholder="Search titles and words" value="${esc(PL.q)}" aria-label="Search"><select id="plk" aria-label="Show"><option value="">All kinds</option>${KINDS.map(k=>`<option ${PL.kind===k?"selected":""}>${k}</option>`).join("")}</select></div>
  <div class="plcards">${list.length?list.map(p=>{const v=p.versions[p.cur||0]||p.versions[0],n=v.lines.filter(l=>l.t.trim()).length,rec=v.lines.filter(l=>l.r).length;
   return `<div class="plc" data-id="${p.id}"><span class="plkind">${esc(p.kind)}</span><b class="pltitle" contenteditable="true" spellcheck="true" data-ren="${p.id}">${esc(p.title)}</b>
@@ -647,10 +652,23 @@ function drawRun(){const el=$("#run");if(!el)return;const p=RUN&&PLANS.find(x=>x
 addEventListener("resize",()=>{});
 drawGrid();drawStrip();preloadRecs();
 /* 🎒 Pick · 🛠️ Build · 💬 Talk */
-const SHELL=VSShell({remember:true,title:"Talk (AAC)",shelfLabel:"Board library",homeCards:[{label:"Stories & lessons",small:"Plan ahead: versions, recordings, boards",cls:"p",icon:BOOKSVG,fn:()=>openPlans()}],icon:"💬",savedKey:"vs:aacBoards",presets:PRESETS,playLabel:"💬 Talk",
+const SHELL=VSShell({get barExtra(){return `<button class="scr syncBtn">${window.aacSync?aacSync.label():"Sync"}</button>`},remember:true,title:"Talk (AAC)",shelfLabel:"Board library",homeCards:[{label:"Stories & lessons",small:"Plan ahead: versions, recordings, boards",cls:"p",icon:BOOKSVG,fn:()=>openPlans()}],icon:"💬",savedKey:"vs:aacBoards",presets:PRESETS,playLabel:"💬 Talk",
  emoji:p=>{const k=(p.pages&&p.pages.core||[]).find(Boolean);return k?k.p:"💬"},chips:p=>[...new Set((p.pages&&p.pages.core||[]).filter(Boolean).map(k=>(CAT[k.c]||CAT.misc)[1]))].slice(0,6),
  load:o=>{B=o;page="core";selI=-1;msg=[];save();drawGrid();drawStrip();if(build)side();preloadRecs().then(()=>{if(build)side()})},current:()=>B,named:n=>{B.name=n;save()},
  onScreen:s=>{build=s==="build";if(build){catchOff();ccOff()}document.body.classList.toggle("build",build);selI=-1;page="core";drawGrid();if(build)side()}});
+
+/* ---------- sync hosts: what sync.js reads and writes ---------- */
+const BHK="aac.sync.bh";let BH=(()=>{try{return JSON.parse(localStorage.getItem(BHK)||"{}")}catch(e){return{}}})();
+function shelfStamped(){const l=SHELL.saved();let dirty=false;l.forEach(b=>{if(!b.id){b.id=uid();dirty=true}const j=noUpd(b);if(BH[b.id]!==j){b.updated=Date.now();BH[b.id]=j;dirty=true}});
+ if(dirty){SHELL.setSaved(l);try{localStorage.setItem(BHK,JSON.stringify(BH))}catch(e){}}return l}
+window.AAC_SYNC_HOSTS={
+ plans:{live:()=>PLANS,replace:l=>{PLANS=l;PLH={};PLANS.forEach(p=>PLH[p.id]=noUpd(p));savePlans(true,true);if(PL.box&&!PL.box.contains(document.activeElement))drawPlans();if(RUN)drawRun()},
+  busy:()=>!!REC2||!!(PL.box&&document.activeElement&&PL.box.contains(document.activeElement)&&document.activeElement.isContentEditable)},
+ boards:{live:()=>shelfStamped(),replace:l=>{l.forEach(b=>BH[b.id]=noUpd(b));SHELL.setSaved(l);try{localStorage.setItem(BHK,JSON.stringify(BH))}catch(e){}},busy:()=>false}};
+window.AAC_REC={get:id=>vget(id),put:(id,b)=>vput(id,b),ready:(id,b)=>{if(!RECURL.has(id))RECURL.set(id,URL.createObjectURL(b));drawGrid();if(PL.box)drawPlans()}};
+window.AAC_UNDO=(t,fn)=>toast(t,fn);
+let lastShelf="";setInterval(()=>{if(!window.aacSync||!aacSync.on())return;const s=JSON.stringify(SHELL.saved());if(s!==lastShelf){if(lastShelf)aacSync.changed();lastShelf=s}},5000);
+if(window.aacSync)aacSync.boot();
 </script>
 </body>
 </html>

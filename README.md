@@ -22,7 +22,9 @@ Core-word communication boards: words stay in the same spots, levels add more, a
 - Pages, steps or lines: type what you'll say, see it in pictures, and record your voice on any line (up to 3 minutes each). Lines without a recording read with the computer voice. Paste a whole story to make one line per row.
 - Run loads the board, shows each line in pictures, lights up those words on the board, and plays your recording or reads it aloud.
 - Edit in place: tap text to change it, drag the dotted handles to reorder, × removes with Undo. Everything saves as you go.
-- Plans and recordings are kept in this browser on this device.
+- Plans and recordings are kept in this browser. Turn on **Sync** (below) to keep them the same on every device.
+
+**Sync** (button at the top): keeps Stories & lessons and your saved boards (My shelf) the same on every device, through a Google Sheet in your own Drive. Recorded voices go to a private Drive folder. Your own photos on buttons stay on the device where you added them. One-time setup: [sync/SETUP.md](sync/SETUP.md).
 
 Starter core word boards (on the shelf):
 - **Universal Core 36 (Project Core)**: the 36 Universal Core words from the Center for Literacy and Disability Studies, UNC.
