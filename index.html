@@ -65,6 +65,34 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .kbd{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
 .kbd button{border:2px solid #c9bfd8;background:#fff;border-radius:10px;font:900 20px Nunito,sans-serif;padding:8px 0}
 .lvl{display:flex;gap:4px}.lvl button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 10px;font-weight:900}.lvl button[aria-pressed=true]{background:var(--acc)}
+.run{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px}.run[hidden],body.build .run{display:none}
+.runbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.runn{font-weight:900}
+.runline{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;--ccs:56px}.runwords{display:flex;flex-wrap:wrap;gap:4px;--ccs:40px;border-top:2px dashed var(--line);padding-top:6px}
+.runw{cursor:pointer;font:900 13px Nunito,sans-serif}
+.ccw.sm{--ccs:26px;min-width:34px;font-size:10px}
+.pl{position:fixed;inset:0;z-index:55;background:linear-gradient(160deg,#fff8ec,#f3ecfb);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.plbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.plbar select{width:auto;flex:none}.plbar form,.plsec form{display:flex;gap:6px}.plsec form input{flex:1}.plbar input[type=search]{flex:1;min-width:180px}.plT{font:700 22px Fredoka,Nunito,sans-serif;outline:none;border-bottom:2px dashed transparent}.plT[contenteditable]:focus,.plT[contenteditable]:hover{border-bottom-color:var(--line)}
+.plcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.plc{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;position:relative}.plc small{color:var(--mute);font-weight:700}
+.pltitle{font-size:18px;outline:none;border-bottom:2px dashed transparent}.pltitle:focus{border-bottom-color:var(--line)}
+.plkind{align-self:flex-start;font:900 11px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.05em;background:#efe6ff;border-radius:99px;padding:2px 8px}
+.plx{border:none;background:transparent;font:900 18px Nunito,sans-serif;color:var(--mute);cursor:pointer;padding:0 6px;line-height:1}.plx:hover{color:#c0392b}.plc .plx{position:absolute;top:6px;right:6px}
+.pltabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pltab{display:flex;align-items:center;gap:4px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:4px 8px;font-weight:900}.pltab.on{border-color:var(--ink);background:var(--acc)}.pltab [contenteditable]{outline:none;min-width:40px}
+.grip{cursor:grab;color:var(--mute);font-weight:900;touch-action:none;user-select:none;padding:0 2px}.drag{opacity:.6;outline:3px dashed var(--ink)}
+.plgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}@media(max-width:860px){.plgrid{grid-template-columns:minmax(0,1fr)}}
+.plsec{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}.plsec h3{margin:6px 0 0}
+.plprev,.plwords{display:flex;flex-wrap:wrap;gap:4px;--ccs:30px}.plw [contenteditable]{outline:none}
+.pllines{display:flex;flex-direction:column;gap:6px}
+.pll{display:flex;gap:6px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:6px;background:#fffdf8}.pln{min-width:20px;color:var(--mute);padding-top:4px}
+.plbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pltext{min-height:28px;font-size:17px;font-weight:700;outline:none;border-radius:8px;padding:3px 6px;background:#fff;border:1px solid transparent}.pltext:focus{border-color:var(--line)}
+.pltext:empty:before{content:attr(data-ph);color:var(--mute)}
+.plpics{display:flex;flex-wrap:wrap;gap:2px}.plbtns{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:240px}
+.pl textarea{width:100%;font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px}
+.plmod{position:fixed;inset:0;z-index:70;background:rgba(20,16,24,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
+.plmodin{background:#fffaf2;border:3px solid var(--ink);border-radius:18px;padding:12px;max-width:1000px;width:100%}.plmodin h3{margin:10px 0 6px}
+.plbc{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:8px;border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;font:800 15px Nunito,sans-serif}.plbc small{color:var(--mute);font-weight:700}.plbc .plprev{--ccs:24px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;background:#141018;color:#fff;border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.25)}.toast[hidden]{display:none}
 .ctools{margin-left:auto;display:flex;gap:6px}.crumb .ctools .btn{font-size:13px;background:#fff;padding:4px 10px}.crumb .ctools .btn[aria-pressed=true]{background:var(--acc)}
 .msg{min-width:0}.mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.mcol .strip{flex:1}
 .cc{display:flex;align-items:center;gap:6px;min-width:0}.cc[hidden],.strip[hidden]{display:none}
@@ -103,6 +131,7 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 <body>
 <div class="app">
  <section class="talk" id="talk">
+  <div class="run" id="run" hidden aria-live="polite"></div>
   <div class="msg"><div class="mcol"><div class="cc" id="cc" hidden aria-live="polite"></div><div class="strip" id="strip" title="Tap to say it all" role="button" aria-label="Message. Tap to speak."></div></div>
    <button class="mb spk" id="spk"><b>🔊</b>Speak</button><button class="mb" id="kbBtn"><b>⌨️</b>ABC</button><button class="mb" id="del"><b>⌫</b>Back</button><button class="mb" id="clr"><b>🗑️</b>Clear</button></div>
   <div class="gridwrap"><div class="crumb" id="crumb"></div><div class="heard" id="heard" hidden aria-live="polite"></div><div class="grid" id="grid"></div></div>
@@ -110,7 +139,7 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
  <aside class="side" id="side"></aside>
 </div>
 <div id="printArea"></div>
-<script src="hubs/shared/sensory.js?v=aac4me3"></script>
+<script src="hubs/shared/sensory.js?v=aac4me4"></script>
 <script src="hubs/shared/lock.js?v=aac4me2"></script>
 <script>
 "use strict";
@@ -238,7 +267,7 @@ function drawGrid(){const g=$("#grid"),P=B.pages[page]||[];g.style.gridTemplateC
  const lb=$("#listenBtn");if(lb)lb.onclick=()=>openListen();
  const ccb=$("#ccBtn");if(ccb)ccb.onclick=()=>{CC?ccOff():ccOn();drawGrid()};
  if(CC){CC.IX=boardIndex();drawCC()}
- if(CATCH)CATCH.IX=boardIndex();markCaught()}
+ if(CATCH)CATCH.IX=boardIndex();if(RUN)runIX();markCaught()}
 function folderName(id){const k=(B.pages.core||[]).find(k=>k&&k.f===id);return k?k.w:id}
 function drawStrip(){$("#strip").hidden=!!(window.CC_ON&&!msg.length);$("#strip").innerHTML=msg.length?msg.map(k=>`<span class="w">${k.p?PIC(k.p):""}<span>${esc(k.w)}</span></span>`).join(""):`<span class="ph">Tap words to build a message. Tap here to say it.</span>`}
 $("#grid").addEventListener("pointerdown",e=>{const el=e.target.closest(".key");if(!el||el.classList.contains("hid"))return;el.classList.add("press");setTimeout(()=>el.classList.remove("press"),140)});
@@ -342,6 +371,7 @@ function printBoards(ids){const lv=$("#prLvl")&&$("#prLvl").checked;
  $("#printArea").innerHTML=ids.map(id=>{const P=B.pages[id]||[];return `<div class="pp"><h2>${esc(id==="core"?B.name:folderName(id))}</h2><div class="pg" style="grid-template-columns:repeat(${B.cols},1fr);grid-auto-rows:${Math.min(42,Math.floor(230/B.rows))}mm">${P.map(k=>!k||(lv&&(k.l||1)>(B.level||3))?`<div class="pk e"></div>`:`<div class="pk" style="${keyStyle(k.c)}">${PIC(k.p)}<span>${esc(k.w)}</span></div>`).join("")}</div></div>`}).join("");
  const imgs=[...document.querySelectorAll("#printArea img")];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,3000)}))).then(()=>{try{window.print()}catch(e){}})}
 /* ---------- Listen: hear speech and show it as pictures ---------- */
+const BOOKSVG=`<svg viewBox="0 0 24 24" width="60" height="60" aria-hidden="true"><path fill="#6b4fa3" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5v-15zM8 6v2h8V6H8z"/></svg>`;
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 const MIC=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2z"/></svg>`;
 const talkingNow=()=>{try{return speechSynthesis.speaking||!AUD.paused}catch(e){return false}};
@@ -430,11 +460,12 @@ function catchOn(){if(CATCH||!SRC)return;CATCH={IX:boardIndex(),last:"",tm:0,fn:
  EAR.sub(CATCH.fn)}
 function catchOff(){if(!CATCH)return;EAR.unsub(CATCH.fn);clearTimeout(CATCH.tm);CATCH=null;CW=new WeakMap()}
 const HOLD=3500;
-function markCaught(){const h=$("#heard");if(!h)return;h.hidden=!CATCH||!!CC;if(!CATCH)return;h.innerHTML=CATCH.last?`Heard: ${CATCH.last}`:`<span class="note">${MIC} Listening for words on this board…</span>`;
- const now=Date.now(),P=B.pages[page]||[],fresh=k=>k&&CW.has(k)&&now-CW.get(k)<HOLD;
+function markCaught(){const h=$("#heard");if(!h)return;h.hidden=!CATCH||!!CC;
+ if(CATCH)h.innerHTML=CATCH.last?`Heard: ${CATCH.last}`:`<span class="note">${MIC} Listening for words on this board…</span>`;
+ const now=Date.now(),P=B.pages[page]||[],hl=k=>k&&(CATCH&&CW.has(k)&&now-CW.get(k)<HOLD||RUN&&RUN.hl&&RUN.hl.has(k));
  document.querySelectorAll("#grid .key").forEach(el=>{const k=P[+el.dataset.i];if(!k){return}
-  el.classList.toggle("caught",fresh(k));el.classList.toggle("caughtf",!!(k.f&&!fresh(k)&&(B.pages[k.f]||[]).some(fresh)))});
- clearTimeout(CATCH.tm);CATCH.tm=setTimeout(markCaught,600)}
+  el.classList.toggle("caught",!!hl(k));el.classList.toggle("caughtf",!!(k.f&&!hl(k)&&(B.pages[k.f]||[]).some(hl)))});
+ if(CATCH){clearTimeout(CATCH.tm);CATCH.tm=setTimeout(markCaught,600)}}
 
 /* ---------- Captions: live CC of what is said, in a bar under the message ---------- */
 let CC=null;
@@ -453,10 +484,170 @@ function drawCC(){const el=$("#cc");if(!el)return;window.CC_ON=!!CC;$("#strip").
  const t=el.querySelector(".cct");t.scrollLeft=t.scrollWidth;
  el.querySelectorAll("[data-cc]").forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.cc;if(a==="sm")OPT.ccSize=Math.max(0,(OPT.ccSize??2)-1);if(a==="lg")OPT.ccSize=Math.min(4,(OPT.ccSize??2)+1);if(a==="clr"){CC.fin=[];CC.mid=""}saveOpt();drawCC()})}
 
+/* ---------- Stories & lessons: plan ahead with versions, recorded lines, a board from the library and extra buttons ---------- */
+const PLK="aac:plans",KINDS=["Story","Lesson","Activity","Routine","Other"];
+const uid=()=>Math.random().toString(36).slice(2,9);
+let PLANS=(()=>{try{return JSON.parse(localStorage.getItem(PLK)||"[]")}catch(e){return[]}})();
+let plT=0;const savePlans=(now)=>{clearTimeout(plT);const go=()=>{try{localStorage.setItem(PLK,JSON.stringify(PLANS))}catch(e){toast("Couldn't save. This browser's storage may be full.")}};now?go():plT=setTimeout(go,300)};
+const newLine=t=>({id:uid(),t:t||"",r:""});
+const newVer=(name)=>({id:uid(),name:name||"Version 1",board:null,words:[],lines:[newLine()]});
+const linesWord=k=>k==="Story"?"Pages":k==="Lesson"?"Steps":k==="Routine"?"Steps":"Lines";
+const dur=s=>s<60?`${s} sec`:s<3600?`${Math.floor(s/60)} min ${s%60} sec`:`${Math.floor(s/3600)} hr ${Math.floor(s%3600/60)} min`;
+const deep=o=>JSON.parse(JSON.stringify(o));
+function toast(t,undo){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");document.body.appendChild(el)}
+ el.innerHTML=`<span>${esc(t)}</span>${undo?`<button class="btn sm y">Undo</button>`:""}`;el.hidden=false;clearTimeout(el.tm);
+ if(undo)el.querySelector("button").onclick=()=>{undo();el.hidden=true};el.tm=setTimeout(()=>{el.hidden=true},6000)}
+/* drag to reorder: works with mouse and touch */
+function sortable(list,sel,handle,onEnd){list.querySelectorAll(handle).forEach(h=>{h.onpointerdown=e=>{if(e.button>0)return;e.preventDefault();const item=h.closest(sel);item.classList.add("drag");try{h.setPointerCapture(e.pointerId)}catch(x){}
+ const move=ev=>{const over=document.elementFromPoint(ev.clientX,ev.clientY),it=over&&over.closest(sel);if(!it||it===item||it.parentNode!==list)return;const r=it.getBoundingClientRect();
+  const after=Math.abs(ev.clientY-(r.top+r.height/2))<r.height/2?ev.clientX>r.left+r.width/2:ev.clientY>r.top+r.height/2;list.insertBefore(item,after?it.nextSibling:it)};
+ const up=()=>{h.removeEventListener("pointermove",move);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);item.classList.remove("drag");onEnd([...list.querySelectorAll(sel)].map(x=>x.dataset.id))};
+ h.addEventListener("pointermove",move);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)}})}
+const reorder=(arr,ids)=>ids.map(id=>arr.find(x=>x.id===id)).filter(Boolean);
+/* small picture strip for a line of words (board pictures first, then symbols) */
+function picRow(text,IX,cls){return chop(text,IX).map(p=>{const k=p.hit&&p.hit[0]&&p.hit[0].k;let pic="";if(k&&k.p)pic=PIC(k.p);else{const u=symFor(p.t,()=>{if(PL.box)drawPlans();if(RUN)drawRun()});if(u)pic=PIC(u)}
+ return `<span class="${cls} ${k?"on":""}" style="${k?keyStyle(k.c):""}">${pic||`<span class="ccx"></span>`}<span>${esc(ccFmt(p.t))}</span></span>`}).join("")}
+const boardOf=v=>v.board||B;
+function ixFor(v){const keep=B;B=boardOf(v);const ix=boardIndex();B=keep;return ix}
+
+const PL={box:null,view:"list",id:null,vi:0,q:"",kind:"",paste:false};
+const plan=()=>PLANS.find(p=>p.id===PL.id);
+function openPlans(id){if(!PL.box){const b=document.createElement("div");b.className="pl";b.setAttribute("role","dialog");b.setAttribute("aria-label","Stories and lessons");document.body.appendChild(b);PL.box=b}
+ if(id){PL.view="edit";PL.id=id;PL.vi=(plan()||{}).cur||0}else PL.view="list";drawPlans()}
+function closePlans(){if(PL.box){PL.box.remove();PL.box=null}savePlans(true)}
+function drawPlans(){const box=PL.box;if(!box)return;const fs=document.activeElement&&box.contains(document.activeElement)&&document.activeElement.isContentEditable;if(fs)return;
+ if(PL.view==="edit"&&plan())return drawEditor(box);PL.view="list";
+ const q=PL.q.toLowerCase(),list=PLANS.filter(p=>(!PL.kind||p.kind===PL.kind)&&(!q||p.title.toLowerCase().includes(q)||p.versions.some(v=>v.lines.some(l=>l.t.toLowerCase().includes(q)))));
+ box.innerHTML=`<div class="plbar"><b class="plT">Stories &amp; lessons</b><span class="lsSp"></span>${KINDS.map(k=>`<button class="btn sm" data-new="${k}">+ New ${k.toLowerCase()}</button>`).join("")}<button class="btn sm" data-a="x">Close</button></div>
+ <div class="plbar"><input type="search" id="plq" placeholder="Search titles and words" value="${esc(PL.q)}" aria-label="Search"><select id="plk" aria-label="Show"><option value="">All kinds</option>${KINDS.map(k=>`<option ${PL.kind===k?"selected":""}>${k}</option>`).join("")}</select></div>
+ <div class="plcards">${list.length?list.map(p=>{const v=p.versions[p.cur||0]||p.versions[0],n=v.lines.filter(l=>l.t.trim()).length,rec=v.lines.filter(l=>l.r).length;
+  return `<div class="plc" data-id="${p.id}"><span class="plkind">${esc(p.kind)}</span><b class="pltitle" contenteditable="true" spellcheck="true" data-ren="${p.id}">${esc(p.title)}</b>
+   <small>${p.versions.length} version${p.versions.length>1?"s":""} · ${n} ${linesWord(p.kind).toLowerCase()}${rec?` · ${rec} recorded`:""} · ${esc((v.board||{}).name||"board on screen")}</small>
+   <div class="row"><button class="btn sm y" data-run="${p.id}">Run</button><button class="btn sm" data-ed="${p.id}">Edit</button><button class="btn sm" data-dup="${p.id}">Copy</button><button class="plx" data-del="${p.id}" aria-label="Remove ${esc(p.title)}">×</button></div></div>`}).join("")
+  :`<p class="lsEmpty">${PLANS.length?"Nothing matches.":"Plan stories, lessons and activities ahead of time. Each one can have different versions, a board from your library, extra buttons, and lines you read or record."}</p>`}</div>`;
+ box.querySelector('[data-a="x"]').onclick=closePlans;
+ box.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>{const p={id:uid(),title:"New "+b.dataset.new.toLowerCase(),kind:b.dataset.new,versions:[newVer()],cur:0};p.versions[0].board=deep(B);PLANS.unshift(p);savePlans();openPlans(p.id)});
+ const qi=box.querySelector("#plq");qi.oninput=()=>{PL.q=qi.value;drawPlans();const n=PL.box.querySelector("#plq");n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+ box.querySelector("#plk").onchange=e=>{PL.kind=e.target.value;drawPlans()};
+ box.querySelectorAll("[data-ren]").forEach(el=>{el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}};el.onblur=()=>{const p=PLANS.find(x=>x.id===el.dataset.ren);p.title=el.textContent.trim()||p.title;savePlans();drawPlans()}});
+ box.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>openPlans(b.dataset.ed));
+ box.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>{const p=PLANS.find(x=>x.id===b.dataset.run);runPlan(p,p.cur||0)});
+ box.querySelectorAll("[data-dup]").forEach(b=>b.onclick=()=>{const i=PLANS.findIndex(x=>x.id===b.dataset.dup),c=deep(PLANS[i]);c.id=uid();c.title+=" (copy)";PLANS.splice(i+1,0,c);savePlans();drawPlans()});
+ box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const i=PLANS.findIndex(x=>x.id===b.dataset.del),gone=PLANS.splice(i,1)[0];savePlans();drawPlans();toast(`Removed "${gone.title}".`,()=>{PLANS.splice(i,0,gone);savePlans();drawPlans()})})}
+
+function drawEditor(box){const p=plan();if(PL.vi>=p.versions.length)PL.vi=0;const v=p.versions[PL.vi],IX=ixFor(v),lw=linesWord(p.kind);
+ box.innerHTML=`<div class="plbar"><button class="btn sm" data-a="list">◂ All</button><b class="plT" contenteditable="true" spellcheck="true" data-f="title">${esc(p.title)}</b>
+  <select data-f="kind" aria-label="Kind">${KINDS.map(k=>`<option ${p.kind===k?"selected":""}>${k}</option>`).join("")}</select><span class="lsSp"></span><button class="btn sm y" data-a="run">Run this version</button><button class="btn sm" data-a="x">Close</button></div>
+ <div class="pltabs" id="pltabs">${p.versions.map((x,i)=>`<div class="pltab ${i===PL.vi?"on":""}" data-id="${x.id}"><span class="grip" aria-hidden="true">⋮⋮</span><span ${i===PL.vi?`contenteditable="true" spellcheck="true" data-f="vname"`:`data-vi="${i}" role="button" tabindex="0"`}>${esc(x.name)}</span>${p.versions.length>1?`<button class="plx" data-vdel="${i}" aria-label="Remove ${esc(x.name)}">×</button>`:""}</div>`).join("")}
+  <button class="btn sm" data-a="vadd">+ Add version</button></div>
+ <div class="plgrid"><section class="plsec"><h3>Board</h3><p class="plboard"><b>${esc((v.board||{}).name||"The board on screen")}</b> <small>${v.board?`${v.board.cols}×${v.board.rows}`:""}</small></p>
+   <div class="plprev">${(boardOf(v).pages.core||[]).filter(Boolean).slice(0,12).map(k=>`<span class="ccw on" style="${keyStyle(k.c)}">${PIC(k.p)}<span>${esc(k.w)}</span></span>`).join("")}</div>
+   <div class="row"><button class="btn sm" data-a="lib">Pick from board library</button><button class="btn sm" data-a="cur">Use the board on screen</button></div>
+  <h3>Extra buttons</h3><p class="note">Words for this ${p.kind.toLowerCase()} that aren't on the board. They show as a row of buttons above the board when you run it.</p>
+   <form class="row" data-a="addw"><input type="text" placeholder="Add words, like: caterpillar, apple, butterfly" aria-label="Add words"><button class="btn sm">Add</button></form>
+   <div class="plwords" id="plwords">${v.words.map(w=>`<span class="ccw on plw" data-id="${w.id}" style="${keyStyle(w.c||"misc")}"><span class="grip" aria-hidden="true">⋮⋮</span>${PIC(w.p||symFor(w.w,drawPlans)||"")}<span contenteditable="true" spellcheck="true" data-wren="${w.id}">${esc(w.w)}</span><button class="plx" data-wdel="${w.id}" aria-label="Remove ${esc(w.w)}">×</button></span>`).join("")||`<span class="note">No extra buttons yet.</span>`}</div></section>
+ <section class="plsec"><h3>${lw}</h3><p class="note">Type what you'll say or read. Record your voice on any line, or it reads with the computer voice. Enter starts a new line.</p>
+  <div class="pllines" id="pllines">${v.lines.map((l,i)=>`<div class="pll" data-id="${l.id}"><span class="grip" aria-hidden="true">⋮⋮</span><b class="pln">${i+1}</b>
+   <div class="plbody"><div class="pltext" contenteditable="true" spellcheck="true" data-lid="${l.id}" data-ph="Type a ${lw==="Pages"?"page":lw==="Steps"?"step":"line"}…">${esc(l.t)}</div><div class="plpics">${l.t.trim()?picRow(l.t,IX,"ccw sm"):""}</div></div>
+   <div class="plbtns">${REC2&&REC2.l===l?`<button class="btn sm rec" data-stop="${l.id}">Stop (${dur(REC2.sec)})</button>`:`<button class="btn sm" data-rec="${l.id}">${l.r?"Record again":"Record"}</button>`}${l.t.trim()||l.r?`<button class="btn sm" data-play="${l.id}">Play</button>`:""}${l.r?`<button class="btn sm" data-rdel="${l.id}">Delete recording</button>`:""}<button class="plx" data-ldel="${l.id}" aria-label="Remove line ${i+1}">×</button></div></div>`).join("")}</div>
+  <div class="row"><button class="btn sm" data-a="ladd">+ Add ${lw==="Pages"?"page":lw==="Steps"?"step":"line"}</button><button class="btn sm" data-a="paste">${PL.paste?"Hide paste box":"Paste a whole "+p.kind.toLowerCase()}</button></div>
+  ${PL.paste?`<form data-a="pastef"><textarea rows="6" placeholder="Paste or type it here. Each new line becomes its own ${lw==="Pages"?"page":"line"}." aria-label="Paste text"></textarea><div class="row"><button class="btn sm y">Add these lines</button></div></form>`:""}
+  <p class="note" id="plmsg" role="status"></p></section></div>`;
+ const on=(sel,fn)=>box.querySelectorAll(sel).forEach(fn);
+ box.querySelector('[data-a="list"]').onclick=()=>{PL.view="list";drawPlans()};box.querySelector('[data-a="x"]').onclick=closePlans;
+ box.querySelector('[data-a="run"]').onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi)};
+ const t=box.querySelector('[data-f="title"]');t.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();t.blur()}};t.oninput=()=>{p.title=t.textContent.trim()||"Untitled";savePlans()};
+ box.querySelector('[data-f="kind"]').onchange=e=>{p.kind=e.target.value;savePlans();drawPlans()};
+ const vn=box.querySelector('[data-f="vname"]');if(vn){vn.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();vn.blur()}};vn.oninput=()=>{v.name=vn.textContent.trim()||"Version";savePlans()}}
+ on("[data-vi]",el=>{el.onclick=el.onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter")return;PL.vi=+el.dataset.vi;p.cur=PL.vi;savePlans();drawPlans()}});
+ on("[data-vdel]",b=>b.onclick=()=>{const i=+b.dataset.vdel,gone=p.versions.splice(i,1)[0];PL.vi=Math.max(0,Math.min(PL.vi,p.versions.length-1));p.cur=PL.vi;savePlans();drawPlans();toast(`Removed "${gone.name}".`,()=>{p.versions.splice(i,0,gone);savePlans();drawPlans()})});
+ box.querySelector('[data-a="vadd"]').onclick=()=>{const c=deep(v);c.id=uid();c.name="Version "+(p.versions.length+1);c.lines.forEach(l=>l.id=uid());c.words.forEach(w=>w.id=uid());p.versions.push(c);PL.vi=p.versions.length-1;p.cur=PL.vi;savePlans();drawPlans();toast("Added a copy of the version you were on. Change it however you like.")};
+ sortable(box.querySelector("#pltabs"),".pltab",".grip",ids=>{const curId=v.id;p.versions=reorder(p.versions,ids);PL.vi=p.versions.findIndex(x=>x.id===curId);p.cur=PL.vi;savePlans();drawPlans()});
+ box.querySelector('[data-a="lib"]').onclick=()=>pickBoard(b=>{v.board=b;savePlans();drawPlans()});
+ box.querySelector('[data-a="cur"]').onclick=()=>{v.board=deep(B);savePlans();drawPlans();toast(`Using "${B.name||"the board on screen"}".`)};
+ box.querySelector('[data-a="addw"]').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector("input");i.value.split(/[,\n]+/).map(s=>s.trim()).filter(Boolean).forEach(w=>{if(!v.words.some(x=>x.w.toLowerCase()===w.toLowerCase()))v.words.push({id:uid(),w,p:"",c:"misc"})});i.value="";savePlans();drawPlans()};
+ on("[data-wren]",el=>{el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}};el.onblur=()=>{const w=v.words.find(x=>x.id===el.dataset.wren);const n=el.textContent.trim();if(n&&n!==w.w){w.w=n;w.p=""}savePlans();drawPlans()}});
+ on("[data-wdel]",b=>b.onclick=()=>{const i=v.words.findIndex(x=>x.id===b.dataset.wdel),gone=v.words.splice(i,1)[0];savePlans();drawPlans();toast(`Removed "${gone.w}".`,()=>{v.words.splice(i,0,gone);savePlans();drawPlans()})});
+ const wl=box.querySelector("#plwords");if(v.words.length)sortable(wl,".plw",".grip",ids=>{v.words=reorder(v.words,ids);savePlans()});
+ /* lines: type in place, Enter adds a line below, Backspace on an empty line removes it */
+ on("[data-lid]",el=>{const l=v.lines.find(x=>x.id===el.dataset.lid);
+  el.oninput=()=>{l.t=el.textContent;savePlans()};
+  el.onblur=()=>{setTimeout(()=>{if(!PL.box||PL.box.contains(document.activeElement)&&document.activeElement.isContentEditable)return;drawPlans()},50)};
+  el.onkeydown=e=>{const i=v.lines.indexOf(l);
+   if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();const n=newLine();v.lines.splice(i+1,0,n);savePlans();el.blur();drawPlans();focusLine(n.id)}
+   if(e.key==="Backspace"&&!el.textContent&&v.lines.length>1&&!l.r){e.preventDefault();v.lines.splice(i,1);savePlans();el.blur();drawPlans();focusLine(v.lines[Math.max(0,i-1)].id,true)}}});
+ sortable(box.querySelector("#pllines"),".pll",".grip",ids=>{v.lines=reorder(v.lines,ids);savePlans();drawPlans()});
+ on("[data-ldel]",b=>b.onclick=()=>{const i=v.lines.findIndex(x=>x.id===b.dataset.ldel),gone=v.lines.splice(i,1)[0];if(!v.lines.length)v.lines.push(newLine());savePlans();drawPlans();toast(`Removed ${lw==="Pages"?"page":"line"} ${i+1}.`,()=>{v.lines.splice(i,0,gone);savePlans();drawPlans()})});
+ box.querySelector('[data-a="ladd"]').onclick=()=>{const n=newLine();v.lines.push(n);savePlans();drawPlans();focusLine(n.id)};
+ box.querySelector('[data-a="paste"]').onclick=()=>{PL.paste=!PL.paste;drawPlans()};
+ const pf=box.querySelector('[data-a="pastef"]');if(pf)pf.onsubmit=e=>{e.preventDefault();const rows=pf.querySelector("textarea").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);if(!rows.length)return;
+  if(v.lines.length===1&&!v.lines[0].t.trim()&&!v.lines[0].r)v.lines=[];rows.forEach(r=>v.lines.push(newLine(r)));PL.paste=false;savePlans();drawPlans();toast(`Added ${rows.length} ${rows.length>1?"lines":"line"}.`)};
+ on("[data-rec]",b=>b.onclick=()=>recLine(v.lines.find(x=>x.id===b.dataset.rec)));
+ on("[data-stop]",b=>b.onclick=()=>stopLine());
+ on("[data-play]",b=>b.onclick=()=>playLine(v.lines.find(x=>x.id===b.dataset.play)));
+ on("[data-rdel]",b=>b.onclick=()=>{const l=v.lines.find(x=>x.id===b.dataset.rdel),old=l.r;l.r="";savePlans();drawPlans();toast("Deleted the recording.",()=>{l.r=old;savePlans();drawPlans()})})}
+function focusLine(id,end){setTimeout(()=>{const el=PL.box&&PL.box.querySelector(`[data-lid="${id}"]`);if(!el)return;el.focus();if(end){const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}},0)}
+
+/* record a line (up to 3 minutes), kept on this device like button recordings */
+let REC2=null;
+async function recLine(l){if(REC2)stopLine();stopAll();const m=()=>PL.box&&PL.box.querySelector("#plmsg");let st;
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){if(m())m().textContent="This browser can't record. Try Chrome, Edge or Safari.";return}
+ try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){if(m())m().textContent=micMsg("not-allowed");return}
+ const mr=new MediaRecorder(st),parts=[];REC2={l,mr,st,sec:0};
+ mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+ mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearInterval(REC2&&REC2.tm);REC2=null;
+  const blob=new Blob(parts,{type:mr.mimeType||parts[0]&&parts[0].type||"audio/webm"});
+  if(blob.size<800){drawPlans();if(m())m().textContent="Nothing was heard. Try again a little closer to the mic.";return}
+  const id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{await vput(id,blob)}catch(e){drawPlans();if(m())m().textContent="Couldn't save the recording on this device (private browsing can block it).";return}
+  RECURL.set(id,URL.createObjectURL(blob));l.r=id;savePlans();drawPlans();playRec(id)};
+ mr.start();REC2.tm=setInterval(()=>{if(!REC2)return;REC2.sec++;if(REC2.sec>=180)stopLine();else{const b=PL.box&&PL.box.querySelector(`[data-stop="${l.id}"]`);if(b)b.textContent=`Stop (${dur(REC2.sec)})`}},1000);drawPlans()}
+function stopLine(){if(REC2&&REC2.mr.state!=="inactive")REC2.mr.stop()}
+async function loadRec(id){if(!id||RECURL.has(id))return;const b=await vget(id);if(b)RECURL.set(id,URL.createObjectURL(b))}
+async function playLine(l){stopAll();const t=TOKEN;if(l.r){await loadRec(l.r);if(RECURL.has(l.r)){await playRec(l.r);return}}if(t===TOKEN&&l.t.trim())await sayTTS(l.t)}
+
+/* board library: what's on screen, My shelf, and the ready-made boards */
+function pickBoard(cb){const d=document.createElement("div");d.className="plmod";d.setAttribute("role","dialog");d.setAttribute("aria-label","Board library");
+ const mine=(typeof SHELL!=='undefined'?SHELL.saved():[]);
+ const card=(b,attr)=>`<button class="card plbc" ${attr}><span class="plprev">${(b.pages.core||[]).filter(Boolean).slice(0,6).map(k=>`<span class="ccw on" style="${keyStyle(k.c)}">${PIC(k.p)}</span>`).join("")}</span><b>${esc(b.name||"Untitled")}</b><small>${b.cols}×${b.rows}${b.desc?" · "+esc(b.desc):""}</small></button>`;
+ d.innerHTML=`<div class="plmodin"><div class="plbar"><b class="plT">Board library</b><span class="lsSp"></span><button class="btn sm" data-x>Close</button></div>
+  <h3>On screen now</h3><div class="plcards">${card(B,'data-cur')}</div>
+  <h3>My shelf</h3><div class="plcards">${mine.length?mine.map((b,i)=>card(b,`data-mine="${i}"`)).join(""):`<p class="note">Boards you save with Save at the top show up here.</p>`}</div>
+  <h3>Ready-made</h3><div class="plcards">${Object.keys(PRESETS).map(k=>card(PRESETS[k],`data-pre="${k}"`)).join("")}</div></div>`;
+ document.body.appendChild(d);const done=b=>{d.remove();cb(deep(b))};
+ d.querySelector("[data-x]").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
+ d.querySelector("[data-cur]").onclick=()=>done(B);
+ d.querySelectorAll("[data-mine]").forEach(b=>b.onclick=()=>done(mine[+b.dataset.mine]));
+ d.querySelectorAll("[data-pre]").forEach(b=>b.onclick=()=>done(PRESETS[b.dataset.pre]))}
+
+/* run a plan: its board loads, each line shows in pictures, and the words in the line light up on the board */
+let RUN=null;
+async function runPlan(p,vi){const v=p.versions[vi];closePlans();ccOff();
+ if(v.board){B=deep(v.board);page="core";selI=-1;msg=[];save();drawStrip()}
+ RUN={pid:p.id,vi,li:0};if(typeof SHELL!=='undefined')SHELL.go("play");await Promise.all(v.lines.map(l=>loadRec(l.r)));preloadRecs();runIX();drawRun();drawGrid()}
+const runV=()=>{const p=RUN&&PLANS.find(x=>x.id===RUN.pid);return p&&p.versions[RUN.vi]};
+function runIX(){if(!RUN)return;RUN.IX=boardIndex();const v=runV();const l=v&&v.lines[RUN.li];RUN.hl=new Set();if(l)chop(l.t,RUN.IX).forEach(p=>(p.hit||[]).forEach(h=>RUN.hl.add(h.k)))}
+function drawRun(){const el=$("#run");if(!el)return;const p=RUN&&PLANS.find(x=>x.id===RUN.pid),v=runV();if(!v){RUN=null;el.hidden=true;return}el.hidden=false;
+ const lines=v.lines.filter(l=>l.t.trim()||l.r);RUN.li=Math.max(0,Math.min(RUN.li,lines.length-1));const l=lines[RUN.li],lw=linesWord(p.kind);
+ el.innerHTML=`<div class="runbar"><b>${esc(p.title)}</b><span class="note">${esc(v.name)}</span><span class="lsSp"></span>
+  <button class="btn sm" data-r="back" ${RUN.li<=0?"disabled":""}>◂ Back</button><span class="runn">${lw==="Pages"?"Page":lw==="Steps"?"Step":"Line"} ${lines.length?RUN.li+1:0} of ${lines.length}</span><button class="btn sm" data-r="next" ${RUN.li>=lines.length-1?"disabled":""}>Next ▸</button>
+  <button class="btn sm y" data-r="play" ${l?"":"disabled"}>${l&&l.r?"Play recording":"Read aloud"}</button>
+  <label class="note"><input type="checkbox" data-r="auto" ${OPT.runAuto?"checked":""}> Play when I go to the next one</label>
+  <button class="btn sm" data-r="edit">Edit</button><button class="btn sm" data-r="x">Done</button></div>
+  <div class="runline">${l&&l.t.trim()?picRow(l.t,RUN.IX,"ccw"):`<span class="note">${l?"(recording only)":"Nothing to show yet. Tap Edit to add lines."}</span>`}</div>
+  ${v.words.length?`<div class="runwords">${v.words.map(w=>`<button class="ccw on runw" data-w="${w.id}" style="${keyStyle(w.c||"misc")}">${PIC(w.p||symFor(w.w,drawRun)||"")}<span>${esc(w.w)}</span></button>`).join("")}</div>`:""}`;
+ const go=d=>{RUN.li+=d;runIX();drawRun();markCaught();if(OPT.runAuto&&lines[RUN.li])playLine(lines[RUN.li])};
+ el.querySelector('[data-r="back"]').onclick=()=>go(-1);el.querySelector('[data-r="next"]').onclick=()=>go(1);
+ el.querySelector('[data-r="play"]').onclick=()=>l&&playLine(l);
+ el.querySelector('[data-r="auto"]').onchange=e=>{OPT.runAuto=e.target.checked;saveOpt()};
+ el.querySelector('[data-r="edit"]').onclick=()=>{const id=RUN.pid,vi=RUN.vi;openPlans(id);PL.vi=vi;drawPlans()};
+ el.querySelector('[data-r="x"]').onclick=()=>{RUN=null;stopAll();drawRun();markCaught()};
+ el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=v.words.find(x=>x.id===b.dataset.w);const pic=w.p||symFor(w.w,drawRun)||"";msg.push({w:w.w,p:pic});drawStrip();if(OPT.speakEach)say(w.w)})}
+
 addEventListener("resize",()=>{});
 drawGrid();drawStrip();preloadRecs();
 /* 🎒 Pick · 🛠️ Build · 💬 Talk */
-const SHELL=VSShell({remember:true,title:"Talk (AAC)",icon:"💬",savedKey:"vs:aacBoards",presets:PRESETS,playLabel:"💬 Talk",
+const SHELL=VSShell({remember:true,title:"Talk (AAC)",shelfLabel:"Board library",homeCards:[{label:"Stories & lessons",small:"Plan ahead: versions, recordings, boards",cls:"p",icon:BOOKSVG,fn:()=>openPlans()}],icon:"💬",savedKey:"vs:aacBoards",presets:PRESETS,playLabel:"💬 Talk",
  emoji:p=>{const k=(p.pages&&p.pages.core||[]).find(Boolean);return k?k.p:"💬"},chips:p=>[...new Set((p.pages&&p.pages.core||[]).filter(Boolean).map(k=>(CAT[k.c]||CAT.misc)[1]))].slice(0,6),
  load:o=>{B=o;page="core";selI=-1;msg=[];save();drawGrid();drawStrip();if(build)side();preloadRecs().then(()=>{if(build)side()})},current:()=>B,named:n=>{B.name=n;save()},
  onScreen:s=>{build=s==="build";if(build){catchOff();ccOff()}document.body.classList.toggle("build",build);selI=-1;page="core";drawGrid();if(build)side()}});

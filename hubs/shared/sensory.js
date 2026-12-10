@@ -28,7 +28,7 @@
     "#pickScreen .empty{color:var(--mute);font-size:13px}" +
     "#pickScreen .home{max-width:760px;margin:6vh auto 0;text-align:center}" +
     "#pickScreen .home h2{font:700 26px Fredoka,Nunito,sans-serif;margin:0 0 18px}" +
-    "#pickScreen .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}" +
+    "#pickScreen .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}#pickScreen .home{max-width:980px}#pickScreen .bigc.p{background:linear-gradient(135deg,#efe6ff,#fff3c4)}" +
     "#pickScreen .bigc{border:3px solid var(--ink);border-radius:24px;box-shadow:0 4px 0 var(--ink);padding:28px 16px;font:900 22px Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;min-height:210px;justify-content:center;color:var(--ink)}" +
     "#pickScreen .bigc:active{transform:translateY(3px);box-shadow:none}" +
     "#pickScreen .bigc .ce{font-size:64px;line-height:1}#pickScreen .bigc small{font:700 14px Nunito,sans-serif;color:var(--mute)}" +
@@ -81,16 +81,18 @@
       if (pickView === "home") {
         pick.innerHTML = '<div class="home"><div class="two">' +
           '<button class="bigc b" data-act="build"><span class="ce">🛠️</span>Build your own<small>Make one your way</small></button>' +
-          '<button class="bigc s" data-act="shelf"><span class="ce">📚</span>Pick from the shelf<small>' + nPre + " ready-made" + (S.length ? " · " + S.length + " saved" : "") + "</small></button></div>" +
+          '<button class="bigc s" data-act="shelf"><span class="ce">📚</span>' + esc(o.shelfLabel || "Pick from the shelf") + '<small>' + nPre + " ready-made" + (S.length ? " · " + S.length + " saved" : "") + "</small></button>" +
+          (o.homeCards || []).map(function (c, i) { return '<button class="bigc ' + esc(c.cls || "s") + '" data-home="' + i + '"><span class="ce">' + (c.icon || "") + "</span>" + esc(c.label) + (c.small ? "<small>" + esc(c.small) + "</small>" : "") + "</button>"; }).join("") + "</div>" +
           (o.random ? '<button class="rndl" data-act="random">🎲 Surprise me</button>' : "") + "</div>";
         pick.querySelector('[data-act="build"]').onclick = function () { go("build"); };
         pick.querySelector('[data-act="shelf"]').onclick = function () { pickView = "shelf"; drawPick(); };
+        pick.querySelectorAll("[data-home]").forEach(function (b) { b.onclick = function () { o.homeCards[+b.dataset.home].fn(); }; });
         if (o.random) pick.querySelector('[data-act="random"]').onclick = function () { o.load(o.random()); go("play"); };
         return;
       }
       var mine = '<div class="shelf"><h3>⭐ My shelf</h3>' + (S.length ? '<div class="cards">' + S.map(function (p, i) { return card(p, 'data-mine="' + i + '"', '<span class="x" data-del="' + i + '" title="Take off the shelf">✕</span>'); }).join("") + "</div>" : '<div class="cards"><p class="empty">Nothing here yet. Tap 💾 Save on one you build or play, and it lands on this shelf.</p></div>') + "</div>";
       var ready = '<div class="shelf"><h3>🧺 Ready-made</h3><div class="cards">' + Object.keys(o.presets).map(function (k) { return card(o.presets[k], 'data-pre="' + esc(k) + '"'); }).join("") + "</div></div>";
-      pick.innerHTML = '<div class="shelfTop"><button class="back" data-act="home">◂ Back</button><h2>📚 The shelf</h2></div>' + (S.length ? mine + ready : ready + mine);
+      pick.innerHTML = '<div class="shelfTop"><button class="back" data-act="home">◂ Back</button><h2>📚 ' + esc(o.shelfLabel || "The shelf") + '</h2></div>' + (S.length ? mine + ready : ready + mine);
       pick.querySelector('[data-act="home"]').onclick = function () { pickView = "home"; drawPick(); };
       pick.querySelectorAll("[data-pre]").forEach(function (b) { b.onclick = function () { o.load(JSON.parse(JSON.stringify(o.presets[b.dataset.pre]))); go("play"); }; });
       pick.querySelectorAll("[data-mine]").forEach(function (b) { b.onclick = function (e) { if (e.target.dataset.del !== undefined) return; o.load(JSON.parse(JSON.stringify(saved()[+b.dataset.mine]))); go("play"); }; });
