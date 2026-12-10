@@ -19,7 +19,7 @@ body{font:600 14px Nunito,system-ui,sans-serif;color:var(--ink);background:linea
 button{font:inherit;cursor:pointer;color:inherit}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14px;height:calc(100% - 58px)}
 .embed .app{padding:0}.view .app{height:100%}
-.talk{display:flex;flex-direction:column;gap:8px;min-height:0;height:100%}
+.talk{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0;height:100%}
 /* message bar */
 .msg{display:flex;gap:6px;align-items:stretch;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);padding:6px;min-height:84px}
 .strip{flex:1;display:flex;gap:4px;align-items:center;overflow-x:auto;cursor:pointer;padding:0 4px;border-radius:10px}
@@ -66,10 +66,14 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .kbd button{border:2px solid #c9bfd8;background:#fff;border-radius:10px;font:900 20px Nunito,sans-serif;padding:8px 0}
 .lvl{display:flex;gap:4px}.lvl button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 10px;font-weight:900}.lvl button[aria-pressed=true]{background:var(--acc)}
 .ctools{margin-left:auto;display:flex;gap:6px}.crumb .ctools .btn{font-size:13px;background:#fff;padding:4px 10px}.crumb .ctools .btn[aria-pressed=true]{background:var(--acc)}
-.cc{display:flex;align-items:flex-end;gap:8px;background:#141018;color:#fff;border-radius:12px;padding:6px 10px;font:800 var(--ccs,26px)/1.3 Nunito,sans-serif;max-height:calc(var(--ccs,26px)*2.6 + 12px);overflow:hidden}
-.cc[hidden]{display:none}.cct{flex:1;min-width:0}.ccm{opacity:.6}
-.ccw{background:var(--kb);color:#141018;border-bottom:3px solid var(--kc);border-radius:5px;padding:0 4px}
-.ccb{display:flex;gap:4px;align-self:flex-start}.ccb button{background:#2c2433;color:#fff;border:1px solid #574b63;border-radius:8px;font:800 12px Nunito,sans-serif;padding:3px 7px}
+.msg{min-width:0}.mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.mcol .strip{flex:1}
+.cc{display:flex;align-items:center;gap:6px;min-width:0}.cc[hidden],.strip[hidden]{display:none}
+.cct{flex:1;min-width:0;display:flex;gap:4px;align-items:flex-end;overflow-x:auto;scrollbar-width:none;padding:2px 4px}.cct::-webkit-scrollbar{display:none}
+.ccw{flex:none;display:flex;flex-direction:column;align-items:center;min-width:calc(var(--ccs)*1.25);padding:2px 4px;border-radius:10px;border:2px solid transparent;font:900 calc(var(--ccs)*.34) Nunito,sans-serif;line-height:1.1}
+.ccw.on{border-color:var(--kc);background:var(--kb)}.ccw.mid{opacity:.5}
+.ccw .tdpic{width:var(--ccs);height:var(--ccs);object-fit:contain}.ccw .tdpic-emoji{font-size:calc(var(--ccs)*.8);line-height:1}.ccx{display:block;height:var(--ccs)}
+.ccn{color:var(--mute);font-weight:800;font-size:14px}
+.ccb{display:flex;flex-direction:column;gap:3px}.ccb button{background:#fff;border:2px solid var(--line);border-radius:8px;font:900 11px Nunito,sans-serif;padding:2px 6px}
 .heard{font-size:15px;font-weight:800;padding:4px 10px;background:#fff;border:2px dashed var(--line);border-radius:10px;min-height:30px}
 .heard mark{background:#ffe066;border-radius:4px;padding:0 3px}
 .key.caught{outline:5px solid #ffb800;outline-offset:1px;animation:cpulse .9s ease-in-out infinite;z-index:1}
@@ -92,16 +96,15 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
  .pg{display:grid;gap:2mm}.pk{border:1.2mm solid var(--kc);background:var(--kb);border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5mm;font:900 11pt Nunito,sans-serif;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .pk .tdpic{width:16mm;height:16mm;object-fit:contain}.pk .tdpic-emoji{font-size:30pt}.pk.e{border:none;background:none}}
 .view .side{display:none}
-@media(max-width:520px){.mb{min-width:46px;font-size:11px;padding:2px}.mb b{font-size:18px}.mb.spk{min-width:56px}.msg{min-height:64px}.strip .w{min-width:40px}.key span.wd{font-size:10px}.app{padding:8px}}
-@media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.talk{min-height:80vh}}
+@media(max-width:520px){.msg{flex-wrap:wrap}.mcol{flex:1 1 100%}.msg .mb{flex:1}.cc{--ccs:30px!important}.mb{min-width:46px;font-size:11px;padding:2px}.mb b{font-size:18px}.mb.spk{min-width:56px}.msg{min-height:64px}.strip .w{min-width:40px}.key span.wd{font-size:10px}.app{padding:8px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);height:auto}.talk{min-height:80vh}}
 </style>
 </head>
 <body>
 <div class="app">
  <section class="talk" id="talk">
-  <div class="msg"><div class="strip" id="strip" title="Tap to say it all" role="button" aria-label="Message. Tap to speak."></div>
+  <div class="msg"><div class="mcol"><div class="cc" id="cc" hidden aria-live="polite"></div><div class="strip" id="strip" title="Tap to say it all" role="button" aria-label="Message. Tap to speak."></div></div>
    <button class="mb spk" id="spk"><b>🔊</b>Speak</button><button class="mb" id="kbBtn"><b>⌨️</b>ABC</button><button class="mb" id="del"><b>⌫</b>Back</button><button class="mb" id="clr"><b>🗑️</b>Clear</button></div>
-  <div class="cc" id="cc" hidden aria-live="polite"></div>
   <div class="gridwrap"><div class="crumb" id="crumb"></div><div class="heard" id="heard" hidden aria-live="polite"></div><div class="grid" id="grid"></div></div>
  </section>
  <aside class="side" id="side"></aside>
@@ -237,7 +240,7 @@ function drawGrid(){const g=$("#grid"),P=B.pages[page]||[];g.style.gridTemplateC
  if(CC){CC.IX=boardIndex();drawCC()}
  if(CATCH)CATCH.IX=boardIndex();markCaught()}
 function folderName(id){const k=(B.pages.core||[]).find(k=>k&&k.f===id);return k?k.w:id}
-function drawStrip(){$("#strip").innerHTML=msg.length?msg.map(k=>`<span class="w">${k.p?PIC(k.p):""}<span>${esc(k.w)}</span></span>`).join(""):`<span class="ph">Tap words to build a message. Tap here to say it.</span>`}
+function drawStrip(){$("#strip").hidden=!!(window.CC_ON&&!msg.length);$("#strip").innerHTML=msg.length?msg.map(k=>`<span class="w">${k.p?PIC(k.p):""}<span>${esc(k.w)}</span></span>`).join(""):`<span class="ph">Tap words to build a message. Tap here to say it.</span>`}
 $("#grid").addEventListener("pointerdown",e=>{const el=e.target.closest(".key");if(!el||el.classList.contains("hid"))return;el.classList.add("press");setTimeout(()=>el.classList.remove("press"),140)});
 $("#grid").addEventListener("click",e=>{const el=e.target.closest(".key");if(!el)return;const i=+el.dataset.i,P=B.pages[page],k=P[i];
  if(build){selI=i;if(!k){P[i]=K("new word","⭐","misc",1);save()}drawGrid();side();return}
@@ -440,10 +443,14 @@ function ccOn(){if(CC||!SRC)return;CC={fin:[],mid:"",IX:boardIndex(),err:""};
  CC.fn=(fin,mid,err)=>{if(err){CC.err=micMsg(err);CC.mid="";drawCC();EAR.unsub(CC.fn);return}if(fin){CC.fin.push(fin);if(CC.fin.length>8)CC.fin.shift()}CC.mid=mid;drawCC()};
  EAR.sub(CC.fn);drawCC()}
 function ccOff(){if(!CC)return;EAR.unsub(CC.fn);CC=null;drawCC();markCaught()}
-function drawCC(){const el=$("#cc");if(!el)return;if(!CC){el.hidden=true;return}el.hidden=false;el.style.setProperty("--ccs",[16,20,26,34,44][OPT.ccSize??2]+"px");
- const mark=t=>chop(t,CC.IX).map(p=>p.hit?`<b class="ccw" style="${keyStyle(p.hit[0].k.c)}">${esc(ccFmt(p.t))}</b>`:esc(ccFmt(p.t))).join(" ");
- const txt=CC.err?esc(CC.err):(CC.fin.length||CC.mid?CC.fin.map(mark).join(" ")+(CC.mid?` <span class="ccm">${mark(CC.mid)}</span>`:""):`<span class="ccm">Captions on. Start talking…</span>`);
+function drawCC(){const el=$("#cc");if(!el)return;window.CC_ON=!!CC;$("#strip").hidden=!!(CC&&!msg.length);if(!CC){el.hidden=true;return}el.hidden=false;
+ el.style.setProperty("--ccs",[28,36,46,58,72][OPT.ccSize??2]+"px");
+ const card=(p,mid)=>{const k=p.hit&&p.hit[0]&&p.hit[0].k;let pic="";if(k&&k.p)pic=PIC(k.p);else if(OPT.lsAll!==false){const u=symFor(p.t,drawCC);if(u)pic=PIC(u)}
+  return `<span class="ccw ${k?"on":""} ${mid?"mid":""}" style="${k?keyStyle(k.c):""}">${pic||`<span class="ccx"></span>`}<span>${esc(ccFmt(p.t))}</span></span>`};
+ let parts=[];CC.fin.slice(-3).forEach(t=>parts.push(...chop(t,CC.IX).map(p=>card(p,false))));if(CC.mid)parts.push(...chop(CC.mid,CC.IX).map(p=>card(p,true)));parts=parts.slice(-40);
+ const txt=CC.err?`<span class="ccn">${esc(CC.err)}</span>`:(parts.length?parts.join(""):`<span class="ccn">Captions on. Start talking and the words show here as pictures.</span>`);
  el.innerHTML=`<div class="cct">${txt}</div><div class="ccb"><button data-cc="sm" aria-label="Smaller captions">A−</button><button data-cc="lg" aria-label="Bigger captions">A+</button><button data-cc="clr">Clear</button></div>`;
+ const t=el.querySelector(".cct");t.scrollLeft=t.scrollWidth;
  el.querySelectorAll("[data-cc]").forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.cc;if(a==="sm")OPT.ccSize=Math.max(0,(OPT.ccSize??2)-1);if(a==="lg")OPT.ccSize=Math.min(4,(OPT.ccSize??2)+1);if(a==="clr"){CC.fin=[];CC.mid=""}saveOpt();drawCC()})}
 
 addEventListener("resize",()=>{});
