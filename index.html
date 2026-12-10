@@ -66,6 +66,10 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .kbd button{border:2px solid #c9bfd8;background:#fff;border-radius:10px;font:900 20px Nunito,sans-serif;padding:8px 0}
 .lvl{display:flex;gap:4px}.lvl button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 10px;font-weight:900}.lvl button[aria-pressed=true]{background:var(--acc)}
 .ctools{margin-left:auto;display:flex;gap:6px}.crumb .ctools .btn{font-size:13px;background:#fff;padding:4px 10px}.crumb .ctools .btn[aria-pressed=true]{background:var(--acc)}
+.cc{display:flex;align-items:flex-end;gap:8px;background:#141018;color:#fff;border-radius:12px;padding:6px 10px;font:800 var(--ccs,26px)/1.3 Nunito,sans-serif;max-height:calc(var(--ccs,26px)*2.6 + 12px);overflow:hidden}
+.cc[hidden]{display:none}.cct{flex:1;min-width:0}.ccm{opacity:.6}
+.ccw{background:var(--kb);color:#141018;border-bottom:3px solid var(--kc);border-radius:5px;padding:0 4px}
+.ccb{display:flex;gap:4px;align-self:flex-start}.ccb button{background:#2c2433;color:#fff;border:1px solid #574b63;border-radius:8px;font:800 12px Nunito,sans-serif;padding:3px 7px}
 .heard{font-size:15px;font-weight:800;padding:4px 10px;background:#fff;border:2px dashed var(--line);border-radius:10px;min-height:30px}
 .heard mark{background:#ffe066;border-radius:4px;padding:0 3px}
 .key.caught{outline:5px solid #ffb800;outline-offset:1px;animation:cpulse .9s ease-in-out infinite;z-index:1}
@@ -97,6 +101,7 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
  <section class="talk" id="talk">
   <div class="msg"><div class="strip" id="strip" title="Tap to say it all" role="button" aria-label="Message. Tap to speak."></div>
    <button class="mb spk" id="spk"><b>🔊</b>Speak</button><button class="mb" id="kbBtn"><b>⌨️</b>ABC</button><button class="mb" id="del"><b>⌫</b>Back</button><button class="mb" id="clr"><b>🗑️</b>Clear</button></div>
+  <div class="cc" id="cc" hidden aria-live="polite"></div>
   <div class="gridwrap"><div class="crumb" id="crumb"></div><div class="heard" id="heard" hidden aria-live="polite"></div><div class="grid" id="grid"></div></div>
  </section>
  <aside class="side" id="side"></aside>
@@ -223,11 +228,13 @@ function drawGrid(){const g=$("#grid"),P=B.pages[page]||[];g.style.gridTemplateC
  g.innerHTML=P.map((k,i)=>{if(!k)return `<div class="key empty" data-i="${i}">${build?"＋":""}</div>`;const lvlHide=(k.l||1)>(B.level||3);
   if(lvlHide&&!build)return `<div class="key hid" data-i="${i}"></div>`;
   return `<button class="key ${k.f?"fold":""} ${build&&i===selI?"sel":""} ${lvlHide?"hidlvl":""}" data-i="${i}" style="${keyStyle(k.f&&k.c!=="fold"?k.c:k.c)}" aria-label="${esc(k.w)}${k.f?" (more words)":""}">${k.r&&RECURL.has(k.r)?`<span class="mic" title="Says it in your recorded voice">🎙️</span>`:""}${k.v?`<span class="kvid" title="Plays a video">▶</span>`:""}${PIC(k.p)}<span class="wd">${esc(k.w)}</span></button>`}).join("");
- const tools=build?"":`<span class="ctools"><button class="btn sm" id="catchBtn" aria-pressed="${!!CATCH}" ${SRC?"":`disabled title="This browser can't listen. Try Chrome, Edge or Safari."`}>${MIC} ${CATCH?"Catching words":"Catch words"}</button><button class="btn sm" id="listenBtn">${MIC} Listen</button></span>`;
+ const tools=build?"":`<span class="ctools"><button class="btn sm" id="catchBtn" aria-pressed="${!!CATCH}" ${SRC?"":`disabled title="This browser can't listen. Try Chrome, Edge or Safari."`}>${MIC} ${CATCH?"Catching words":"Catch words"}</button><button class="btn sm" id="ccBtn" aria-pressed="${!!CC}" ${SRC?"":"disabled"}>CC ${CC?"Captions on":"Captions"}</button><button class="btn sm" id="listenBtn">${MIC} Listen</button></span>`;
  $("#crumb").innerHTML=(page==="core"?(build?`<span>Main board</span>`:""):`<button id="home">⬅ Back</button><span>${esc(folderName(page))}</span>`)+tools;
  const h=$("#home");if(h)h.onclick=()=>{page="core";selI=-1;drawGrid();if(build)side()};
  const cb=$("#catchBtn");if(cb)cb.onclick=()=>{CATCH?catchOff():catchOn();drawGrid()};
  const lb=$("#listenBtn");if(lb)lb.onclick=()=>openListen();
+ const ccb=$("#ccBtn");if(ccb)ccb.onclick=()=>{CC?ccOff():ccOn();drawGrid()};
+ if(CC){CC.IX=boardIndex();drawCC()}
  if(CATCH)CATCH.IX=boardIndex();markCaught()}
 function folderName(id){const k=(B.pages.core||[]).find(k=>k&&k.f===id);return k?k.w:id}
 function drawStrip(){$("#strip").innerHTML=msg.length?msg.map(k=>`<span class="w">${k.p?PIC(k.p):""}<span>${esc(k.w)}</span></span>`).join(""):`<span class="ph">Tap words to build a message. Tap here to say it.</span>`}
@@ -420,11 +427,24 @@ function catchOn(){if(CATCH||!SRC)return;CATCH={IX:boardIndex(),last:"",tm:0,fn:
  EAR.sub(CATCH.fn)}
 function catchOff(){if(!CATCH)return;EAR.unsub(CATCH.fn);clearTimeout(CATCH.tm);CATCH=null;CW=new WeakMap()}
 const HOLD=3500;
-function markCaught(){const h=$("#heard");if(!h)return;h.hidden=!CATCH;if(!CATCH)return;h.innerHTML=CATCH.last?`Heard: ${CATCH.last}`:`<span class="note">${MIC} Listening for words on this board…</span>`;
+function markCaught(){const h=$("#heard");if(!h)return;h.hidden=!CATCH||!!CC;if(!CATCH)return;h.innerHTML=CATCH.last?`Heard: ${CATCH.last}`:`<span class="note">${MIC} Listening for words on this board…</span>`;
  const now=Date.now(),P=B.pages[page]||[],fresh=k=>k&&CW.has(k)&&now-CW.get(k)<HOLD;
  document.querySelectorAll("#grid .key").forEach(el=>{const k=P[+el.dataset.i];if(!k){return}
   el.classList.toggle("caught",fresh(k));el.classList.toggle("caughtf",!!(k.f&&!fresh(k)&&(B.pages[k.f]||[]).some(fresh)))});
  clearTimeout(CATCH.tm);CATCH.tm=setTimeout(markCaught,600)}
+
+/* ---------- Captions: live CC of what is said, in a bar under the message ---------- */
+let CC=null;
+const ccFmt=t=>t.replace(/\bi\b/g,"I");
+function ccOn(){if(CC||!SRC)return;CC={fin:[],mid:"",IX:boardIndex(),err:""};
+ CC.fn=(fin,mid,err)=>{if(err){CC.err=micMsg(err);CC.mid="";drawCC();EAR.unsub(CC.fn);return}if(fin){CC.fin.push(fin);if(CC.fin.length>8)CC.fin.shift()}CC.mid=mid;drawCC()};
+ EAR.sub(CC.fn);drawCC()}
+function ccOff(){if(!CC)return;EAR.unsub(CC.fn);CC=null;drawCC();markCaught()}
+function drawCC(){const el=$("#cc");if(!el)return;if(!CC){el.hidden=true;return}el.hidden=false;el.style.setProperty("--ccs",[16,20,26,34,44][OPT.ccSize??2]+"px");
+ const mark=t=>chop(t,CC.IX).map(p=>p.hit?`<b class="ccw" style="${keyStyle(p.hit[0].k.c)}">${esc(ccFmt(p.t))}</b>`:esc(ccFmt(p.t))).join(" ");
+ const txt=CC.err?esc(CC.err):(CC.fin.length||CC.mid?CC.fin.map(mark).join(" ")+(CC.mid?` <span class="ccm">${mark(CC.mid)}</span>`:""):`<span class="ccm">Captions on. Start talking…</span>`);
+ el.innerHTML=`<div class="cct">${txt}</div><div class="ccb"><button data-cc="sm" aria-label="Smaller captions">A−</button><button data-cc="lg" aria-label="Bigger captions">A+</button><button data-cc="clr">Clear</button></div>`;
+ el.querySelectorAll("[data-cc]").forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.cc;if(a==="sm")OPT.ccSize=Math.max(0,(OPT.ccSize??2)-1);if(a==="lg")OPT.ccSize=Math.min(4,(OPT.ccSize??2)+1);if(a==="clr"){CC.fin=[];CC.mid=""}saveOpt();drawCC()})}
 
 addEventListener("resize",()=>{});
 drawGrid();drawStrip();preloadRecs();
@@ -432,7 +452,7 @@ drawGrid();drawStrip();preloadRecs();
 const SHELL=VSShell({remember:true,title:"Talk (AAC)",icon:"💬",savedKey:"vs:aacBoards",presets:PRESETS,playLabel:"💬 Talk",
  emoji:p=>{const k=(p.pages&&p.pages.core||[]).find(Boolean);return k?k.p:"💬"},chips:p=>[...new Set((p.pages&&p.pages.core||[]).filter(Boolean).map(k=>(CAT[k.c]||CAT.misc)[1]))].slice(0,6),
  load:o=>{B=o;page="core";selI=-1;msg=[];save();drawGrid();drawStrip();if(build)side();preloadRecs().then(()=>{if(build)side()})},current:()=>B,named:n=>{B.name=n;save()},
- onScreen:s=>{build=s==="build";if(build)catchOff();document.body.classList.toggle("build",build);selI=-1;page="core";drawGrid();if(build)side()}});
+ onScreen:s=>{build=s==="build";if(build){catchOff();ccOff()}document.body.classList.toggle("build",build);selI=-1;page="core";drawGrid();if(build)side()}});
 </script>
 </body>
 </html>

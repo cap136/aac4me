@@ -10,6 +10,7 @@ Core-word communication boards: words stay in the same spots, levels add more, a
 - **Print** a single page or the main board with every folder.
 - **Full screen lock** keeps students on the board; grown-ups unlock to edit.
 - **Listen** turns speech into pictures on a big screen you can show the class. Words on the board use the board's pictures; other words get ARASAAC symbols. You can also type to show words.
+- **Captions** (CC) shows what's being said as live captions in a bar under the message bar. Words that are on the board are highlighted in their board color. A− / A+ change the size.
 - **Catch words** listens while you talk and lights up the buttons you say, so you can model on the board. Folders with a word you said get a dashed outline.
 
 Starter core word boards (on the shelf):
