@@ -11,7 +11,7 @@
 <script src="config.js?v=aac4me1"></script>
 <script src="hubs/shared/vsset.js?v=aac4me1"></script>
 <script src="pics.js?v=aac4me1"></script>
-<script src="hubs/shared/themes.js?v=aac4me1"></script>
+<script src="hubs/shared/themes.js?v=yt1"></script>
 <style>
 :root{--ink:#1d1626;--mute:#6b6478;--line:#e4dcef;--soft:#f6f1fb;--acc:#ffcf3f}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -56,6 +56,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 input[type=text],select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 8px;width:100%}
 label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13px;margin-bottom:6px}
 .chk{display:flex;gap:6px;align-items:center;font-weight:800}
+.key .kvid{position:absolute;bottom:4px;right:6px;width:20px;height:20px;border-radius:50%;background:rgba(29,22,38,.75);color:#fff;font-size:10px;display:grid;place-items:center;line-height:1}
 .key .mic{display:none;position:absolute;top:3px;left:5px;font-size:13px}.build .key .mic{display:block}
 .recbox{border:2px solid var(--line);border-radius:12px;padding:8px;margin-top:8px;background:var(--soft)}
 .btn.rec{background:#e2453c;color:#fff;animation:recp 1s infinite}@keyframes recp{50%{opacity:.7}}
@@ -168,7 +169,7 @@ const keyStyle=c=>{const k=CAT[c]||CAT.misc;return `--kc:${k[1]};--kb:${k[2]}`};
 function drawGrid(){const g=$("#grid"),P=B.pages[page]||[];g.style.gridTemplateColumns=`repeat(${B.cols},1fr)`;g.style.gridTemplateRows=`repeat(${B.rows},1fr)`;
  g.innerHTML=P.map((k,i)=>{if(!k)return `<div class="key empty" data-i="${i}">${build?"＋":""}</div>`;const lvlHide=(k.l||1)>(B.level||3);
   if(lvlHide&&!build)return `<div class="key hid" data-i="${i}"></div>`;
-  return `<button class="key ${k.f?"fold":""} ${build&&i===selI?"sel":""} ${lvlHide?"hidlvl":""}" data-i="${i}" style="${keyStyle(k.f&&k.c!=="fold"?k.c:k.c)}" aria-label="${esc(k.w)}${k.f?" (more words)":""}">${k.r&&RECURL.has(k.r)?`<span class="mic" title="Says it in your recorded voice">🎙️</span>`:""}${PIC(k.p)}<span class="wd">${esc(k.w)}</span></button>`}).join("");
+  return `<button class="key ${k.f?"fold":""} ${build&&i===selI?"sel":""} ${lvlHide?"hidlvl":""}" data-i="${i}" style="${keyStyle(k.f&&k.c!=="fold"?k.c:k.c)}" aria-label="${esc(k.w)}${k.f?" (more words)":""}">${k.r&&RECURL.has(k.r)?`<span class="mic" title="Says it in your recorded voice">🎙️</span>`:""}${k.v?`<span class="kvid" title="Plays a video">▶</span>`:""}${PIC(k.p)}<span class="wd">${esc(k.w)}</span></button>`}).join("");
  $("#crumb").innerHTML=page==="core"?(build?`<span>Main board</span>`:""):`<button id="home">⬅ Back</button><span>${esc(folderName(page))}</span>`;
  const h=$("#home");if(h)h.onclick=()=>{page="core";selI=-1;drawGrid();if(build)side()}}
 function folderName(id){const k=(B.pages.core||[]).find(k=>k&&k.f===id);return k?k.w:id}
@@ -178,7 +179,7 @@ $("#grid").addEventListener("click",e=>{const el=e.target.closest(".key");if(!el
  if(build){selI=i;if(!k){P[i]=K("new word","⭐","misc",1);save()}drawGrid();side();return}
  if(!k||(k.l||1)>(B.level||3))return;
  if(k.f){if(!B.pages[k.f])B.pages[k.f]=fit([],B.cols*B.rows);page=k.f;if(OPT.speakEach)speakOne(k);drawGrid();return}
- msg.push({w:k.say||k.w,p:k.p,r:k.r||""});drawStrip();if(OPT.speakEach)speakOne(k);if(page!=="core"&&OPT.autoHome){page="core";drawGrid()}});
+ msg.push({w:k.say||k.w,p:k.p,r:k.r||""});drawStrip();if(OPT.speakEach)speakOne(k);if(k.v&&window.VSThemes)VSThemes.play(k.v,{name:k.w});if(page!=="core"&&OPT.autoHome){page="core";drawGrid()}});
 $("#strip").onclick=()=>speakMsg();
 $("#spk").onclick=()=>speakMsg();
 $("#del").onclick=()=>{msg.pop();drawStrip()};
@@ -202,6 +203,9 @@ function side(){const P=B.pages[page]||[],k=P[selI];
   <div class="row" style="margin-top:2px"><button class="btn sm" id="kfind">🔎 Find a picture</button><label class="btn sm" style="display:inline-flex;align-items:center">📷 My photo<input type="file" accept="image/*" hidden id="kph"></label>${k.p?`<button class="btn sm" id="knop">No picture</button>`:""}</div>
   <p class="note" id="kphm" role="status">Take a photo or pick one from your phone or computer. It's made small and kept on this device.</p>
   <div class="recbox" id="krec"></div>
+  <div class="recbox"><b>Plays a video</b>${k.v?` <span class="note">· tapping this button also plays the video</span>`:""}
+   <div class="row" style="margin-top:6px"><select id="kvSel" aria-label="Video this button plays" style="flex:1;min-width:150px"><option value="">No video</option>${(window.VSThemes?VSThemes.videos():[]).map(v=>`<option value="${esc(v.url)}" ${k.v&&VSThemes.ytId(k.v)===VSThemes.ytId(v.url)?"selected":""}>${esc((v.name||"Video")+" ("+v.theme+")")}</option>`).join("")}${k.v&&window.VSThemes&&!VSThemes.videos().some(v=>VSThemes.ytId(v.url)===VSThemes.ytId(k.v))?`<option value="${esc(k.v)}" selected>My link</option>`:""}</select>${k.v?`<button class="btn sm" id="kvPlay">Play</button>`:""}</div>
+   <div class="row" style="margin-top:6px"><input type="text" id="kvUrl" placeholder="Paste a YouTube link" aria-label="YouTube link for this button" style="flex:1;min-width:150px"></div><p class="note" id="kvm" role="status" style="margin:4px 0 0">Or pick a video from your themes above.</p></div>
   <div class="note">Kind of word (sets the color)</div><div class="cats">${Object.entries(CAT).filter(([c])=>c!=="fold").map(([c,[n,b,f]])=>`<button data-kc="${c}" style="--kc:${b};--kb:${f}" aria-pressed="${k.c===c}">${esc(n)}</button>`).join("")}</div>
   ${page==="core"?`<div class="row" style="margin-top:8px"><span class="note" style="margin:0">Shows at level</span><div class="lvl">${[1,2,3].map(l=>`<button data-kl="${l}" aria-pressed="${(k.l||1)===l}">${l}</button>`).join("")}</div></div>
   <label class="chk" style="margin-top:8px"><input type="checkbox" id="kf" ${k.f?"checked":""}> Opens a page of more words (a folder)</label>${k.f?`<button class="btn sm" id="kgo" style="margin-top:4px">📂 Edit the "${esc(k.w)}" page</button>`:""}`:""}
@@ -225,6 +229,9 @@ function side(){const P=B.pages[page]||[],k=P[selI];
    shrinkPhoto(f).then(u=>{k.p=u;re()}).catch(()=>{m.textContent="That file didn't open as a picture. Try a JPG or PNG."})};
   const knop=E.querySelector("#knop");if(knop)knop.onclick=()=>{k.p="";re()};
   recUI(k);
+  const kvs=E.querySelector("#kvSel");if(kvs)kvs.onchange=()=>{k.v=kvs.value;if(k.v&&!(window.TDPics&&TDPics.isImg(k.p)))k.p=VSThemes.thumb(k.v);re()};
+  const kvu=E.querySelector("#kvUrl");if(kvu)kvu.onchange=()=>{const u=kvu.value.trim();if(!u)return;if(!window.VSThemes||!VSThemes.ytId(u)){E.querySelector("#kvm").textContent="That doesn't look like a YouTube link.";return}k.v=u;if(!(window.TDPics&&TDPics.isImg(k.p)))k.p=VSThemes.thumb(u);re()};
+  const kvp=E.querySelector("#kvPlay");if(kvp)kvp.onclick=()=>VSThemes.play(k.v,{name:k.w});
   E.querySelectorAll("[data-kc]").forEach(b=>b.onclick=()=>{k.c=b.dataset.kc;re()});E.querySelectorAll("[data-kl]").forEach(b=>b.onclick=()=>{k.l=+b.dataset.kl;re()});
   const kf=E.querySelector("#kf");if(kf)kf.onchange=()=>{if(kf.checked){k.f=k.f||("f"+Date.now().toString(36));if(!B.pages[k.f])B.pages[k.f]=fit([],B.cols*B.rows);k.c="fold"}else{k.f="";if(k.c==="fold")k.c="misc"}re()};
   const kg=E.querySelector("#kgo");if(kg)kg.onclick=()=>{page=k.f;selI=-1;drawGrid();side()};
