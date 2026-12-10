@@ -6,12 +6,12 @@
 <title>aac4me</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="aac4me: core-word communication boards with your own pictures and recorded voices.">
-<script src="scope.js?v=aac4me1"></script>
+<script src="scope.js?v=aac4me2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
-<script src="config.js?v=aac4me1"></script>
-<script src="hubs/shared/vsset.js?v=aac4me1"></script>
-<script src="pics.js?v=aac4me1"></script>
-<script src="hubs/shared/themes.js?v=yt1"></script>
+<script src="config.js?v=aac4me2"></script>
+<script src="hubs/shared/vsset.js?v=aac4me2"></script>
+<script src="pics.js?v=aac4me2"></script>
+<script src="hubs/shared/themes.js?v=aac4me2yt"></script>
 <style>
 :root{--ink:#1d1626;--mute:#6b6478;--line:#e4dcef;--soft:#f6f1fb;--acc:#ffcf3f}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -65,12 +65,30 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .kbd{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
 .kbd button{border:2px solid #c9bfd8;background:#fff;border-radius:10px;font:900 20px Nunito,sans-serif;padding:8px 0}
 .lvl{display:flex;gap:4px}.lvl button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 10px;font-weight:900}.lvl button[aria-pressed=true]{background:var(--acc)}
+.ctools{margin-left:auto;display:flex;gap:6px}.crumb .ctools .btn{font-size:13px;background:#fff;padding:4px 10px}.crumb .ctools .btn[aria-pressed=true]{background:var(--acc)}
+.heard{font-size:15px;font-weight:800;padding:4px 10px;background:#fff;border:2px dashed var(--line);border-radius:10px;min-height:30px}
+.heard mark{background:#ffe066;border-radius:4px;padding:0 3px}
+.key.caught{outline:5px solid #ffb800;outline-offset:1px;animation:cpulse .9s ease-in-out infinite;z-index:1}
+@keyframes cpulse{50%{transform:scale(1.05);box-shadow:0 0 0 6px rgba(255,184,0,.35)}}
+.key.caughtf{outline:4px dashed #ffb800;outline-offset:1px}
+.ls{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#fff8ec,#f3ecfb);display:flex;flex-direction:column;gap:8px;padding:12px;--ls:150px}
+.lsbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lsT{font:700 20px Fredoka,Nunito,sans-serif;margin-right:4px}.lsS{color:var(--mute);font-weight:800}.lsSp{flex:1}
+.lsBody{flex:1;overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.lsRow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.lsRow.mid{opacity:.5}
+.lsc{width:var(--ls);border:3px solid var(--kc,#d9d2e4);background:var(--kb,#fff);border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;font:900 calc(var(--ls)*.16) Nunito,sans-serif}
+.lsc .tdpic{width:calc(var(--ls)*.7);height:calc(var(--ls)*.7);object-fit:contain}.lsc .tdpic-emoji{font-size:calc(var(--ls)*.5)}
+.lsNo{display:block;height:calc(var(--ls)*.7)}
+.lsEmpty{color:var(--mute);font-size:18px;margin:4px}
+.lsType{display:flex;gap:6px}.lsType input{flex:1}
+.lsCr{color:var(--mute);font-size:11px;margin:0}
+.ls:fullscreen .lsType,.ls:fullscreen .lsCr{display:none}
 #printArea{display:none}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block}
  .pp{page-break-after:always;padding:6mm}.pp h2{font:700 18pt Fredoka,Nunito,sans-serif;margin:0 0 4mm}
  .pg{display:grid;gap:2mm}.pk{border:1.2mm solid var(--kc);background:var(--kb);border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5mm;font:900 11pt Nunito,sans-serif;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .pk .tdpic{width:16mm;height:16mm;object-fit:contain}.pk .tdpic-emoji{font-size:30pt}.pk.e{border:none;background:none}}
 .view .side{display:none}
+@media(max-width:520px){.mb{min-width:46px;font-size:11px;padding:2px}.mb b{font-size:18px}.mb.spk{min-width:56px}.msg{min-height:64px}.strip .w{min-width:40px}.key span.wd{font-size:10px}.app{padding:8px}}
 @media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.talk{min-height:80vh}}
 </style>
 </head>
@@ -79,13 +97,13 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
  <section class="talk" id="talk">
   <div class="msg"><div class="strip" id="strip" title="Tap to say it all" role="button" aria-label="Message. Tap to speak."></div>
    <button class="mb spk" id="spk"><b>🔊</b>Speak</button><button class="mb" id="kbBtn"><b>⌨️</b>ABC</button><button class="mb" id="del"><b>⌫</b>Back</button><button class="mb" id="clr"><b>🗑️</b>Clear</button></div>
-  <div class="gridwrap"><div class="crumb" id="crumb"></div><div class="grid" id="grid"></div></div>
+  <div class="gridwrap"><div class="crumb" id="crumb"></div><div class="heard" id="heard" hidden aria-live="polite"></div><div class="grid" id="grid"></div></div>
  </section>
  <aside class="side" id="side"></aside>
 </div>
 <div id="printArea"></div>
-<script src="hubs/shared/sensory.js?v=aac4me1"></script>
-<script src="hubs/shared/lock.js?v=aac4me1"></script>
+<script src="hubs/shared/sensory.js?v=aac4me2"></script>
+<script src="hubs/shared/lock.js?v=aac4me2"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
@@ -119,8 +137,43 @@ function folders(){const farm=FARM;return{
   :N([["read","📖"],["write","✏️"],["math","🔢"],["computer","💻"],["recess","🛝"],["lunch","🍱"],["art","🎨"],["music","🎵"],["gym","🏃"],["line up","🚶"],["bathroom","🚻"],["break","🧸"],["homework","📝"],["bus","🚌"],["friends","🧑‍🤝‍🧑"],["done","✅"]])}}
 function fit(list,n){const a=list.slice(0,n);while(a.length<n)a.push(null);return a}
 function mkBoard(name,desc,cols,rows,page,folds,level){const n=cols*rows,pages={core:fit(page,n)};for(const k in (folds||{}))pages[k]=fit(folds[k],n);return{name,desc,cols,rows,level:level||3,pages}}
+/* ---------- starter core word sets (pictures: ARASAAC symbols) ---------- */
+const SYM=id=>id?`https://static.arasaac.org/pictograms/${id}/${id}_300.png`:"";
+const W=(w,id,c,l)=>K(w,SYM(id),c,l||1);
+/* Project Core Universal Core: 36 words (Center for Literacy and Disability Studies, UNC) */
+const PCORE=[
+ W("I",6632,"pron"),W("you",6625,"pron"),W("he",6480,"pron"),W("she",7028,"pron"),W("it",31670,"pron"),W("that",7091,"pron"),
+ W("want",5441,"verb"),W("like",37826,"verb"),W("get",24208,"verb"),W("go",8142,"verb"),W("make",11749,"verb"),W("look",6564,"verb"),
+ W("do",32751,"verb"),W("help",32648,"verb"),W("put",32757,"verb"),W("turn",6006,"verb"),W("open",24825,"verb"),W("stop",8289,"verb"),
+ W("more",5508,"misc"),W("all",5596,"misc"),W("some",5374,"misc"),W("different",32394,"desc"),W("same",32392,"desc"),W("good",4581,"desc"),
+ W("in",7034,"prep"),W("on",7814,"prep"),W("up",5388,"prep"),W("here",5382,"misc"),W("not",34021,"neg"),W("finished",28429,"soc"),
+ W("what",22620,"q"),W("where",7764,"q"),W("who",9853,"q"),W("when",22621,"q"),W("why",36719,"q"),W("can",35949,"verb")];
+/* AssistiveWare Core Word Classroom: the Core Word of the Week words */
+const AWCORE=[
+ W("I",6632,"pron"),W("you",6625,"pron"),W("he",6480,"pron"),W("she",7028,"pron"),W("it",31670,"pron"),W("we",7184,"pron"),W("they",7032,"pron"),W("this",7095,"pron"),W("that",7091,"pron"),
+ W("want",5441,"verb"),W("like",37826,"verb"),W("need",37160,"verb"),W("get",24208,"verb"),W("go",8142,"verb"),W("make",11749,"verb"),W("look",6564,"verb"),W("see",2474,"verb"),W("put",32757,"verb"),
+ W("do",32751,"verb"),W("have",7271,"verb"),W("help",32648,"verb"),W("is",0,"verb"),W("can",35949,"verb"),W("turn",6006,"verb"),W("stop",8289,"verb"),W("all done",28429,"soc"),W("more",5508,"misc"),
+ W("good",4581,"desc"),W("bad",5504,"desc"),W("different",32394,"desc"),W("some",5374,"misc"),W("all",5596,"misc"),W("up",5388,"prep"),W("down",5355,"prep"),W("in",7034,"prep"),W("out",2806,"prep"),
+ W("on",7814,"prep"),W("off",21365,"prep"),W("over",5451,"prep"),W("here",5382,"misc"),W("not",34021,"neg"),W("what",22620,"q"),W("where",7764,"q"),W("who",9853,"q"),W("when",22621,"q")];
+/* AAC Language Lab: 100 high frequency core words. Level 1 = the words that are also Universal Core */
+const UCORE=new Set(PCORE.map(k=>k.w.toLowerCase()).concat(["all done"]));
+const LAB=[
+ ["pron",[["I",6632],["me",2617],["my",12264],["mine",12266],["you",6625],["it",31670],["he",6480],["she",7028],["we",7184],["they",7032]]],
+ ["q",[["what",22620],["when",22621],["where",7764],["who",9853],["why",36719],["how",22619]]],
+ ["soc",[["yes",5584],["no",5526],["please",8195],["thank you",8129],["hi",6522],["hello",6009],["goodbye",6028]]],
+ ["verb",[["be",36480],["is",0],["am",0],["are",0],["was",0],["were",0],["do",32751],["did",0],["can",35949],["have",7271],["will",35629]]],
+ ["verb",[["go",8142],["stop",8289],["turn",6006],["make",11749],["look",6564],["see",2474],["find",24742],["put",32757],["open",24825],["close",24976],["eat",6456],["drink",6061],["get",24208],["help",32648],["want",5441],["need",37160],["say",9693],["tell",5973],["come",32669],["read",28643],["like",37826],["feel",30197],["color",5968],["let's",0],["work",6624],["play",23392],["all done",28429]]],
+ ["desc",[["more",5508],["one",2627],["big",4658],["little",7209],["fast",5306],["slow",4676],["same",32392],["different",32394],["pretty",11194],["red",2808],["blue",4869],["yellow",2648],["good",4581],["bad",5504],["new",11316],["old",21008],["happy",35533],["sad",35545]]],
+ ["prep",[["on",7814],["off",21365],["in",7034],["out",2806],["up",5388],["down",5355],["to",7041],["for",7194],["under",7047],["with",7064]]],
+ ["misc",[["this",7095],["that",7091],["some",5374],["all",5596],["and",11399],["but",11377]]],
+ ["misc",[["not",34021],["now",13026],["here",5382],["there",6906],["away",30385],["again",37163]]]];
+function labBoard(){const cols=12,rows=9,flat=[];LAB.forEach(([c,list])=>list.forEach(([w,id])=>flat.push(W(w,id,w==="more"?"misc":w==="not"?"neg":c,UCORE.has(w.toLowerCase())?1:2))));
+ const page=new Array(cols*rows).fill(null);flat.forEach((k,i)=>{const x=Math.floor(i/rows),y=i%rows;page[y*cols+x]=k});return{name:"100 Core Words (AAC Language Lab)",desc:"AAC Language Lab's 100 high frequency core words. Level 1 shows the Universal Core words",cols,rows,level:3,pages:{core:page}}}
 const PRESETS={
  core40:mkBoard("Core 40","Same spots every time. Levels add words",8,5,corePage(),folders(),1),
+ ucore:mkBoard("Universal Core 36 (Project Core)","Project Core's 36 most useful words",6,6,PCORE,{},3),
+ awcore:mkBoard("Core Word Classroom (AssistiveWare)","AssistiveWare's Core Word of the Week words",9,5,AWCORE,{},3),
+ lab100:labBoard(),
  first12:mkBoard("First words","12 big buttons to start",4,3,[K("want","🤲","verb"),K("more","➕","misc"),K("all done","✅","soc"),K("help","🆘","verb"),K("yes","👍","soc"),K("no","👎","neg"),K("stop","✋","verb"),K("go","🟢","verb"),K("eat","🍽️","verb"),K("drink","🥤","verb"),K(FARM?"break":"play",FARM?"☕":"🧸","verb"),K("bathroom","🚻","noun")]),
  feelings:mkBoard("Feelings check-in","I feel… and what I need",4,4,[K("I feel","🙋","pron"),K("happy","😀","desc"),K("sad","😢","desc"),K("mad","😠","desc"),K("I need","🤲","verb"),K("scared","😨","desc"),K("tired","😴","desc"),K("sick","🤒","desc"),K("break","🛋️","noun"),K("calm","😌","desc"),K("worried","😟","desc"),K("hurt","🤕","desc"),K("hug","🤗","noun"),K("help","🆘","verb"),K("quiet","🤫","desc"),K("okay","🙂","desc")]),
  snack:mkBoard("Snack time","Ask for food and drinks",5,3,[K("I want","🤲","verb"),K("more","➕","misc"),K("all done","✅","soc"),K("please","🙏","soc"),K("thank you","💐","soc"),K("cracker","🍘","noun"),K("apple","🍎","noun"),K("cheese","🧀","noun"),K("cookie","🍪","noun"),K("pretzel","🥨","noun"),K("water","💧","noun"),K("milk","🥛","noun"),K("juice","🧃","noun"),K("help","🆘","verb"),K("yucky","🤢","desc")]),
@@ -166,12 +219,16 @@ async function speakMsg(){if(!msg.length)return;stopAll();const t=TOKEN;
 
 /* ---------- drawing the board ---------- */
 const keyStyle=c=>{const k=CAT[c]||CAT.misc;return `--kc:${k[1]};--kb:${k[2]}`};
-function drawGrid(){const g=$("#grid"),P=B.pages[page]||[];g.style.gridTemplateColumns=`repeat(${B.cols},1fr)`;g.style.gridTemplateRows=`repeat(${B.rows},1fr)`;
+function drawGrid(){const g=$("#grid"),P=B.pages[page]||[];g.style.gridTemplateColumns=`repeat(${B.cols},minmax(0,1fr))`;g.style.gridTemplateRows=`repeat(${B.rows},minmax(0,1fr))`;
  g.innerHTML=P.map((k,i)=>{if(!k)return `<div class="key empty" data-i="${i}">${build?"＋":""}</div>`;const lvlHide=(k.l||1)>(B.level||3);
   if(lvlHide&&!build)return `<div class="key hid" data-i="${i}"></div>`;
   return `<button class="key ${k.f?"fold":""} ${build&&i===selI?"sel":""} ${lvlHide?"hidlvl":""}" data-i="${i}" style="${keyStyle(k.f&&k.c!=="fold"?k.c:k.c)}" aria-label="${esc(k.w)}${k.f?" (more words)":""}">${k.r&&RECURL.has(k.r)?`<span class="mic" title="Says it in your recorded voice">🎙️</span>`:""}${k.v?`<span class="kvid" title="Plays a video">▶</span>`:""}${PIC(k.p)}<span class="wd">${esc(k.w)}</span></button>`}).join("");
- $("#crumb").innerHTML=page==="core"?(build?`<span>Main board</span>`:""):`<button id="home">⬅ Back</button><span>${esc(folderName(page))}</span>`;
- const h=$("#home");if(h)h.onclick=()=>{page="core";selI=-1;drawGrid();if(build)side()}}
+ const tools=build?"":`<span class="ctools"><button class="btn sm" id="catchBtn" aria-pressed="${!!CATCH}" ${SRC?"":`disabled title="This browser can't listen. Try Chrome, Edge or Safari."`}>${MIC} ${CATCH?"Catching words":"Catch words"}</button><button class="btn sm" id="listenBtn">${MIC} Listen</button></span>`;
+ $("#crumb").innerHTML=(page==="core"?(build?`<span>Main board</span>`:""):`<button id="home">⬅ Back</button><span>${esc(folderName(page))}</span>`)+tools;
+ const h=$("#home");if(h)h.onclick=()=>{page="core";selI=-1;drawGrid();if(build)side()};
+ const cb=$("#catchBtn");if(cb)cb.onclick=()=>{CATCH?catchOff():catchOn();drawGrid()};
+ const lb=$("#listenBtn");if(lb)lb.onclick=()=>openListen();
+ if(CATCH)CATCH.IX=boardIndex();markCaught()}
 function folderName(id){const k=(B.pages.core||[]).find(k=>k&&k.f===id);return k?k.w:id}
 function drawStrip(){$("#strip").innerHTML=msg.length?msg.map(k=>`<span class="w">${k.p?PIC(k.p):""}<span>${esc(k.w)}</span></span>`).join(""):`<span class="ph">Tap words to build a message. Tap here to say it.</span>`}
 $("#grid").addEventListener("pointerdown",e=>{const el=e.target.closest(".key");if(!el||el.classList.contains("hid"))return;el.classList.add("press");setTimeout(()=>el.classList.remove("press"),140)});
@@ -196,7 +253,7 @@ $("#kbBtn").onclick=()=>{let w="";const box=document.createElement("div");box.st
   if(b.dataset.add!==undefined&&w.trim()){msg.push({w:w.trim(),p:"🔤"});drawStrip();if(OPT.speakEach)say(w);box.remove()}}};
 
 /* ---------- 🛠️ Build ---------- */
-const SIZES=[[2,1],[3,2],[4,3],[5,3],[4,4],[6,4],[8,5],[10,6]];
+const SIZES=[[2,1],[3,2],[4,3],[5,3],[4,4],[6,4],[6,6],[8,5],[9,5],[10,6],[12,9]];
 function resize(c,r){const old=B;for(const id in B.pages){const P=B.pages[id],np=new Array(c*r).fill(null);P.forEach((k,i)=>{const x=i%old.cols,y=Math.floor(i/old.cols);if(k&&x<c&&y<r)np[y*c+x]=k});B.pages[id]=np}B.cols=c;B.rows=r;selI=-1}
 function side(){const P=B.pages[page]||[],k=P[selI];
  const ed=k?`<h3>✏️ This button</h3><div class="row" style="align-items:flex-start"><button class="picbtn" id="kpic" aria-label="Change picture">${PIC(k.p)}</button><div style="flex:1"><label class="f">Word<input type="text" id="kw" value="${esc(k.w)}" maxlength="30"></label><label class="f">Says (if different)<input type="text" id="ks" value="${esc(k.say||"")}" maxlength="80" placeholder="${esc(k.w)}"></label></div></div>
@@ -274,13 +331,108 @@ function stopRec(){if(REC&&REC.mr.state!=="inactive")REC.mr.stop()}
 function printBoards(ids){const lv=$("#prLvl")&&$("#prLvl").checked;
  $("#printArea").innerHTML=ids.map(id=>{const P=B.pages[id]||[];return `<div class="pp"><h2>${esc(id==="core"?B.name:folderName(id))}</h2><div class="pg" style="grid-template-columns:repeat(${B.cols},1fr);grid-auto-rows:${Math.min(42,Math.floor(230/B.rows))}mm">${P.map(k=>!k||(lv&&(k.l||1)>(B.level||3))?`<div class="pk e"></div>`:`<div class="pk" style="${keyStyle(k.c)}">${PIC(k.p)}<span>${esc(k.w)}</span></div>`).join("")}</div></div>`}).join("");
  const imgs=[...document.querySelectorAll("#printArea img")];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,3000)}))).then(()=>{try{window.print()}catch(e){}})}
+/* ---------- Listen: hear speech and show it as pictures ---------- */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const MIC=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2z"/></svg>`;
+const talkingNow=()=>{try{return speechSynthesis.speaking||!AUD.paused}catch(e){return false}};
+/* one microphone shared by the Listen screen and Catch words */
+const EAR={subs:new Set(),rec:null,on:false,err:"",
+ sub(f){this.subs.add(f);this.start()},unsub(f){this.subs.delete(f);if(!this.subs.size)this.stop()},
+ start(){if(!SRC||this.on)return;this.on=true;this.err="";this.go()},
+ go(){const r=new SRC();r.lang=OPT.lsLang||"en-US";r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{if(talkingNow())return;let fin="",mid="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=" "+t;else mid+=" "+t}
+   this.subs.forEach(f=>f(fin.trim(),mid.trim()))};
+  r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture"){this.err=e.error;this.on=false;this.subs.forEach(f=>f("","",e.error))}};
+  r.onend=()=>{if(this.on)setTimeout(()=>{if(this.on)this.go()},250)};
+  try{r.start()}catch(e){}this.rec=r},
+ stop(){this.on=false;try{this.rec&&this.rec.abort()}catch(e){}this.rec=null}};
+const micMsg=err=>err==="audio-capture"?"No microphone was found.":"The microphone is blocked. Allow the microphone for this site (the lock or i by the address), then try again.";
+
+/* words on the board, so spoken words can find their button and picture */
+const norm=s=>String(s||"").toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+const ALIAS={"i'm":["i","am"],"i've":["i","have"],"i'll":["i","will"],"don't":["do","not"],"doesn't":["do","not"],"didn't":["did","not"],"can't":["can","not"],"cannot":["can","not"],"won't":["will","not"],"isn't":["is","not"],"it's":["it","is"],"that's":["that","is"],"what's":["what","is"],"where's":["where","is"],"who's":["who","is"],"he's":["he","is"],"she's":["she","is"],"we're":["we","are"],"they're":["they","are"],"you're":["you","are"],"wanna":["want"],"gonna":["go"],"gotta":["get"],"lemme":["let's"],"okay":["okay"],"ok":["okay"],"thanks":["thank you"],"bye":["goodbye"],"done":["done","all done","finished"],"finished":["finished","all done","done"]};
+function stems(w){const a=[w];if(/ies$/.test(w))a.push(w.slice(0,-3)+"y");if(/es$/.test(w))a.push(w.slice(0,-2));if(/s$/.test(w)&&!/ss$/.test(w))a.push(w.slice(0,-1));
+ if(/ing$/.test(w)){const b=w.slice(0,-3);a.push(b,b+"e");if(/(.)\1$/.test(b))a.push(b.slice(0,-1))}
+ if(/ed$/.test(w)){const b=w.slice(0,-2);a.push(b,b+"e",w.slice(0,-1));if(/(.)\1$/.test(b))a.push(b.slice(0,-1))}return a}
+function boardIndex(){const map=new Map();const add=(key,k,pg,i)=>{key=norm(key);if(!key)return;if(!map.has(key))map.set(key,[]);map.get(key).push({k,pg,i})};
+ const order=["core",...Object.keys(B.pages).filter(p=>p!=="core")];
+ order.forEach(pg=>(B.pages[pg]||[]).forEach((k,i)=>{if(!k)return;add(k.w,k,pg,i);if(k.say)add(k.say,k,pg,i)}));
+ let longest=1;map.forEach((v,key)=>{longest=Math.max(longest,key.split(" ").length)});return{map,longest:Math.min(longest,4)}}
+/* turns words into pieces: [{t:"all done",hit:[...]}, {t:"the"}] (phrases first, then single words) */
+function chop(text,IX){const raw=norm(text).split(" ").filter(Boolean),out=[];
+ for(let i=0;i<raw.length;){let done=false;
+  for(let n=Math.min(IX.longest,raw.length-i);n>=2;n--){const ph=raw.slice(i,i+n).join(" ");if(IX.map.has(ph)){out.push({t:ph,hit:IX.map.get(ph)});i+=n;done=true;break}}
+  if(done)continue;const w=raw[i++];let hit=null;
+  for(const c of [w,...(ALIAS[w]||[])].flatMap(stems)){if(IX.map.has(c)){hit=IX.map.get(c);break}}
+  if(!hit&&ALIAS[w]){const parts=ALIAS[w].map(p=>IX.map.get(p)).filter(Boolean);if(parts.length)hit=parts.flat()}
+  out.push({t:w,hit})}return out}
+
+/* ARASAAC picture for words that aren't on the board */
+const SYMC=new Map();
+function symFor(w,cb){if(SYMC.has(w))return SYMC.get(w);SYMC.set(w,null);
+ if(window.TDPics&&TDPics.search)TDPics.search(w).then(r=>{SYMC.set(w,r&&r[0]?r[0].url:"");cb()});else SYMC.set(w,"");return null}
+
+let LS=null;
+function openListen(){if(LS)return;const box=document.createElement("div");box.className="ls";box.setAttribute("role","dialog");box.setAttribute("aria-label","Listen");
+ box.innerHTML=`<div class="lsbar"><b class="lsT">Listen</b><button class="btn sm y" data-a="go"></button><span class="lsS" role="status"></span>
+  <span class="lsSp"></span><button class="btn sm" data-a="clr">Clear</button><button class="btn sm" data-a="sm" aria-label="Smaller">A−</button><button class="btn sm" data-a="lg" aria-label="Bigger">A+</button>
+  <button class="btn sm" data-a="all"></button><button class="btn sm" data-a="last"></button><button class="btn sm" data-a="fs">Full screen</button><button class="btn sm" data-a="x">Close</button></div>
+  <div class="lsBody" aria-live="polite"></div>
+  <form class="lsType"><input type="text" placeholder="Or type something to show it in pictures" aria-label="Type to show in pictures"><button class="btn sm">Show</button></form>
+  <p class="lsCr">Picture symbols by Sergio Palao, ARASAAC (arasaac.org), CC BY-NC-SA. Words on your board use your board's pictures.</p>`;
+ document.body.appendChild(box);
+ const st={segs:[],mid:"",IX:boardIndex()};LS={box,st,fn:null};
+ const body=box.querySelector(".lsBody"),stat=box.querySelector(".lsS");
+ const card=p=>{const k=p.hit&&p.hit[0]&&p.hit[0].k;let pic="";if(k&&k.p)pic=PIC(k.p);else if(OPT.lsAll!==false){const u=symFor(p.t,draw);if(u)pic=PIC(u)}
+  const sty=k?keyStyle(k.c):"";return `<button class="lsc ${k?"on":""}" style="${sty}" data-w="${esc(p.t)}">${pic||`<span class="lsNo"></span>`}<span>${esc(p.t.replace(/\bi\b/g,"I"))}</span></button>`};
+ function draw(){const sz=[0,80,110,150,200,260][OPT.lsSize||3];box.style.setProperty("--ls",sz+"px");
+  const segs=OPT.lsLast?st.segs.slice(-1):st.segs;
+  body.innerHTML=(segs.length||st.mid?segs.map(s=>`<div class="lsRow">${chop(s,st.IX).map(card).join("")}</div>`).join("")+(st.mid?`<div class="lsRow mid">${chop(st.mid,st.IX).map(card).join("")}</div>`:"")
+   :`<p class="lsEmpty">${SRC?"Tap Start listening, then talk. Your words show up here as pictures.":"This browser can't listen. Try Chrome, Edge or Safari. You can still type below."}</p>`);
+  body.scrollTop=body.scrollHeight;
+  box.querySelector('[data-a="go"]').textContent=EAR.on&&LS.fn?"Pause":"Start listening";box.querySelector('[data-a="go"]').disabled=!SRC;
+  box.querySelector('[data-a="all"]').textContent=OPT.lsAll===false?"Pictures: board words only":"Pictures: every word";
+  box.querySelector('[data-a="last"]').textContent=OPT.lsLast?"Showing: last sentence":"Showing: everything";
+  stat.textContent=EAR.err?micMsg(EAR.err):EAR.on&&LS.fn?"Listening…":""}
+ LS.draw=draw;
+ const fn=(fin,mid,err)=>{if(err){LS.fn=null;draw();return}if(fin){st.segs.push(fin);if(st.segs.length>40)st.segs.shift()}st.mid=mid;draw()};
+ const startL=()=>{LS.fn=fn;EAR.sub(fn);draw()},stopL=()=>{EAR.unsub(fn);LS.fn=null;st.mid="";draw()};
+ box.onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
+  if(b.classList.contains("lsc")){say(b.dataset.w);return}
+  if(a==="go"){LS.fn?stopL():startL()}
+  if(a==="clr"){st.segs=[];st.mid="";draw()}
+  if(a==="sm"){OPT.lsSize=Math.max(1,(OPT.lsSize||3)-1);saveOpt();draw()}
+  if(a==="lg"){OPT.lsSize=Math.min(5,(OPT.lsSize||3)+1);saveOpt();draw()}
+  if(a==="all"){OPT.lsAll=OPT.lsAll===false;saveOpt();draw()}
+  if(a==="last"){OPT.lsLast=!OPT.lsLast;saveOpt();draw()}
+  if(a==="fs"){try{document.fullscreenElement?document.exitFullscreen():(box.requestFullscreen||box.webkitRequestFullscreen).call(box)}catch(e){}}
+  if(a==="x"){stopL();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}box.remove();LS=null}};
+ box.querySelector(".lsType").onsubmit=e=>{e.preventDefault();const i=e.target.querySelector("input");if(i.value.trim()){st.segs.push(i.value.trim());i.value="";draw()}};
+ draw();if(SRC)startL()}
+
+/* ---------- Catch words: light up buttons on the board when someone says them ---------- */
+let CATCH=null,CW=new WeakMap();
+function catchOn(){if(CATCH||!SRC)return;CATCH={IX:boardIndex(),last:"",tm:0,fn:null};
+ CATCH.fn=(fin,mid,err)=>{if(err){catchOff();drawGrid();$("#heard").textContent=micMsg(err);$("#heard").hidden=false;return}
+  const text=fin||mid;if(!text)return;const parts=chop(text,CATCH.IX),now=Date.now();
+  parts.forEach(p=>(p.hit||[]).forEach(h=>{CW.set(h.k,now)}));
+  CATCH.last=parts.map(p=>p.hit?`<mark>${esc(p.t)}</mark>`:esc(p.t)).join(" ");markCaught()};
+ EAR.sub(CATCH.fn)}
+function catchOff(){if(!CATCH)return;EAR.unsub(CATCH.fn);clearTimeout(CATCH.tm);CATCH=null;CW=new WeakMap()}
+const HOLD=3500;
+function markCaught(){const h=$("#heard");if(!h)return;h.hidden=!CATCH;if(!CATCH)return;h.innerHTML=CATCH.last?`Heard: ${CATCH.last}`:`<span class="note">${MIC} Listening for words on this board…</span>`;
+ const now=Date.now(),P=B.pages[page]||[],fresh=k=>k&&CW.has(k)&&now-CW.get(k)<HOLD;
+ document.querySelectorAll("#grid .key").forEach(el=>{const k=P[+el.dataset.i];if(!k){return}
+  el.classList.toggle("caught",fresh(k));el.classList.toggle("caughtf",!!(k.f&&!fresh(k)&&(B.pages[k.f]||[]).some(fresh)))});
+ clearTimeout(CATCH.tm);CATCH.tm=setTimeout(markCaught,600)}
+
 addEventListener("resize",()=>{});
 drawGrid();drawStrip();preloadRecs();
 /* 🎒 Pick · 🛠️ Build · 💬 Talk */
 const SHELL=VSShell({remember:true,title:"Talk (AAC)",icon:"💬",savedKey:"vs:aacBoards",presets:PRESETS,playLabel:"💬 Talk",
  emoji:p=>{const k=(p.pages&&p.pages.core||[]).find(Boolean);return k?k.p:"💬"},chips:p=>[...new Set((p.pages&&p.pages.core||[]).filter(Boolean).map(k=>(CAT[k.c]||CAT.misc)[1]))].slice(0,6),
  load:o=>{B=o;page="core";selI=-1;msg=[];save();drawGrid();drawStrip();if(build)side();preloadRecs().then(()=>{if(build)side()})},current:()=>B,named:n=>{B.name=n;save()},
- onScreen:s=>{build=s==="build";document.body.classList.toggle("build",build);selI=-1;page="core";drawGrid();if(build)side()}});
+ onScreen:s=>{build=s==="build";if(build)catchOff();document.body.classList.toggle("build",build);selI=-1;page="core";drawGrid();if(build)side()}});
 </script>
 </body>
 </html>

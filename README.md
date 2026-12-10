@@ -9,6 +9,17 @@ Core-word communication boards: words stay in the same spots, levels add more, a
 - **Talk**: tap words to build a message, then Speak.
 - **Print** a single page or the main board with every folder.
 - **Full screen lock** keeps students on the board; grown-ups unlock to edit.
+- **Listen** turns speech into pictures on a big screen you can show the class. Words on the board use the board's pictures; other words get ARASAAC symbols. You can also type to show words.
+- **Catch words** listens while you talk and lights up the buttons you say, so you can model on the board. Folders with a word you said get a dashed outline.
+
+Starter core word boards (on the shelf):
+- **Universal Core 36 (Project Core)**: the 36 Universal Core words from the Center for Literacy and Disability Studies, UNC.
+- **Core Word Classroom (AssistiveWare)**: the Core Word of the Week words from AssistiveWare's Core Word Classroom.
+- **100 Core Words (AAC Language Lab)**: AAC Language Lab's 100 high frequency core words. Level 1 shows the words that are also Universal Core.
+
+Listen and Catch words need Chrome, Edge or Safari, and permission to use the microphone.
+
+Picture symbols by Sergio Palao, ARASAAC (arasaac.org), CC BY-NC-SA.
 
 Everything stays in the browser on that device, kept separate from Visuals Studio and other cap136 sites. Recordings stay on the device they were made on; share links carry the board and photos.
 
