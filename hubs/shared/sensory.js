@@ -65,12 +65,13 @@
       if (o.quickBind) o.quickBind(quick, drawQuick);
     }
     var screen = "";
+    var ceHtml = function (e) { return /^(https?:|data:image)/i.test(e || "") ? '<img src="' + esc(e) + '" alt="" style="width:1.3em;height:1.3em;object-fit:contain;vertical-align:middle">' : esc(e); };
     var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     function saved() { try { return JSON.parse(localStorage.getItem(o.savedKey) || "[]"); } catch (e) { return []; } }
     function setSaved(l) { try { localStorage.setItem(o.savedKey, JSON.stringify(l)); } catch (e) {} }
     function card(p, attr, extra) {
       var cols = (o.chips && o.chips(p)) || [];
-      return '<button class="card" ' + attr + '><span class="ce">' + esc(o.emoji ? o.emoji(p) : "⭐") + "</span>" + esc(p.name || "Untitled") +
+      return '<button class="card" ' + attr + '><span class="ce">' + ceHtml(o.emoji ? o.emoji(p) : "⭐") + "</span>" + esc(p.name || "Untitled") +
         (p.desc ? "<small>" + esc(p.desc) + "</small>" : "") +
         (cols.length ? '<span class="chips">' + cols.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join("") + "</span>" : "") + (extra || "") + "</button>";
     }
