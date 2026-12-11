@@ -22,6 +22,13 @@ Core-word communication boards: words stay in the same spots, levels add more, a
 - Pages, steps or lines: type what you'll say, see it in pictures, and record your voice on any line (up to 3 minutes each). Lines without a recording read with the computer voice. Paste a whole story to make one line per row.
 - Run loads the board, shows each line in pictures, lights up those words on the board, and plays your recording or reads it aloud.
 - Edit in place: tap text to change it, drag the dotted handles to reorder, × removes with Undo. Everything saves as you go.
+- **Read-aloud video**: add a YouTube link (or a video file kept on this device) to any version, then add cues: a time in the video plus the words to light up.
+  - **Record cues on the board**: play the video and tap the words on the board as you hear them. Taps close together become one cue.
+  - **Paste a transcript**: copy YouTube's "Show transcript" (or an .srt / .vtt captions file) and board words in each line become suggested cues. Keep the ones you want.
+  - Fine-tune by dragging dots on the timeline, tapping a time to type a new one, or the − / + half-second nudges. Tap the words in a cue to change them.
+  - Cues keep words, not spots. If a word is in a folder, the cue lights up the folder first, then the word inside it (the real motor plan).
+  - Run modes: **Model** lights up the taps as the video plays and builds the message; **Your turn** pauses at each cue and waits for the tap, then lights it up after a wait (or right away), then says it; **Just watch**; **Record cues**.
+  - Your turn results (on their own, with light-up help, with light-up + voice, skipped) save under **Story time data** in the editor and sync with the plan.
 - Plans and recordings are kept in this browser. Turn on **Sync** (below) to keep them the same on every device.
 
 **Sync** (button at the top): keeps Stories & lessons and your saved boards (My shelf) the same on every device, through a Google Sheet in your own Drive. Recorded voices go to a private Drive folder. Your own photos on buttons stay on the device where you added them. One-time setup: [sync/SETUP.md](sync/SETUP.md).

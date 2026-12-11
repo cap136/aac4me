@@ -118,6 +118,28 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .lsType{display:flex;gap:6px}.lsType input{flex:1}
 .lsCr{color:var(--mute);font-size:11px;margin:0}
 .ls:fullscreen .lsType,.ls:fullscreen .lsCr{display:none}
+.rvid{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;--rvw:440px}.rvid[hidden],body.build .rvid{display:none}
+#rvbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rvmodes{display:flex;flex-wrap:wrap;gap:4px}.rvsay{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800;font-size:14px}
+.rvturn{display:flex;flex-wrap:wrap;gap:4px;align-items:center;--ccs:34px}.rverr{color:#b3261e;font-weight:800}.rvopts{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:800;font-size:13px}.rvopts select{width:auto}
+.rvbox,.vfbox{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}.rvbox{max-width:var(--rvw);margin:0 auto}
+.rvph,.rvph iframe,.rvph video{width:100%;height:100%;display:block;border:0}
+.key.vcue,.runw.vcue,#home.vcue{outline:6px solid #ff5a1f;outline-offset:2px;animation:cpulse .8s ease-in-out infinite;z-index:2;position:relative}
+.plvid{grid-column:1/-1}
+@media(min-width:861px){body.hv:not(.build) .talk{display:grid;grid-template-columns:min(var(--rvw),50%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:stretch}
+ body.hv:not(.build) #run{grid-column:1/-1}body.hv:not(.build) #rvid{grid-column:1;grid-row:2/4;align-self:start;max-height:100%;overflow:auto}body.hv:not(.build) .msg{grid-column:2;grid-row:2}body.hv:not(.build) .gridwrap{grid-column:2;grid-row:3}
+ body.hv:not(.build) .rvbox{max-width:none}}
+.vtl{position:relative;height:34px;border-radius:17px;background:#f3eefa;border:2px solid var(--line);margin:6px 8px 0;cursor:pointer;touch-action:none}
+.vtlph{position:absolute;top:-4px;bottom:-4px;width:3px;background:#ff5a1f;border-radius:2px;left:0;pointer-events:none}
+.vdot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);border:3px solid #fff;padding:0;cursor:grab;touch-action:none}.vdot.sug{background:#fff;border-color:var(--ink);border-style:dashed}
+.vtlx{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--mute);margin:0 8px}
+.vcues{display:flex;flex-direction:column;gap:4px;max-height:420px;overflow:auto}
+.vcrow{display:flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:4px 6px;background:#fff}.vcrow.sug{border-style:dashed;background:#fbf9fe}
+.vct{min-width:52px;font-variant-numeric:tabular-nums;outline:none;border-bottom:2px dashed transparent}.vct:focus,.vct:hover{border-bottom-color:var(--line)}
+.vnud{display:flex;gap:2px}.vcw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.vcwt{font-weight:800;outline:none;border-bottom:2px dashed transparent;min-height:1.2em}.vcwt:focus,.vcwt:hover{border-bottom-color:var(--line)}
+.vcwt:empty:before{content:attr(data-ph);color:var(--mute)}.vcpics{display:flex;flex-wrap:wrap;gap:3px;--ccs:28px}
+.vruns{display:flex;flex-direction:column;gap:4px}.vrun{display:flex;gap:8px;align-items:center;font-size:14px}.vrun span{flex:1}
+.vfloat{position:fixed;right:16px;bottom:16px;z-index:72;width:380px;min-width:220px;max-width:96vw;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);resize:horizontal;overflow:hidden;display:flex;flex-direction:column;gap:4px}
+.vfbar{display:flex;gap:6px;align-items:center;cursor:move;touch-action:none;font-size:13px}.vfbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}.vft{font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}.vferr{margin:0;color:#b3261e}
 #printArea{display:none}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block}
  .pp{page-break-after:always;padding:6mm}.pp h2{font:700 18pt Fredoka,Nunito,sans-serif;margin:0 0 4mm}
@@ -132,6 +154,7 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 <div class="app">
  <section class="talk" id="talk">
   <div class="run" id="run" hidden aria-live="polite"></div>
+  <div class="rvid" id="rvid" hidden><div id="rvbar"></div><div class="rvbox"><div class="rvph" id="rvph"></div></div></div>
   <div class="msg"><div class="mcol"><div class="cc" id="cc" hidden aria-live="polite"></div><div class="strip" id="strip" title="Tap to say it all" role="button" aria-label="Message. Tap to speak."></div></div>
    <button class="mb spk" id="spk"><b>🔊</b>Speak</button><button class="mb" id="kbBtn"><b>⌨️</b>ABC</button><button class="mb" id="del"><b>⌫</b>Back</button><button class="mb" id="clr"><b>🗑️</b>Clear</button></div>
   <div class="gridwrap"><div class="crumb" id="crumb"></div><div class="heard" id="heard" hidden aria-live="polite"></div><div class="grid" id="grid"></div></div>
@@ -275,8 +298,8 @@ $("#grid").addEventListener("pointerdown",e=>{const el=e.target.closest(".key");
 $("#grid").addEventListener("click",e=>{const el=e.target.closest(".key");if(!el)return;const i=+el.dataset.i,P=B.pages[page],k=P[i];
  if(build){selI=i;if(!k){P[i]=K("new word","⭐","misc",1);save()}drawGrid();side();return}
  if(!k||(k.l||1)>(B.level||3))return;
- if(k.f){if(!B.pages[k.f])B.pages[k.f]=fit([],B.cols*B.rows);page=k.f;if(OPT.speakEach)speakOne(k);drawGrid();return}
- msg.push({w:k.say||k.w,p:k.p,r:k.r||""});drawStrip();if(OPT.speakEach)speakOne(k);if(k.v&&window.VSThemes)VSThemes.play(k.v,{name:k.w});if(page!=="core"&&OPT.autoHome){page="core";drawGrid()}});
+ if(k.f){if(!B.pages[k.f])B.pages[k.f]=fit([],B.cols*B.rows);page=k.f;if(OPT.speakEach&&!(VID&&VID.player&&VID.player.playing()))speakOne(k);drawGrid();vidTap(k,true);return}
+ msg.push({w:k.say||k.w,p:k.p,r:k.r||""});drawStrip();if(OPT.speakEach&&!(VID&&VID.player&&VID.player.playing()))speakOne(k);if(k.v&&window.VSThemes&&!VID)VSThemes.play(k.v,{name:k.w});if(page!=="core"&&OPT.autoHome){page="core";drawGrid()}vidTap(k,false)});
 $("#strip").onclick=()=>speakMsg();
 $("#spk").onclick=()=>speakMsg();
 $("#del").onclick=()=>{msg.pop();drawStrip()};
@@ -466,7 +489,7 @@ function markCaught(){const h=$("#heard");if(!h)return;h.hidden=!CATCH||!!CC;
  const now=Date.now(),P=B.pages[page]||[],hl=k=>k&&(CATCH&&CW.has(k)&&now-CW.get(k)<HOLD||RUN&&RUN.hl&&RUN.hl.has(k));
  document.querySelectorAll("#grid .key").forEach(el=>{const k=P[+el.dataset.i];if(!k){return}
   el.classList.toggle("caught",!!hl(k));el.classList.toggle("caughtf",!!(k.f&&!hl(k)&&(B.pages[k.f]||[]).some(hl)))});
- if(CATCH){clearTimeout(CATCH.tm);CATCH.tm=setTimeout(markCaught,600)}}
+ if(CATCH){clearTimeout(CATCH.tm);CATCH.tm=setTimeout(markCaught,600)}vidMark()}
 
 /* ---------- Captions: live CC of what is said, in a bar under the message ---------- */
 let CC=null;
@@ -519,7 +542,7 @@ const PL={box:null,view:"list",id:null,vi:0,q:"",kind:"",paste:false};
 const plan=()=>PLANS.find(p=>p.id===PL.id);
 function openPlans(id){if(!PL.box){const b=document.createElement("div");b.className="pl";b.setAttribute("role","dialog");b.setAttribute("aria-label","Stories and lessons");document.body.appendChild(b);PL.box=b}
  if(id){PL.view="edit";PL.id=id;PL.vi=(plan()||{}).cur||0}else PL.view="list";drawPlans()}
-function closePlans(){if(PL.box){PL.box.remove();PL.box=null}savePlans(true)}
+function closePlans(){vidPreviewClose();if(PL.box){PL.box.remove();PL.box=null}savePlans(true)}
 function drawPlans(){const box=PL.box;if(!box)return;const fs=document.activeElement&&box.contains(document.activeElement)&&document.activeElement.isContentEditable;if(fs)return;
  if(PL.view==="edit"&&plan())return drawEditor(box);PL.view="list";
  const q=PL.q.toLowerCase(),list=PLANS.filter(p=>(!PL.kind||p.kind===PL.kind)&&(!q||p.title.toLowerCase().includes(q)||p.versions.some(v=>v.lines.some(l=>l.t.toLowerCase().includes(q)))));
@@ -557,7 +580,7 @@ function drawEditor(box){const p=plan();if(PL.vi>=p.versions.length)PL.vi=0;cons
    <div class="plbtns">${REC2&&REC2.l===l?`<button class="btn sm rec" data-stop="${l.id}">Stop (${dur(REC2.sec)})</button>`:`<button class="btn sm" data-rec="${l.id}">${l.r?"Record again":"Record"}</button>`}${l.t.trim()||l.r?`<button class="btn sm" data-play="${l.id}">Play</button>`:""}${l.r?`<button class="btn sm" data-rdel="${l.id}">Delete recording</button>`:""}<button class="plx" data-ldel="${l.id}" aria-label="Remove line ${i+1}">×</button></div></div>`).join("")}</div>
   <div class="row"><button class="btn sm" data-a="ladd">+ Add ${lw==="Pages"?"page":lw==="Steps"?"step":"line"}</button><button class="btn sm" data-a="paste">${PL.paste?"Hide paste box":"Paste a whole "+p.kind.toLowerCase()}</button></div>
   ${PL.paste?`<form data-a="pastef"><textarea rows="6" placeholder="Paste or type it here. Each new line becomes its own ${lw==="Pages"?"page":"line"}." aria-label="Paste text"></textarea><div class="row"><button class="btn sm y">Add these lines</button></div></form>`:""}
-  <p class="note" id="plmsg" role="status"></p></section></div>`;
+  <p class="note" id="plmsg" role="status"></p></section>${vidSection(p,v,IX)}</div>`;
  const on=(sel,fn)=>box.querySelectorAll(sel).forEach(fn);
  box.querySelector('[data-a="list"]').onclick=()=>{PL.view="list";drawPlans()};box.querySelector('[data-a="x"]').onclick=closePlans;
  box.querySelector('[data-a="run"]').onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi)};
@@ -590,7 +613,8 @@ function drawEditor(box){const p=plan();if(PL.vi>=p.versions.length)PL.vi=0;cons
  on("[data-rec]",b=>b.onclick=()=>recLine(v.lines.find(x=>x.id===b.dataset.rec)));
  on("[data-stop]",b=>b.onclick=()=>stopLine());
  on("[data-play]",b=>b.onclick=()=>playLine(v.lines.find(x=>x.id===b.dataset.play)));
- on("[data-rdel]",b=>b.onclick=()=>{const l=v.lines.find(x=>x.id===b.dataset.rdel),old=l.r;l.r="";savePlans();drawPlans();toast("Deleted the recording.",()=>{l.r=old;savePlans();drawPlans()})})}
+ on("[data-rdel]",b=>b.onclick=()=>{const l=v.lines.find(x=>x.id===b.dataset.rdel),old=l.r;l.r="";savePlans();drawPlans();toast("Deleted the recording.",()=>{l.r=old;savePlans();drawPlans()})});
+ vidWire(box,p,v,IX)}
 function focusLine(id,end){setTimeout(()=>{const el=PL.box&&PL.box.querySelector(`[data-lid="${id}"]`);if(!el)return;el.focus();if(end){const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}},0)}
 
 /* record a line (up to 3 minutes), kept on this device like button recordings */
@@ -627,27 +651,261 @@ function pickBoard(cb){const d=document.createElement("div");d.className="plmod"
 
 /* run a plan: its board loads, each line shows in pictures, and the words in the line light up on the board */
 let RUN=null;
-async function runPlan(p,vi){const v=p.versions[vi];closePlans();ccOff();
+async function runPlan(p,vi,mode){const v=p.versions[vi];closePlans();ccOff();vidClose(true);
  if(v.board){B=deep(v.board);page="core";selI=-1;msg=[];save();drawStrip()}
- RUN={pid:p.id,vi,li:0};if(typeof SHELL!=='undefined')SHELL.go("play");await Promise.all(v.lines.map(l=>loadRec(l.r)));preloadRecs();runIX();drawRun();drawGrid()}
+ RUN={pid:p.id,vi,li:0};if(typeof SHELL!=='undefined')SHELL.go("play");if(v.vid){msg=[];drawStrip();vidOpen(p,v,mode)}await Promise.all(v.lines.map(l=>loadRec(l.r)));preloadRecs();runIX();drawRun();drawGrid()}
 const runV=()=>{const p=RUN&&PLANS.find(x=>x.id===RUN.pid);return p&&p.versions[RUN.vi]};
-function runIX(){if(!RUN)return;RUN.IX=boardIndex();const v=runV();const l=v&&v.lines[RUN.li];RUN.hl=new Set();if(l)chop(l.t,RUN.IX).forEach(p=>(p.hit||[]).forEach(h=>RUN.hl.add(h.k)))}
-function drawRun(){const el=$("#run");if(!el)return;const p=RUN&&PLANS.find(x=>x.id===RUN.pid),v=runV();if(!v){RUN=null;el.hidden=true;return}el.hidden=false;
- const lines=v.lines.filter(l=>l.t.trim()||l.r);RUN.li=Math.max(0,Math.min(RUN.li,lines.length-1));const l=lines[RUN.li],lw=linesWord(p.kind);
+function runIX(){if(!RUN)return;RUN.IX=boardIndex();const v=runV();const l=v&&v.lines[RUN.li];RUN.hl=new Set();if(l&&!v.vid)chop(l.t,RUN.IX).forEach(p=>(p.hit||[]).forEach(h=>RUN.hl.add(h.k)))}
+function drawRun(){const el=$("#run");if(!el)return;const p=RUN&&PLANS.find(x=>x.id===RUN.pid),v=runV();if(!v){RUN=null;el.hidden=true;vidClose(true);return}el.hidden=false;
+ const lines=v.lines.filter(l=>l.t.trim()||l.r);RUN.li=Math.max(0,Math.min(RUN.li,lines.length-1));const l=lines[RUN.li],lw=linesWord(p.kind),hv=!!v.vid;
  el.innerHTML=`<div class="runbar"><b>${esc(p.title)}</b><span class="note">${esc(v.name)}</span><span class="lsSp"></span>
-  <button class="btn sm" data-r="back" ${RUN.li<=0?"disabled":""}>◂ Back</button><span class="runn">${lw==="Pages"?"Page":lw==="Steps"?"Step":"Line"} ${lines.length?RUN.li+1:0} of ${lines.length}</span><button class="btn sm" data-r="next" ${RUN.li>=lines.length-1?"disabled":""}>Next ▸</button>
+  ${hv?"":`<button class="btn sm" data-r="back" ${RUN.li<=0?"disabled":""}>◂ Back</button><span class="runn">${lw==="Pages"?"Page":lw==="Steps"?"Step":"Line"} ${lines.length?RUN.li+1:0} of ${lines.length}</span><button class="btn sm" data-r="next" ${RUN.li>=lines.length-1?"disabled":""}>Next ▸</button>
   <button class="btn sm y" data-r="play" ${l?"":"disabled"}>${l&&l.r?"Play recording":"Read aloud"}</button>
-  <label class="note"><input type="checkbox" data-r="auto" ${OPT.runAuto?"checked":""}> Play when I go to the next one</label>
+  <label class="note"><input type="checkbox" data-r="auto" ${OPT.runAuto?"checked":""}> Play when I go to the next one</label>`}
   <button class="btn sm" data-r="edit">Edit</button><button class="btn sm" data-r="x">Done</button></div>
-  <div class="runline">${l&&l.t.trim()?picRow(l.t,RUN.IX,"ccw"):`<span class="note">${l?"(recording only)":"Nothing to show yet. Tap Edit to add lines."}</span>`}</div>
+  ${hv?"":`<div class="runline">${l&&l.t.trim()?picRow(l.t,RUN.IX,"ccw"):`<span class="note">${l?"(recording only)":"Nothing to show yet. Tap Edit to add lines."}</span>`}</div>`}
   ${v.words.length?`<div class="runwords">${v.words.map(w=>`<button class="ccw on runw" data-w="${w.id}" style="${keyStyle(w.c||"misc")}">${PIC(w.p||symFor(w.w,drawRun)||"")}<span>${esc(w.w)}</span></button>`).join("")}</div>`:""}`;
  const go=d=>{RUN.li+=d;runIX();drawRun();markCaught();if(OPT.runAuto&&lines[RUN.li])playLine(lines[RUN.li])};
- el.querySelector('[data-r="back"]').onclick=()=>go(-1);el.querySelector('[data-r="next"]').onclick=()=>go(1);
- el.querySelector('[data-r="play"]').onclick=()=>l&&playLine(l);
- el.querySelector('[data-r="auto"]').onchange=e=>{OPT.runAuto=e.target.checked;saveOpt()};
- el.querySelector('[data-r="edit"]').onclick=()=>{const id=RUN.pid,vi=RUN.vi;openPlans(id);PL.vi=vi;drawPlans()};
- el.querySelector('[data-r="x"]').onclick=()=>{RUN=null;stopAll();drawRun();markCaught()};
- el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=v.words.find(x=>x.id===b.dataset.w);const pic=w.p||symFor(w.w,drawRun)||"";msg.push({w:w.w,p:pic});drawStrip();if(OPT.speakEach)say(w.w)})}
+ const q=s=>el.querySelector(s)||{};
+ q('[data-r="back"]').onclick=()=>go(-1);q('[data-r="next"]').onclick=()=>go(1);
+ q('[data-r="play"]').onclick=()=>l&&playLine(l);
+ q('[data-r="auto"]').onchange=e=>{OPT.runAuto=e.target.checked;saveOpt()};
+ q('[data-r="edit"]').onclick=()=>{const id=RUN.pid,vi=RUN.vi;vidClose();openPlans(id);PL.vi=vi;drawPlans()};
+ q('[data-r="x"]').onclick=()=>{RUN=null;stopAll();vidClose();drawRun();markCaught()};
+ el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=v.words.find(x=>x.id===b.dataset.w);const pic=w.p||symFor(w.w,drawRun)||"";msg.push({w:w.w,p:pic});drawStrip();if(OPT.speakEach&&!(VID&&VID.player&&VID.player.playing()))say(w.w);vidTap({w:w.w,p:pic},false,w.id)});vidMark()}
+
+/* ---------- Read-aloud video: a story video with cues that light up the path on the board ----------
+   A version can have v.vid = {yt:"YouTube id"} or {file:"id kept on this device",name} plus v.cues = [{id,t:seconds,ws:["want","more"],sug?}]
+   and v.runs = story time results from "Your turn". Cues keep words (not spots), so they follow the board if buttons move. */
+const vsleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fmtT=s=>{s=Math.max(0,+s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60),d=Math.round(s%1*10)%10;
+ return (h?`${h}:${String(m).padStart(2,"0")}`:`${m}`)+`:${String(x).padStart(2,"0")}`+(d?`.${d}`:"")};
+function parseT(str){const p=String(str||"").trim().split(":").map(Number);if(!p.length||p.some(n=>isNaN(n)||n<0))return null;return p.reduce((a,b)=>a*60+b,0)}
+const vytId=u=>window.VSThemes&&VSThemes.ytId?VSThemes.ytId(u):((/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/i.exec(String(u||""))||[])[1]||"");
+const vidName=vd=>vd?(vd.yt?(vd.name||"YouTube video"):(vd.name||"Video file")):"";
+const vidWhere=vd=>vd&&vd.yt?"YouTube":"Kept on this device only";
+
+/* one player for YouTube or a file: time(), dur(), play(), pause(), seek(t), playing(), destroy() */
+let YTP=null;
+function ytApi(){if(YTP)return YTP;YTP=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res(YT);const prev=window.onYouTubeIframeAPIReady;
+ window.onYouTubeIframeAPIReady=()=>{if(prev)try{prev()}catch(e){}res(YT)};const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";
+ s.onerror=()=>{YTP=null;rej(new Error("yt"))};document.head.appendChild(s);setTimeout(()=>{if(!(window.YT&&YT.Player)){YTP=null;rej(new Error("slow"))}},15000)});return YTP}
+async function makePlayer(host,vd,ev){ev=ev||{};host.innerHTML="";
+ if(vd.yt){const d=document.createElement("div");host.appendChild(d);let Y;try{Y=await ytApi()}catch(e){ev.err&&ev.err("Couldn't load YouTube. Check the internet connection and try again.");return null}
+  return new Promise(res=>{let P,done=false;const api={kind:"yt",
+   time:()=>{try{return P.getCurrentTime()||0}catch(e){return 0}},dur:()=>{try{return P.getDuration()||0}catch(e){return 0}},
+   play:()=>{try{P.playVideo()}catch(e){}},pause:()=>{try{P.pauseVideo()}catch(e){}},seek:t=>{try{P.seekTo(Math.max(0,t),true)}catch(e){}},
+   playing:()=>{try{return P.getPlayerState()===1}catch(e){return false}},destroy:()=>{try{P.destroy()}catch(e){}host.innerHTML=""}};
+   P=new Y.Player(d,{host:"https://www.youtube-nocookie.com",videoId:vd.yt,width:"100%",height:"100%",playerVars:{rel:0,playsinline:1,modestbranding:1,origin:location.origin},
+    events:{onReady:()=>{done=true;res(api)},onStateChange:e=>{if(e.data===0&&ev.end)ev.end();if(ev.state)ev.state()},
+     onError:e=>{const c=e.data;ev.err&&ev.err(c===101||c===150?"This video's owner doesn't let it play on other sites. Try a different video of the story.":c===100?"That video was removed or is private.":"YouTube couldn't play this video.");if(!done){done=true;res(api)}}}})})}
+ const v=document.createElement("video");v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";host.appendChild(v);
+ let src=vd.url||"";if(vd.file){const b=await vget(vd.file);if(!b){ev.err&&ev.err("This video file is saved on a different device. Add it again on this one, or use a YouTube link so it works everywhere.");return null}src=URL.createObjectURL(b)}
+ v.src=src;v.onended=()=>ev.end&&ev.end();v.onplay=v.onpause=()=>ev.state&&ev.state();v.onerror=()=>ev.err&&ev.err("This video couldn't play in this browser.");
+ return {kind:"file",time:()=>v.currentTime||0,dur:()=>isFinite(v.duration)?v.duration:0,play:()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},pause:()=>v.pause(),
+  seek:t=>{try{v.currentTime=Math.max(0,t)}catch(e){}},playing:()=>!v.paused&&!v.ended,destroy:()=>{v.pause();if(vd.file)URL.revokeObjectURL(src);host.innerHTML=""}}}
+
+/* the taps it takes to say a word: [main board folder, word] or [word] or [extra button] */
+function vPath(w,bd,IX,v){const key=norm(w);if(!key)return null;let hits=IX.map.get(key);
+ if(!hits)for(const c of stems(key)){if(IX.map.has(c)){hits=IX.map.get(c);break}}
+ if(hits&&hits.length){const h=hits.find(x=>x.pg==="core")||hits[0];if(h.pg==="core")return[{pg:"core",k:h.k}];
+  const fk=(bd.pages.core||[]).find(k=>k&&k.f===h.pg);return fk?[{pg:"core",k:fk},{pg:h.pg,k:h.k}]:[{pg:h.pg,k:h.k}]}
+ const xw=(v.words||[]).find(x=>norm(x.w)===key);return xw?[{x:xw.id,w:xw}]:null}
+/* split typed or heard text into cue words, keeping board phrases ("all done") together */
+const cueWords=(text,IX)=>chop(text,IX).map(p=>p.t).filter(Boolean);
+
+/* ---------- running a video: Model, Your turn, Free, Record cues ---------- */
+const VMODES=[["model","Model"],["turn","Your turn"],["free","Just watch"],["rec","Record cues"]];
+let VID=null;
+async function vidOpen(p,v,mode){vidClose(true);if(!v.cues)v.cues=[];
+ VID={p,v,mode:mode||OPT.vidMode||"model",player:null,cues:v.cues.slice().sort((a,b)=>a.t-b.t),ix:0,lastT:0,mt:0,hl:new Set(),hlx:new Set(),wait:null,res:{own:0,light:0,voice:0,skip:0,wrong:0},recN:0,recLast:null,err:"",ended:false};
+ const el=$("#rvid");el.hidden=false;document.body.classList.add("hv");vidSize();drawVid();
+ const me=VID;const pl=await makePlayer($("#rvph"),v.vid,{end:()=>{if(VID===me)vidEnd()},state:()=>{if(VID===me)drawVid()},err:m=>{if(VID===me){VID.err=m;drawVid()}}});
+ if(VID!==me){if(pl)pl.destroy();return}VID.player=pl;VID.tm=setInterval(vidTick,150);drawVid()}
+function vidClose(quiet){if(!VID)return;vidSaveRun();clearInterval(VID.tm);clearTimeout(VID.ht);VID.mt++;if(VID.player)VID.player.destroy();VID=null;
+ const el=$("#rvid");if(el){el.hidden=true;$("#rvph").innerHTML=""}document.body.classList.remove("hv");if(!quiet){if(page!=="core"){page="core"}drawGrid()}else vidMark()}
+function vidSize(){const w=[300,440,620,900][OPT.vidSize??1]+"px";document.body.style.setProperty("--rvw",w);const el=$("#rvid");if(el)el.style.setProperty("--rvw",w)}
+function vidTick(){if(!VID||!VID.player)return;const t=VID.player.time(),cs=VID.cues;
+ const d=VID.player.dur();if(d>0&&Math.abs((VID.v.vid.dur||0)-d)>1){VID.v.vid.dur=Math.round(d*10)/10;savePlans()}
+ if(t<VID.lastT-0.4||t>VID.lastT+2.5){VID.ix=cs.findIndex(c=>c.t>=t-0.05);if(VID.ix<0)VID.ix=cs.length}
+ if(VID.mode==="model"){while(VID.ix<cs.length&&cs[VID.ix].t<=t){const c=cs[VID.ix++];if(t-c.t<1.5)vidModel(c)}}
+ else if(VID.mode==="turn"&&!VID.wait){while(VID.ix<cs.length&&cs[VID.ix].t<=t){const c=cs[VID.ix++];if(t-c.t<1.5&&vidAsk(c))break}}
+ else if(VID.mode==="free"||VID.mode==="rec"){while(VID.ix<cs.length&&cs[VID.ix].t<=t)VID.ix++}
+ VID.lastT=t;if(VID.mode==="rec"){const n=$("#rvtime");if(n)n.textContent=fmtT(t)}}
+function vidMark(){const P=B.pages[page]||[];
+ if(VID&&VID.wait&&VID.wait.lvl>=1){const st=vidStep();VID.hl=new Set();VID.hlx=new Set();VID.hlHome=false;if(st){if(st.x)VID.hlx.add(st.x);else if(st.pg===page)VID.hl.add(st.k);else VID.hlHome=true}}
+ document.querySelectorAll("#grid .key").forEach(el=>{const k=P[+el.dataset.i];el.classList.toggle("vcue",!!(VID&&k&&VID.hl.has(k)))});
+ document.querySelectorAll("#run .runw").forEach(el=>el.classList.toggle("vcue",!!(VID&&VID.hlx.has(el.dataset.w))));
+ const h=$("#home");if(h)h.classList.toggle("vcue",!!(VID&&VID.hlHome))}
+function vidLight(step){VID.hl=new Set();VID.hlx=new Set();VID.hlHome=false;if(!step){vidMark();return}
+ if(step.x){VID.hlx.add(step.x)}else{if(page!==step.pg&&page!=="core"&&step.pg==="core"){VID.hlHome=true}else{if(page!==step.pg){page=step.pg;drawGrid()}VID.hl.add(step.k)}}vidMark()}
+const vWordKey=st=>st.k||(st.w?{w:st.w.w,p:st.w.p||symFor(st.w.w,()=>{})||"",r:""}:null);
+
+/* Model: walk the path for each word, the way a grown-up models on the board */
+async function vidModel(c){const my=++VID.mt;const IX=boardIndex();msg=[];drawStrip();
+ for(const w of c.ws){const path=vPath(w,B,IX,VID.v);if(!path)continue;
+  for(let s=0;s<path.length;s++){if(!VID||VID.mt!==my)return;const st=path[s];if(!st.x&&page!==st.pg){page=st.pg;drawGrid()}vidLight(st);
+   if(s===path.length-1){const k=vWordKey(st);if(k){msg.push({w:k.say||k.w,p:k.p,r:k.r||""});drawStrip();if(OPT.vidSay)speakIt(k,TOKEN)}}
+   await vsleep(s<path.length-1?850:1100)}}
+ await vsleep(900);if(VID&&VID.mt===my){vidLight(null);if(page!=="core"){page="core";drawGrid()}}}
+
+/* Your turn: pause, wait for the tap, help if needed (light it up, then say it), then keep going */
+function vidAsk(c){const IX=boardIndex(),ws=c.ws.filter(w=>vPath(w,B,IX,VID.v));if(!ws.length)return false;
+ VID.player.pause();VID.mt++;if(page!=="core"){page="core";drawGrid()}msg=[];drawStrip();
+ VID.wait={c,ws,wi:0,lvl:0,miss:0};if(OPT.vidHelp==="now")vidHelp(1);vidSched();drawVid();return true}
+function vidSched(){clearTimeout(VID.ht);const w=VID.wait;if(!w||w.lvl>=2)return;VID.ht=setTimeout(()=>{if(!VID||VID.wait!==w)return;vidHelp(w.lvl+1);vidSched()},(OPT.vidWait||5)*1000)}
+function vidStep(){const w=VID.wait;if(!w)return null;const path=vPath(w.ws[w.wi],B,boardIndex(),VID.v)||[];
+ const last=path[path.length-1];if(!last)return null;if(last.x||last.pg===page)return last;return path[0]}
+function vidHelp(l){const w=VID.wait;if(!w)return;w.lvl=Math.max(w.lvl,l);if(w.lvl>=1)vidLight(vidStep());
+ if(l>=2){const path=vPath(w.ws[w.wi],B,boardIndex(),VID.v),k=path&&vWordKey(path[path.length-1]);if(k)speakIt(k,TOKEN)}drawVid()}
+function vidSkip(){if(!VID||!VID.wait)return;VID.res.skip++;vidDone()}
+function vidDone(){clearTimeout(VID.ht);VID.wait=null;vidLight(null);drawVid();const me=VID;setTimeout(()=>{if(VID===me&&!VID.wait){if(page!=="core"&&OPT.autoHome!==false){page="core";drawGrid()}VID.player.play()}},800)}
+function vidMatch(k,xid,target){const path=vPath(target,B,boardIndex(),VID.v),last=path&&path[path.length-1];if(!last)return false;
+ return last.x?xid===last.x:(last.k===k||norm(k.w)===norm(last.k.w))}
+
+/* every tap on the board (and the extra buttons) comes through here while a video is open */
+function vidTap(k,fold,xid){if(!VID)return;
+ if(VID.mode==="rec"){if(fold||!VID.player)return;const t=Math.max(0,VID.player.time()-(OPT.vidLag??0.5)),last=VID.recLast,word=k.w;
+  if(last&&VID.player.playing()&&Math.abs(t-last.t-0.6*(last.ws.length-1))<1.6&&last.ws.length<6)last.ws.push(word);
+  else{const c={id:uid(),t:Math.round(t*10)/10,ws:[word]};VID.v.cues.push(c);VID.recLast=c;VID.recN++}
+  VID.v.cues.sort((a,b)=>a.t-b.t);VID.cues=VID.v.cues.slice();savePlans();drawVid();return}
+ if(VID.mode==="turn"&&VID.wait){const w=VID.wait;if(fold){if(w.lvl>=1)vidLight(vidStep());return}
+  if(vidMatch(k,xid,w.ws[w.wi])){w.wi++;if(w.wi>=w.ws.length){VID.res[w.lvl>=2?"voice":w.lvl>=1?"light":"own"]++;vidDone()}else{if(w.lvl>=1)vidLight(vidStep());else vidLight(null);drawVid()}}
+  else{w.miss++;VID.res.wrong++;if(w.lvl<1){vidHelp(1);vidSched()}else vidLight(vidStep())}}}
+
+function vidEnd(){VID.ended=true;vidSaveRun();vidLight(null);drawVid()}
+function vidSaveRun(){if(!VID)return;const r=VID.res,n=r.own+r.light+r.voice+r.skip;if(!n)return;if(!VID.v.runs)VID.v.runs=[];
+ VID.v.runs.unshift({d:Date.now(),n,own:r.own,light:r.light,voice:r.voice,skip:r.skip,wrong:r.wrong});VID.v.runs=VID.v.runs.slice(0,40);
+ VID.last=Object.assign({},r,{n});VID.res={own:0,light:0,voice:0,skip:0,wrong:0};savePlans()}
+const runSum=r=>`${r.own} of ${r.n} on their own`+(r.light?` · ${r.light} with light-up help`:"")+(r.voice?` · ${r.voice} with light-up + voice`:"")+(r.skip?` · ${r.skip} skipped`:"");
+
+function drawVid(){const el=$("#rvbar");if(!el||!VID)return;const v=VID.v,n=VID.cues.length,r=VID.res,tot=r.own+r.light+r.voice+r.skip,w=VID.wait;
+ const IX=boardIndex();let say="";
+ if(VID.err)say=`<span class="rverr">${esc(VID.err)}</span>`;
+ else if(VID.mode==="rec")say=`<span><b>Recording cues.</b> Play the video and tap the words on the board as you hear them. Taps close together become one cue. <b id="rvtime">${fmtT(VID.player?VID.player.time():0)}</b> · ${VID.recN} new</span>`;
+ else if(VID.mode==="turn"&&w)say=`<span class="rvturn"><b>Your turn:</b> ${picRow(w.ws.join(" "),IX,"ccw sm")}</span><button class="btn sm" data-vv="help">${w.lvl<1?"Light it up":"Say it"}</button><button class="btn sm" data-vv="skip">Skip</button>`;
+ else if(VID.mode==="turn")say=`<span>The video stops at each cue and waits for a tap.${tot?` So far: ${runSum(Object.assign({n:tot},r))}.`:VID.last?` Last time: ${runSum(VID.last)}.`:""}</span>`;
+ else if(VID.mode==="model")say=`<span>Lights up the taps on the board as the words come up${n?"":", once there are cues"}.</span>`;
+ else say=`<span>The board works like normal. Nothing lights up.</span>`;
+ if(!n&&VID.mode!=="rec"&&!VID.err)say+=` <span class="note">No cues yet. Pick <b>Record cues</b>, or open Edit to paste a transcript.</span>`;
+ el.innerHTML=`<div class="rvmodes" role="group" aria-label="How the video runs">${VMODES.map(([m,l])=>`<button class="btn sm ${VID.mode===m?"y":""}" data-vm="${m}" aria-pressed="${VID.mode===m}">${l}</button>`).join("")}</div>
+  <span class="lsSp"></span>${VID.mode==="rec"&&VID.recN?`<button class="btn sm" data-vv="undo">Undo last cue</button><button class="btn sm y" data-vv="recdone">Done recording</button>`:""}
+  ${VID.mode==="turn"||VID.mode==="model"?`<button class="btn sm" data-vv="opts" aria-expanded="${!!VID.opts}">Settings</button>`:""}
+  <button class="btn sm" data-vv="sm" aria-label="Smaller video">Smaller</button><button class="btn sm" data-vv="lg" aria-label="Bigger video">Bigger</button>
+  <div class="rvsay" role="status">${say}</div>
+  ${VID.opts?`<div class="rvopts">${VID.mode==="turn"?`<label>Help <select data-vo="help"><option value="wait" ${OPT.vidHelp!=="now"?"selected":""}>Wait, then light it up</option><option value="now" ${OPT.vidHelp==="now"?"selected":""}>Light it up right away</option></select></label>
+   <label>Wait <select data-vo="wait">${[3,5,8,10,15].map(s=>`<option value="${s}" ${(OPT.vidWait||5)===s?"selected":""}>${s} sec</option>`).join("")}</select></label>`:""}
+   <label class="chk"><input type="checkbox" data-vo="say" ${OPT.vidSay?"checked":""}> Say each word as it lights up</label></div>`:""}`;
+ el.querySelectorAll("[data-vm]").forEach(b=>b.onclick=()=>{const m=b.dataset.vm;if(m===VID.mode)return;vidSaveRun();clearTimeout(VID.ht);VID.wait=null;VID.mt++;vidLight(null);
+  VID.mode=m;if(m!=="rec"){OPT.vidMode=m;saveOpt()}VID.recN=0;VID.recLast=null;VID.ix=VID.cues.findIndex(c=>c.t>=VID.lastT);if(VID.ix<0)VID.ix=VID.cues.length;
+  if(m==="rec"&&VID.player){VID.player.pause()}drawVid()});
+ const on=(a,fn)=>{const b=el.querySelector(`[data-vv="${a}"]`);if(b)b.onclick=fn};
+ on("help",()=>{vidHelp((VID.wait.lvl||0)+1);vidSched()});on("skip",vidSkip);
+ on("undo",()=>{const c=VID.recLast||VID.v.cues[VID.v.cues.length-1];if(!c)return;if(c.ws.length>1&&VID.recLast)c.ws.pop();else{VID.v.cues=VID.v.cues.filter(x=>x!==c);VID.recN=Math.max(0,VID.recN-1);VID.recLast=null}VID.cues=VID.v.cues.slice();savePlans();drawVid()});
+ on("recdone",()=>{const p=VID.p,vi=p.versions.indexOf(VID.v);RUN=null;vidClose();drawRun();openPlans(p.id);PL.vi=Math.max(0,vi);drawPlans();toast(`Saved the cues. Drag dots on the timeline or change times here to fine-tune.`)});
+ on("opts",()=>{VID.opts=!VID.opts;drawVid()});
+ on("sm",()=>{OPT.vidSize=Math.max(0,(OPT.vidSize??1)-1);saveOpt();vidSize()});on("lg",()=>{OPT.vidSize=Math.min(3,(OPT.vidSize??1)+1);saveOpt();vidSize()});
+ const hs=el.querySelector('[data-vo="help"]');if(hs)hs.onchange=()=>{OPT.vidHelp=hs.value;saveOpt()};
+ const ws=el.querySelector('[data-vo="wait"]');if(ws)ws.onchange=()=>{OPT.vidWait=+ws.value;saveOpt()};
+ const sy=el.querySelector('[data-vo="say"]');if(sy)sy.onchange=()=>{OPT.vidSay=sy.checked;saveOpt()}}
+
+/* ---------- editing: the video, its cues and a timeline, in the Stories & lessons editor ---------- */
+let VPV=null;/* floating preview player {box,player,pid,vid,src} */
+function vidSection(p,v,IX){const vd=v.vid,cs=(v.cues||[]).slice().sort((a,b)=>a.t-b.t),dur=vd&&vd.dur||0,sugN=cs.filter(c=>c.sug).length;
+ if(!vd)return `<section class="plsec plvid"><h3>Read-aloud video</h3><p class="note">Add a video of the ${esc(p.kind.toLowerCase())} being read. Cues light up the words on the board as it plays, or pause and wait for a tap.</p>
+  <form class="row" data-v="link"><input type="url" placeholder="Paste a YouTube link" aria-label="YouTube link"><button class="btn sm y">Add video</button></form>
+  <div class="row"><label class="btn sm">Use a video file on this device<input type="file" accept="video/*" hidden data-v="file"></label></div><p class="note" id="vmsg" role="status"></p></section>`;
+ const miss=new Set();cs.forEach(c=>c.ws.forEach(w=>{if(!vPath(w,boardOf(v),IX,v))miss.add(w)}));
+ return `<section class="plsec plvid"><h3>Read-aloud video</h3>
+  <p class="plboard"><b contenteditable="true" spellcheck="true" data-v="vname">${esc(vidName(vd))}</b> <small>${vidWhere(vd)}${dur?` · ${fmtT(dur)}`:""} · ${cs.length} cue${cs.length===1?"":"s"}</small></p>
+  <div class="row"><button class="btn sm" data-v="prev">${VPV&&VPV.pid===p.id?"Close preview":"Preview"}</button><button class="btn sm y" data-v="rec">Record cues on the board</button>
+   <button class="btn sm" data-v="runm">Run: Model</button><button class="btn sm" data-v="runt">Run: Your turn</button><span class="lsSp"></span><button class="btn sm" data-v="vdel">Remove video</button></div>
+  ${dur?`<div class="vtl" id="vtl" aria-label="Timeline. Drag a dot to move a cue. Tap to jump there."><div class="vtlph" id="vtlph"></div>${cs.map(c=>`<button class="vdot ${c.sug?"sug":""}" data-dot="${c.id}" style="left:${Math.min(100,c.t/dur*100)}%" title="${fmtT(c.t)} ${esc(c.ws.join(" "))}" aria-label="Cue at ${fmtT(c.t)}: ${esc(c.ws.join(" "))}"></button>`).join("")}</div>
+   <div class="vtlx"><span>0:00</span><span>${fmtT(dur)}</span></div>`:`<p class="note">Play the preview once and a timeline shows here.</p>`}
+  ${miss.size?`<p class="note rverr">Not on this board: ${[...miss].map(esc).join(", ")}. Add them to the board or the extra buttons, or change the cue.</p>`:""}
+  <div class="vcues" id="vcues">${cs.length?cs.map(c=>`<div class="vcrow ${c.sug?"sug":""}" data-cid="${c.id}">
+    <button class="btn sm vplay" data-cplay="${c.id}" aria-label="Play from ${fmtT(c.t)}">▶</button>
+    <b class="vct" contenteditable="true" spellcheck="false" data-ct="${c.id}" aria-label="Time">${fmtT(c.t)}</b>
+    <span class="vnud"><button class="plx" data-nud="${c.id}" data-d="-0.5" aria-label="Half a second earlier">−</button><button class="plx" data-nud="${c.id}" data-d="0.5" aria-label="Half a second later">+</button></span>
+    <div class="vcw"><span class="vcwt" contenteditable="true" spellcheck="true" data-cw="${c.id}" data-ph="Words to light up">${esc(c.ws.join(" "))}</span><span class="vcpics">${c.ws.length?picRow(c.ws.join(" "),IX,"ccw sm"):""}</span></div>
+    ${c.sug?`<button class="btn sm" data-keep="${c.id}">Keep</button>`:""}<button class="plx" data-cdel="${c.id}" aria-label="Remove cue at ${fmtT(c.t)}">×</button></div>`).join("")
+   :`<p class="note">No cues yet. <b>Record cues on the board</b> plays the video while you tap words, or paste the video's transcript below to get suggestions.</p>`}</div>
+  <div class="row"><button class="btn sm" data-v="cadd">+ Add a cue${VPV&&VPV.pid===p.id?" here":""}</button><button class="btn sm" data-v="tx">${PL.tx?"Hide transcript box":"Paste a transcript"}</button>
+   ${sugN?`<button class="btn sm y" data-v="keepall">Keep all ${sugN} suggested</button><button class="btn sm" data-v="clrsug">Clear suggestions</button>`:""}</div>
+  ${PL.tx?`<form data-v="txf"><p class="note">On YouTube, open the video's description and tap <b>Show transcript</b>. Select all of it, copy, and paste here. Captions files (.srt, .vtt) work too. Board words in each line become a suggested cue.</p>
+   <textarea rows="6" placeholder="0:05&#10;In the light of the moon a little egg lay on a leaf" aria-label="Transcript"></textarea><div class="row"><button class="btn sm y">Suggest cues</button></div></form>`:""}
+  <p class="note" id="vmsg" role="status"></p>
+  ${(v.runs||[]).length?`<h3>Story time data</h3><div class="vruns">${v.runs.slice(0,12).map((r,i)=>`<div class="vrun"><b>${esc(new Date(r.d).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</b><span>${runSum(r)}${r.wrong?` · ${r.wrong} other tap${r.wrong>1?"s":""}`:""}</span><button class="plx" data-rundel="${i}" aria-label="Remove this result">×</button></div>`).join("")}</div>`:""}</section>`}
+
+function vidWire(box,p,v,IX){const on=(sel,fn)=>box.querySelectorAll(sel).forEach(fn),one=s=>box.querySelector(`[data-v="${s}"]`),m=t=>{const e=box.querySelector("#vmsg");if(e)e.textContent=t};
+ const lf=one("link");if(lf)lf.onsubmit=e=>{e.preventDefault();const u=lf.querySelector("input").value.trim(),id=vytId(u);if(!id){m("That doesn't look like a YouTube link. Copy it from the Share button on the video.");return}
+  v.vid={yt:id,name:"",dur:0};if(!v.cues)v.cues=[];savePlans();drawPlans();vidPreview(p,v,true)};
+ const ff=one("file");if(ff)ff.onchange=async()=>{const f=ff.files&&ff.files[0];if(!f)return;if(f.size>500*1024*1024){m("That file is very big (over 500 MB). Try a shorter or smaller video.");return}
+  m("Saving the video on this device…");const id="v"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{await vput(id,f)}catch(e){m("Couldn't save the video on this device. Private browsing or a full device can block it.");return}
+  v.vid={file:id,name:f.name.replace(/\.[^.]+$/,""),dur:0};if(!v.cues)v.cues=[];savePlans();drawPlans();vidPreview(p,v,true)};
+ if(!v.vid)return;
+ const vn=one("vname");if(vn){vn.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();vn.blur()}};vn.onblur=()=>{v.vid.name=vn.textContent.trim();savePlans();drawPlans()}}
+ one("prev").onclick=()=>{VPV&&VPV.pid===p.id?vidPreviewClose():vidPreview(p,v,true)};
+ one("rec").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"rec")};
+ one("runm").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"model")};
+ one("runt").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"turn")};
+ one("vdel").onclick=()=>{const old=v.vid,oc=v.cues;vidPreviewClose();v.vid=null;savePlans();drawPlans();toast("Removed the video. Its cues are kept in case you add it back.",()=>{v.vid=old;v.cues=oc;savePlans();drawPlans()})};
+ const cue=id=>(v.cues||[]).find(c=>c.id===id),re=()=>{v.cues.sort((a,b)=>a.t-b.t);savePlans();drawPlans()};
+ on("[data-cplay]",b=>b.onclick=()=>{const c=cue(b.dataset.cplay);vidPreview(p,v,false).then(()=>{if(VPV&&VPV.player){VPV.player.seek(Math.max(0,c.t-2));VPV.player.play()}})});
+ on("[data-ct]",el=>{el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}};el.onblur=()=>{const c=cue(el.dataset.ct),t=parseT(el.textContent);if(t===null){m("Type a time like 1:05 or 1:05.5");drawPlans();return}c.t=Math.round(t*10)/10;delete c.sug;re()}});
+ on("[data-nud]",b=>b.onclick=()=>{const c=cue(b.dataset.nud);c.t=Math.max(0,Math.round((c.t+ +b.dataset.d)*10)/10);re()});
+ on("[data-cw]",el=>{el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}};el.onblur=()=>{setTimeout(()=>{const c=cue(el.dataset.cw);if(!c)return;c.ws=cueWords(el.textContent,IX);delete c.sug;
+  if(!c.ws.length){const i=v.cues.indexOf(c);v.cues.splice(i,1);savePlans();drawPlans();toast("Removed an empty cue.",()=>{v.cues.splice(i,0,c);re()});return}re()},30)}});
+ on("[data-keep]",b=>b.onclick=()=>{delete cue(b.dataset.keep).sug;re()});
+ on("[data-cdel]",b=>b.onclick=()=>{const i=v.cues.findIndex(c=>c.id===b.dataset.cdel),gone=v.cues.splice(i,1)[0];savePlans();drawPlans();toast(`Removed the cue at ${fmtT(gone.t)}.`,()=>{v.cues.splice(i,0,gone);re()})});
+ on("[data-rundel]",b=>b.onclick=()=>{const i=+b.dataset.rundel,gone=v.runs.splice(i,1)[0];savePlans();drawPlans();toast("Removed that result.",()=>{v.runs.splice(i,0,gone);savePlans();drawPlans()})});
+ one("cadd").onclick=()=>{const t=VPV&&VPV.pid===p.id&&VPV.player?VPV.player.time():0,c={id:uid(),t:Math.round(t*10)/10,ws:[]};v.cues.push(c);re();
+  setTimeout(()=>{const el=PL.box&&PL.box.querySelector(`[data-cw="${c.id}"]`);if(el)el.focus()},0)};
+ one("tx").onclick=()=>{PL.tx=!PL.tx;drawPlans()};
+ const ka=one("keepall");if(ka)ka.onclick=()=>{v.cues.forEach(c=>delete c.sug);re()};
+ const cl=one("clrsug");if(cl)cl.onclick=()=>{const old=v.cues.slice();v.cues=v.cues.filter(c=>!c.sug);savePlans();drawPlans();toast("Cleared the suggested cues.",()=>{v.cues=old;re()})};
+ const tf=one("txf");if(tf)tf.onsubmit=e=>{e.preventDefault();const segs=parseTx(tf.querySelector("textarea").value);if(!segs.length){m("Couldn't find any times in that. It needs lines that start with a time, like 0:05.");return}
+  let n=0;segs.forEach((s,i)=>{const nx=segs[i+1],len=Math.max(1,Math.min(8,(nx?nx.t:s.t+3)-s.t)),pcs=chop(s.x,IX);const ws=[];let first=-1;
+   pcs.forEach((pc,j)=>{if(vPath(pc.t,boardOf(v),IX,v)&&!ws.includes(pc.t)){ws.push(pc.t);if(first<0)first=j}});
+   if(ws.length){v.cues.push({id:uid(),t:Math.round((s.t+len*first/Math.max(1,pcs.length))*10)/10,ws:ws.slice(0,6),sug:true});n++}});
+  PL.tx=false;re();toast(n?`Suggested ${n} cue${n>1?"s":""}. Keep the ones you want, or tap words to change them.`:"None of the words in that transcript are on this board yet.")};
+ /* timeline: drag a dot to move a cue, tap a dot or the bar to jump there */
+ const tl=box.querySelector("#vtl");if(tl){const dur=v.vid.dur;
+  tl.onpointerdown=e=>{const r=tl.getBoundingClientRect(),dot=e.target.closest("[data-dot]"),c=dot&&cue(dot.dataset.dot),x0=e.clientX;let moved=false;e.preventDefault();try{tl.setPointerCapture(e.pointerId)}catch(x){}
+   const at=ev=>Math.max(0,Math.min(dur,(ev.clientX-r.left)/r.width*dur));
+   const mv=ev=>{if(!c)return;if(Math.abs(ev.clientX-x0)>4)moved=true;if(moved){dot.style.left=at(ev)/dur*100+"%";dot.title=fmtT(at(ev))}};
+   const up=ev=>{tl.removeEventListener("pointermove",mv);tl.removeEventListener("pointerup",up);tl.removeEventListener("pointercancel",up);
+    if(c&&moved){c.t=Math.round(at(ev)*10)/10;delete c.sug;re();return}const t=c?Math.max(0,c.t-2):at(ev);vidPreview(p,v,false).then(()=>{if(VPV&&VPV.player){VPV.player.seek(t);VPV.player.play()}})};
+   tl.addEventListener("pointermove",mv);tl.addEventListener("pointerup",up);tl.addEventListener("pointercancel",up)}}}
+
+function parseTx(text){const out=[];let cur=null;const ts=/^\[?(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?)\]?(?:\s*-->.*)?(?:\s+(.*))?$/;
+ String(text||"").replace(/\r/g,"").split("\n").map(s=>s.trim()).filter(Boolean).forEach(ln=>{
+  if(/^\d+$/.test(ln)||/^WEBVTT/i.test(ln)||/^\d+\s+(second|minute|hour)s?(,\s*\d+\s+(second|minute)s?)*$/i.test(ln))return;
+  const mm=ts.exec(ln);if(mm){const t=parseT(mm[1].replace(",","."));if(t===null)return;cur={t,x:(mm[2]||"").replace(/<[^>]+>/g,"")};out.push(cur)}
+  else if(cur)cur.x+=(cur.x?" ":"")+ln.replace(/<[^>]+>/g,"")});
+ return out.filter(s=>s.x.trim()).sort((a,b)=>a.t-b.t)}
+
+/* floating preview: drag it by its bar, drag the corner to shrink it; it stays open while you edit */
+async function vidPreview(p,v,toggle){if(VPV&&VPV.pid===p.id&&VPV.vid===v.vid){if(VPV.ready)await VPV.ready;return}vidPreviewClose();
+ const b=document.createElement("div");b.className="vfloat";b.setAttribute("role","dialog");b.setAttribute("aria-label","Video preview");
+ const pos=OPT.vpPos||{};if(pos.x!=null){b.style.left=Math.min(innerWidth-160,pos.x)+"px";b.style.top=Math.min(innerHeight-120,pos.y)+"px";b.style.right="auto";b.style.bottom="auto"}if(pos.w)b.style.width=pos.w+"px";
+ b.innerHTML=`<div class="vfbar"><span class="grip" aria-hidden="true">⋮⋮</span><b>${esc(vidName(v.vid))}</b><span class="vft" id="vft">0:00</span><span class="lsSp"></span><button class="btn sm" data-f="add">+ Cue here</button><button class="plx" data-f="x" aria-label="Close preview">×</button></div><div class="vfbox"><div class="rvph" id="vfph"></div></div><p class="note vferr" role="status"></p>`;
+ document.body.appendChild(b);VPV={box:b,pid:p.id,vid:v.vid,player:null};const me=VPV;
+ b.querySelector('[data-f="x"]').onclick=()=>{vidPreviewClose();drawPlans()};
+ b.querySelector('[data-f="add"]').onclick=()=>{if(!me.player)return;if(!v.cues)v.cues=[];const c={id:uid(),t:Math.round(me.player.time()*10)/10,ws:[]};v.cues.push(c);v.cues.sort((a,x)=>a.t-x.t);savePlans();drawPlans();
+  setTimeout(()=>{const el=PL.box&&PL.box.querySelector(`[data-cw="${c.id}"]`);if(el)el.focus()},0)};
+ const bar=b.querySelector(".vfbar");bar.onpointerdown=e=>{if(e.target.closest("button"))return;e.preventDefault();const r=b.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;try{bar.setPointerCapture(e.pointerId)}catch(x){}
+  const mv=ev=>{b.style.left=Math.max(0,Math.min(innerWidth-120,ev.clientX-dx))+"px";b.style.top=Math.max(0,Math.min(innerHeight-60,ev.clientY-dy))+"px";b.style.right="auto";b.style.bottom="auto"};
+  const up=()=>{bar.removeEventListener("pointermove",mv);bar.removeEventListener("pointerup",up);const r2=b.getBoundingClientRect();OPT.vpPos={x:r2.left,y:r2.top,w:r2.width};saveOpt()};
+  bar.addEventListener("pointermove",mv);bar.addEventListener("pointerup",up)};
+ try{new ResizeObserver(()=>{if(VPV===me){const r2=b.getBoundingClientRect();OPT.vpPos=Object.assign(OPT.vpPos||{},{w:r2.width});saveOpt()}}).observe(b)}catch(e){}
+ me.ready=makePlayer(b.querySelector("#vfph"),v.vid,{err:t=>{b.querySelector(".vferr").textContent=t}}).then(pl=>{if(VPV!==me){if(pl)pl.destroy();return}me.player=pl;
+  me.tm=setInterval(()=>{if(!me.player)return;const t=me.player.time(),d=me.player.dur(),ft=b.querySelector("#vft");if(ft)ft.textContent=fmtT(t)+(d?" / "+fmtT(d):"");
+   if(d>0&&Math.abs((v.vid.dur||0)-d)>1){v.vid.dur=Math.round(d*10)/10;savePlans();drawPlans()}
+   const ph=PL.box&&PL.box.querySelector("#vtlph");if(ph&&v.vid.dur)ph.style.left=Math.min(100,t/v.vid.dur*100)+"%"},250)});
+ await me.ready;if(PL.box)drawPlans()}
+function vidPreviewClose(){if(!VPV)return;clearInterval(VPV.tm);if(VPV.player)VPV.player.destroy();VPV.box.remove();VPV=null}
 
 addEventListener("resize",()=>{});
 drawGrid();drawStrip();preloadRecs();
