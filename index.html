@@ -278,12 +278,44 @@ const MOREBOARDS={
 const SYMKEEP="aac:symkeep";let SYMK={};try{SYMK=JSON.parse(localStorage.getItem(SYMKEEP)||"{}")}catch(e){}
 function applyKept(bd){for(const id in bd.pages)(bd.pages[id]||[]).forEach(k=>{if(k&&k.ap&&!k.p&&SYMK[k.w.toLowerCase()])k.p=SYMK[k.w.toLowerCase()]})}
 async function fillPics(bd,done){if(!window.TDPics||!TDPics.autoFind)return;const all=[];for(const id in bd.pages)(bd.pages[id]||[]).forEach(k=>{if(k&&k.ap&&!k.p)all.push(k)});
- for(const k of all){const w=k.w.toLowerCase();if(!SYMK[w]){try{SYMK[w]=await TDPics.autoFind(k.w)||""}catch(e){SYMK[w]=""}}if(SYMK[w])k.p=SYMK[w]}
+ const q=all.slice();await Promise.all(Array.from({length:5},async()=>{while(q.length){const k=q.shift(),w=k.w.toLowerCase();if(!(w in SYMK)||!SYMK[w]){try{SYMK[w]=await TDPics.autoFind(k.w)||""}catch(e){SYMK[w]=""}}if(SYMK[w])k.p=SYMK[w]}}));
  try{localStorage.setItem(SYMKEEP,JSON.stringify(SYMK))}catch(e){}if(all.length&&done)done()}
+/* ---------- Big core: one comprehensive board for modeling ----------
+   96 core words that never move (12 columns by kind of word) + a row of 12 folders with about 300 more words.
+   Level 1 = the most-used core words; levels 2 and 3 add words in their own spots, so nothing moves as it grows. */
+function bigCore(){const cols=12,rows=9,L1=new Set("I you it that here what where who want like go stop get make put do help look turn open more all some same different good in on up not yes no finished".split(" ")),
+ L2=new Set("me my mine he she we they this there when why how need come wait give have eat drink play is can big little happy sad hot out off down with now again please".split(" "));
+ const C=[["pron",["I","me","my","mine","you","your","it","that"]],["pron",["he","she","we","they","this","here","there","them"]],["q",["what","where","who","when","why","how","which","ask"]],
+  ["verb",["want","need","like","love","go","come","stop","wait"]],["verb",["get","give","have","take","put","make","do","help"]],["verb",["look","see","watch","listen","hear","say","tell","read"]],
+  ["verb",["eat","drink","play","open","turn","sit","walk","run"]],["verb",["is","are","am","was","can","will","did","feel"]],["desc",["more","big","little","good","bad","happy","sad","mad"]],
+  ["desc",["same","different","hot","cold","fast","slow","all","some"]],["prep",["in","on","up","down","out","off","with","to"]],["neg",["not","no","yes","now","later","again","finished","please"]]];
+ const lv=w=>L1.has(w)?1:L2.has(w)?2:3,cat=(c,w)=>({more:"misc",all:"misc",some:"misc",yes:"soc",please:"soc",finished:"soc",now:"misc",later:"misc",again:"misc",here:"misc",there:"misc"})[w]||c;
+ const page=new Array(cols*rows).fill(null);C.forEach(([c,ws],x)=>ws.forEach((w,y)=>{page[y*cols+x]=WAUTO(w,lv(w),cat(c,w))}));
+ const F=[["People",1,"noun","mom dad teacher friend brother sister grandma grandpa baby boy girl man woman doctor nurse family everyone"],
+  ["Food",1,"noun","apple banana grapes orange strawberry cracker chips cookie cheese yogurt sandwich pizza chicken pasta rice soup cereal toast eggs carrots popcorn candy|ice cream snack breakfast lunch dinner hungry"],
+  ["Drinks",1,"noun","water milk juice|chocolate milk soda tea coffee smoothie cup straw bottle thirsty"],
+  ["Places",2,"noun","home school classroom bathroom outside playground gym library cafeteria store park car bus bed kitchen hospital restaurant pool"],
+  ["Play",1,"noun","ball blocks puzzle bubbles book music iPad game cars dolls swing slide trampoline crayons paint|play-doh Legos video TV dance sing tickle hide chase"],
+  ["School",2,"noun","write draw cut glue color count spell work break|circle time math reading science art recess homework pencil paper scissors backpack|line up"],
+  ["Animals",2,"noun","dog cat fish bird horse cow pig duck frog bear lion tiger elephant monkey snake bug butterfly caterpillar rabbit mouse dinosaur"],
+  ["Body",2,"noun","head eyes ears nose mouth teeth hair hand arm leg foot tummy back hurt sick tired toilet|wash hands|brush teeth"],
+  ["Clothes",3,"noun","shirt pants shoes socks coat hat gloves dress shorts pajamas jacket boots glasses|put on|take off"],
+  ["Feelings",1,"desc","happy sad mad scared tired sick excited calm worried frustrated silly bored hurt okay proud love|I need a break|I feel"],
+  ["Describe",2,"desc","red orange yellow green blue purple pink black white brown one two three four five six seven eight nine ten wet dry loud quiet soft hard clean dirty broken new old today tomorrow yesterday morning night first next last before after"],
+  ["Talk",1,"soc","hi bye|thank you sorry|excuse me|my turn|your turn|I don't know|I like it|I don't like it|help me|look at me|come here|uh oh wow cool yay|stop it|leave me alone|I'm done|good job|see you later|how are you|I'm fine|what's that|where is it"]];
+ const pages={core:page};F.forEach(([name,l,c,list],x)=>{const id="big_"+name.toLowerCase();
+  const fk=WAUTO(name,l,"fold");fk.f=id;page[8*cols+x]=fk;
+  pages[id]=fit(splitPhrase(list.replace(/\|/g," ")).map(w=>WAUTO(w,1,c==="soc"?(POSMAP[w.toLowerCase()]||"soc"):c==="desc"&&/^(one|two|three|four|five|six|seven|eight|nine|ten)$/.test(w)?"misc":c)),cols*rows)});
+ return{name:"Big core (comprehensive)",desc:"96 core words that never move, plus 12 folders with about 300 more. Made for modeling: Catch words and story cues can find almost anything",cols,rows,level:3,pages}}
+const PHRASES=new Set(["ice cream","chocolate milk","play-doh","circle time","line up","wash hands","brush teeth","put on","take off","I need a break","I feel","thank you","excuse me","my turn","your turn","I don't know","I like it","I don't like it","help me","look at me","come here","uh oh","stop it","leave me alone","I'm done","good job","see you later","how are you","I'm fine","what's that","where is it"]);
+function splitPhrase(s){/* longest known phrase at the start, then the rest as single words or phrases */const out=[];let rest=s.trim();
+ while(rest){const ph=[...PHRASES].filter(p=>rest===p||rest.startsWith(p+" ")).sort((a,b)=>b.length-a.length)[0];
+  if(ph){out.push(ph);rest=rest.slice(ph.length).trim()}else{const sp=rest.split(" ");out.push(sp[0]);rest=sp.slice(1).join(" ")}}return out}
 const PRESETS={
  core40:mkBoard("Core 40","Same spots every time. Levels add words",8,5,corePage(),folders(),1),
  ucore:mkBoard("Universal Core 36 (Project Core)","Project Core's 36 most useful words",6,6,PCORE,{},3),
  awcore:mkBoard("Core Word Classroom (AssistiveWare)","AssistiveWare's Core Word of the Week words",9,5,AWCORE,{},3),
+ big:(()=>{const b=bigCore();applyKept(b);return b})(),
  lab100:labBoard(),
  ...Object.fromEntries(Object.entries(MOREBOARDS).map(([k,f])=>{const b=f();applyKept(b);return[k,b]})),
  first12:mkBoard("First words","12 big buttons to start",4,3,[K("want","🤲","verb"),K("more","➕","misc"),K("all done","✅","soc"),K("help","🆘","verb"),K("yes","👍","soc"),K("no","👎","neg"),K("stop","✋","verb"),K("go","🟢","verb"),K("eat","🍽️","verb"),K("drink","🥤","verb"),K(FARM?"break":"play",FARM?"☕":"🧸","verb"),K("bathroom","🚻","noun")]),

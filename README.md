@@ -45,6 +45,8 @@ Starter core word boards (on the shelf):
 - **Core Word Classroom (AssistiveWare)**: the Core Word of the Week words from AssistiveWare's Core Word Classroom.
 - **100 Core Words (AAC Language Lab)**: AAC Language Lab's 100 high frequency core words. Level 1 shows the words that are also Universal Core.
 
+**Big core (comprehensive)**: one board for modeling. 96 core words that never move (12 columns by kind of word: people, questions, actions, helper verbs, describing, little words, no/yes/time) and a bottom row of 12 folders (People, Food, Drinks, Places, Play, School, Animals, Body, Clothes, Feelings, Describe, Talk) with about 260 more words and phrases. Level 1 shows the 39 most-used core words, level 2 adds 39 more, level 3 shows everything; words keep their spots as levels go up. Because almost everything said in a classroom is somewhere on it, Catch words, captions and story cues light up far more words.
+
 More starter boards (Board library), laid out in columns by kind of word:
 - **Toddler core (Banajee 2003)**: the 23 words toddlers used most across routines (Banajee, DiCarlo & Stricklin, 2003, AAC 19(2)).
 - **First 9 core**: 9 big buttons for early requesting, rejecting and commenting.
