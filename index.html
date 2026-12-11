@@ -124,7 +124,12 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .rvbox,.vfbox{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}.rvbox{max-width:var(--rvw);margin:0 auto}
 .rvph,.rvph iframe,.rvph video{width:100%;height:100%;display:block;border:0}
 .key.vcue,.runw.vcue,#home.vcue{outline:6px solid #ff5a1f;outline-offset:2px;animation:cpulse .8s ease-in-out infinite;z-index:2;position:relative}
-.plvid{grid-column:1/-1}.vauto{display:flex;flex-direction:column;gap:6px}.vauto select{width:auto}.vpick{display:flex;flex-wrap:wrap;gap:4px;--ccs:30px;max-height:220px;overflow:auto}.vpk{cursor:pointer;background:#fff;opacity:.55}.vpk.on{opacity:1}
+.plvid{grid-column:1/-1}
+.cropin{max-width:900px;width:100%}.cropwrap{display:flex;flex-wrap:wrap;gap:12px}.cropstage{flex:1 1 300px;max-width:460px}.cropstage canvas{width:100%;aspect-ratio:1;border:3px solid var(--ink);border-radius:12px;touch-action:none;cursor:grab;background:#fff}
+.cropside{flex:1 1 220px;display:flex;flex-direction:column;gap:8px}.cropside select{width:100%}
+.vsnap,.plimg{padding:0;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;flex:none;position:relative;overflow:hidden}.vsnap img{display:block;width:72px;height:40px;object-fit:cover}
+.plimg img{display:block;width:110px;height:62px;object-fit:cover}.plimg span{position:absolute;left:2px;bottom:2px;background:rgba(20,16,24,.75);color:#fff;font-size:10px;font-weight:800;border-radius:4px;padding:0 3px}
+.runimg{height:120px;width:auto;border-radius:8px;border:2px solid var(--line);margin-right:6px}.vauto{display:flex;flex-direction:column;gap:6px}.vauto select{width:auto}.vpick{display:flex;flex-wrap:wrap;gap:4px;--ccs:30px;max-height:220px;overflow:auto}.vpk{cursor:pointer;background:#fff;opacity:.55}.vpk.on{opacity:1}
 .rvheard{flex:1 1 100%;font-size:14px;padding:4px 10px;background:#fff;border:2px dashed var(--line);border-radius:10px;min-height:28px}.rvheard mark{background:#ffe066;border-radius:4px;padding:0 3px}
 @media(min-width:861px){body.hv:not(.build) .talk{display:grid;grid-template-columns:min(var(--rvw),50%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:stretch}
  body.hv:not(.build) #run{grid-column:1/-1}body.hv:not(.build) #rvid{grid-column:1;grid-row:2/4;align-self:start;max-height:100%;overflow:auto}body.hv:not(.build) .msg{grid-column:2;grid-row:2}body.hv:not(.build) .gridwrap{grid-column:2;grid-row:3}
@@ -577,7 +582,7 @@ function drawEditor(box){const p=plan();if(PL.vi>=p.versions.length)PL.vi=0;cons
    <div class="plwords" id="plwords">${v.words.map(w=>`<span class="ccw on plw" data-id="${w.id}" style="${keyStyle(w.c||"misc")}"><span class="grip" aria-hidden="true">⋮⋮</span>${PIC(w.p||symFor(w.w,drawPlans)||"")}<span contenteditable="true" spellcheck="true" data-wren="${w.id}">${esc(w.w)}</span><button class="plx" data-wdel="${w.id}" aria-label="Remove ${esc(w.w)}">×</button></span>`).join("")||`<span class="note">No extra buttons yet.</span>`}</div></section>
  <section class="plsec"><h3>${lw}</h3><p class="note">Type what you'll say or read. Record your voice on any line, or it reads with the computer voice. Enter starts a new line.</p>
   <div class="pllines" id="pllines">${v.lines.map((l,i)=>`<div class="pll" data-id="${l.id}"><span class="grip" aria-hidden="true">⋮⋮</span><b class="pln">${i+1}</b>
-   <div class="plbody"><div class="pltext" contenteditable="true" spellcheck="true" data-lid="${l.id}" data-ph="Type a ${lw==="Pages"?"page":lw==="Steps"?"step":"line"}…">${esc(l.t)}</div><div class="plpics">${l.t.trim()?picRow(l.t,IX,"ccw sm"):""}</div></div>
+   ${l.p?`<button class="plimg" data-limg="${l.id}" title="Make a button from this page" aria-label="Make a button from this page's picture"><img src="${esc(l.p)}" alt="">${l.vt!=null?`<span>${fmtT(l.vt)}</span>`:""}</button>`:""}<div class="plbody"><div class="pltext" contenteditable="true" spellcheck="true" data-lid="${l.id}" data-ph="Type a ${lw==="Pages"?"page":lw==="Steps"?"step":"line"}…">${esc(l.t)}</div><div class="plpics">${l.t.trim()?picRow(l.t,IX,"ccw sm"):""}</div></div>
    <div class="plbtns">${REC2&&REC2.l===l?`<button class="btn sm rec" data-stop="${l.id}">Stop (${dur(REC2.sec)})</button>`:`<button class="btn sm" data-rec="${l.id}">${l.r?"Record again":"Record"}</button>`}${l.t.trim()||l.r?`<button class="btn sm" data-play="${l.id}">Play</button>`:""}${l.r?`<button class="btn sm" data-rdel="${l.id}">Delete recording</button>`:""}<button class="plx" data-ldel="${l.id}" aria-label="Remove line ${i+1}">×</button></div></div>`).join("")}</div>
   <div class="row"><button class="btn sm" data-a="ladd">+ Add ${lw==="Pages"?"page":lw==="Steps"?"step":"line"}</button><button class="btn sm" data-a="paste">${PL.paste?"Hide paste box":"Paste a whole "+p.kind.toLowerCase()}</button></div>
   ${PL.paste?`<form data-a="pastef"><textarea rows="6" placeholder="Paste or type it here. Each new line becomes its own ${lw==="Pages"?"page":"line"}." aria-label="Paste text"></textarea><div class="row"><button class="btn sm y">Add these lines</button></div></form>`:""}
@@ -613,6 +618,7 @@ function drawEditor(box){const p=plan();if(PL.vi>=p.versions.length)PL.vi=0;cons
   if(v.lines.length===1&&!v.lines[0].t.trim()&&!v.lines[0].r)v.lines=[];rows.forEach(r=>v.lines.push(newLine(r)));PL.paste=false;savePlans();drawPlans();toast(`Added ${rows.length} ${rows.length>1?"lines":"line"}.`)};
  on("[data-rec]",b=>b.onclick=()=>recLine(v.lines.find(x=>x.id===b.dataset.rec)));
  on("[data-stop]",b=>b.onclick=()=>stopLine());
+ on("[data-limg]",b=>b.onclick=()=>{const l=v.lines.find(x=>x.id===b.dataset.limg);cropBox(l.p,{v,kind:p.kind,words:l.t.trim()?cueWords(l.t,IX):[]})});
  on("[data-play]",b=>b.onclick=()=>playLine(v.lines.find(x=>x.id===b.dataset.play)));
  on("[data-rdel]",b=>b.onclick=()=>{const l=v.lines.find(x=>x.id===b.dataset.rdel),old=l.r;l.r="";savePlans();drawPlans();toast("Deleted the recording.",()=>{l.r=old;savePlans();drawPlans()})});
  vidWire(box,p,v,IX)}
@@ -664,7 +670,7 @@ function drawRun(){const el=$("#run");if(!el)return;const p=RUN&&PLANS.find(x=>x
   <button class="btn sm y" data-r="play" ${l?"":"disabled"}>${l&&l.r?"Play recording":"Read aloud"}</button>
   <label class="note"><input type="checkbox" data-r="auto" ${OPT.runAuto?"checked":""}> Play when I go to the next one</label>`}
   <button class="btn sm" data-r="edit">Edit</button><button class="btn sm" data-r="x">Done</button></div>
-  ${hv?"":`<div class="runline">${l&&l.t.trim()?picRow(l.t,RUN.IX,"ccw"):`<span class="note">${l?"(recording only)":"Nothing to show yet. Tap Edit to add lines."}</span>`}</div>`}
+  ${hv?"":`<div class="runline">${l&&l.p?`<img class="runimg" src="${esc(l.p)}" alt="">`:""}${l&&l.t.trim()?picRow(l.t,RUN.IX,"ccw"):`<span class="note">${l?"(recording only)":"Nothing to show yet. Tap Edit to add lines."}</span>`}</div>`}
   ${v.words.length?`<div class="runwords">${v.words.map(w=>`<button class="ccw on runw" data-w="${w.id}" style="${keyStyle(w.c||"misc")}">${PIC(w.p||symFor(w.w,drawRun)||"")}<span>${esc(w.w)}</span></button>`).join("")}</div>`:""}`;
  const go=d=>{RUN.li+=d;runIX();drawRun();markCaught();if(OPT.runAuto&&lines[RUN.li])playLine(lines[RUN.li])};
  const q=s=>el.querySelector(s)||{};
@@ -703,7 +709,7 @@ async function makePlayer(host,vd,ev){ev=ev||{};host.innerHTML="";
  const v=document.createElement("video");v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";host.appendChild(v);
  let src=vd.url||"";if(vd.file){const b=await vget(vd.file);if(!b){ev.err&&ev.err("This video file is saved on a different device. Add it again on this one, or use a YouTube link so it works everywhere.");return null}src=URL.createObjectURL(b)}
  v.src=src;v.onended=()=>ev.end&&ev.end();v.onplay=v.onpause=()=>ev.state&&ev.state();v.onerror=()=>ev.err&&ev.err("This video couldn't play in this browser.");
- return {kind:"file",time:()=>v.currentTime||0,dur:()=>isFinite(v.duration)?v.duration:0,play:()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},pause:()=>v.pause(),
+ return {kind:"file",el:v,time:()=>v.currentTime||0,dur:()=>isFinite(v.duration)?v.duration:0,play:()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},pause:()=>v.pause(),
   seek:t=>{try{v.currentTime=Math.max(0,t)}catch(e){}},playing:()=>!v.paused&&!v.ended,destroy:()=>{v.pause();if(vd.file)URL.revokeObjectURL(src);host.innerHTML=""}}}
 
 /* the taps it takes to say a word: [main board folder, word] or [word] or [extra button] */
@@ -746,7 +752,7 @@ async function vidOpen(p,v,mode){vidClose(true);if(!v.cues)v.cues=[];
  const el=$("#rvid");el.hidden=false;document.body.classList.add("hv");vidSize();drawVid();
  const me=VID;const pl=await makePlayer($("#rvph"),v.vid,{end:()=>{if(VID===me)vidEnd()},state:()=>{if(VID===me)drawVid()},err:m=>{if(VID===me){VID.err=m;drawVid()}}});
  if(VID!==me){if(pl)pl.destroy();return}VID.player=pl;VID.tm=setInterval(vidTick,150);if(VID.mode==="auto"){autoOn();if(VID.au)VID.au.t0=Date.now()}drawVid()}
-function vidClose(quiet){if(!VID)return;autoOff();vidSaveRun();clearInterval(VID.tm);clearTimeout(VID.ht);VID.mt++;if(VID.player)VID.player.destroy();VID=null;
+function vidClose(quiet){if(!VID)return;autoOff();if(!VPV)tabCapOff();vidSaveRun();clearInterval(VID.tm);clearTimeout(VID.ht);VID.mt++;if(VID.player)VID.player.destroy();VID=null;
  const el=$("#rvid");if(el){el.hidden=true;$("#rvph").innerHTML=""}document.body.classList.remove("hv");if(!quiet){if(page!=="core"){page="core"}drawGrid()}else vidMark()}
 function vidSize(){const w=[300,440,620,900][OPT.vidSize??1]+"px";document.body.style.setProperty("--rvw",w);const el=$("#rvid");if(el)el.style.setProperty("--rvw",w)}
 function vidTick(){if(!VID||!VID.player)return;const t=VID.player.time(),cs=VID.cues;
@@ -818,7 +824,7 @@ function drawVid(){const el=$("#rvbar");if(!el||!VID)return;const v=VID.v,n=VID.
  el.innerHTML=`<div class="rvmodes" role="group" aria-label="How the video runs">${VMODES.map(([m,l])=>`<button class="btn sm ${VID.mode===m?"y":""}" data-vm="${m}" aria-pressed="${VID.mode===m}">${l}</button>`).join("")}</div>
   <span class="lsSp"></span>${VID.mode==="rec"&&VID.recN?`<button class="btn sm" data-vv="undo">Undo last cue</button><button class="btn sm y" data-vv="recdone">Done recording</button>`:""}${VID.mode==="auto"?`<button class="btn sm" data-vv="undo">Undo last cue</button><button class="btn sm y" data-vv="recdone">Done</button>`:""}
   ${VID.mode==="turn"||VID.mode==="model"||VID.mode==="auto"?`<button class="btn sm" data-vv="opts" aria-expanded="${!!VID.opts}">Settings</button>`:""}
-  <button class="btn sm" data-vv="sm" aria-label="Smaller video">Smaller</button><button class="btn sm" data-vv="lg" aria-label="Bigger video">Bigger</button>
+  <button class="btn sm" data-vv="snap">Make a button</button><button class="btn sm" data-vv="sm" aria-label="Smaller video">Smaller</button><button class="btn sm" data-vv="lg" aria-label="Bigger video">Bigger</button>
   <div class="rvsay" role="status">${say}</div>
   ${VID.opts&&VID.mode==="auto"?`<div class="rvopts"><label>Catch <select data-vo="which">${AUTOW.map(([k,l])=>`<option value="${k}" ${((v.auto||{}).which||"l1")===k?"selected":""}>${l}</option>`).join("")}</select></label>
    <label>Timing <select data-vo="lag">${[[0.3,"Hears fast"],[0.7,"Normal"],[1.2,"Hears slow"]].map(([x,l])=>`<option value="${x}" ${(OPT.vidAutoLag??0.7)===x?"selected":""}>${l}</option>`).join("")}</select></label>
@@ -830,6 +836,8 @@ function drawVid(){const el=$("#rvbar");if(!el||!VID)return;const v=VID.v,n=VID.
   autoOff();VID.mode=m;if(m!=="rec"&&m!=="auto"){OPT.vidMode=m;saveOpt()}VID.recN=0;VID.recLast=null;if(m==="auto"){autoOn();if(VID.au)VID.au.t0=Date.now()}VID.ix=VID.cues.findIndex(c=>c.t>=VID.lastT);if(VID.ix<0)VID.ix=VID.cues.length;
   if(m==="rec"&&VID.player){VID.player.pause()}drawVid()});
  const on=(a,fn)=>{const b=el.querySelector(`[data-vv="${a}"]`);if(b)b.onclick=fn};
+ on("snap",()=>{const t=VID.player?VID.player.time():0,near=VID.cues.filter(c=>Math.abs(c.t-t)<4).flatMap(c=>c.ws);
+  snapNow(VID.player,$("#rvph"),{v:VID.v,kind:VID.p.kind,words:near})});
  on("restart",()=>{if(VID.player){VID.player.seek(0);VID.player.play()}});
  const wh=el.querySelector('[data-vo="which"]');if(wh)wh.onchange=()=>{v.auto=Object.assign(v.auto||{},{which:wh.value});savePlans();autoOff();autoOn();drawVid()};
  const lg=el.querySelector('[data-vo="lag"]');if(lg)lg.onchange=()=>{OPT.vidAutoLag=+lg.value;saveOpt()};
@@ -842,6 +850,104 @@ function drawVid(){const el=$("#rvbar");if(!el||!VID)return;const v=VID.v,n=VID.
  const ws=el.querySelector('[data-vo="wait"]');if(ws)ws.onchange=()=>{OPT.vidWait=+ws.value;saveOpt()};
  const sy=el.querySelector('[data-vo="say"]');if(sy)sy.onchange=()=>{OPT.vidSay=sy.checked;saveOpt()}}
 
+
+/* ---------- Pictures from the video: make a button from a paused frame, pictures for cues, and page turns ----------
+   File videos: frames are read straight from the video. YouTube: browsers block that, so on a computer the site asks to
+   share this tab once and reads the frame from the shared tab. On iPhone/iPad, take a screenshot and upload it instead. */
+const canTab=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)&&!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+function toCanvas(src,sx,sy,sw,sh,w){const c=document.createElement("canvas"),z=w/sw;c.width=Math.round(w);c.height=Math.round(sh*z);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);return c}
+let TABCAP=null;/* {stream,video} shared tab, kept until the video closes */
+async function tabCap(){if(TABCAP&&TABCAP.stream.active)return TABCAP;
+ const stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:"browser"},audio:false,preferCurrentTab:true,selfBrowserSurface:"include",surfaceSwitching:"exclude"});
+ const v=document.createElement("video");v.muted=true;v.playsInline=true;v.srcObject=stream;await v.play().catch(()=>{});
+ for(let i=0;i<30&&!v.videoWidth;i++)await vsleep(100);TABCAP={stream,video:v};stream.getVideoTracks()[0].onended=()=>{TABCAP=null};return TABCAP}
+function tabCapOff(){if(TABCAP){TABCAP.stream.getTracks().forEach(t=>t.stop());TABCAP=null}}
+/* one frame from a player: {pl (makePlayer api), host (element the player sits in)} -> canvas (w wide) */
+async function grabNow(pl,host,w){w=w||640;
+ if(pl.el){const v=pl.el;if(!v.videoWidth)throw new Error("not ready");return toCanvas(v,0,0,v.videoWidth,v.videoHeight,w)}
+ if(!canTab())throw new Error("notab");const T=await tabCap();await vsleep(250);
+ const r=host.getBoundingClientRect(),k=T.video.videoWidth/innerWidth;
+ return toCanvas(T.video,r.left*k,r.top*k,r.width*k,r.height*k,w)}
+/* a frame source that can jump to any time: hidden copy for files, the shared tab + player for YouTube */
+async function frameSource(vd,pl,host){
+ if(vd.file||vd.url){let src=vd.url||"";if(vd.file){const b=await vget(vd.file);if(!b)throw new Error("nofile");src=URL.createObjectURL(b)}
+  const v=document.createElement("video");v.muted=true;v.preload="auto";v.playsInline=true;v.src=src;
+  await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=()=>rej(new Error("load"));setTimeout(res,8000)});
+  return{dur:v.duration||0,async at(t,w){await new Promise(res=>{const done=()=>{v.removeEventListener("seeked",done);res()};v.addEventListener("seeked",done);v.currentTime=Math.max(0,Math.min(t,(v.duration||t)-0.05));setTimeout(done,3000)});await vsleep(60);
+   return toCanvas(v,0,0,v.videoWidth,v.videoHeight,w||320)},close(){v.removeAttribute("src");v.load();if(vd.file)URL.revokeObjectURL(src)}}}
+ if(!canTab())throw new Error("notab");await tabCap();
+ return{dur:pl.dur(),async at(t,w){pl.pause();pl.seek(t);await vsleep(900);return grabNow(pl,host,w||320)},close(){}}}
+const snapErr=e=>e&&e.message==="notab"?"On iPhone and iPad the site can't read pictures from a YouTube video. Take a screenshot, then use Upload a screenshot."
+ :e&&e.name==="NotAllowedError"?"Sharing this tab was turned down. To get pictures from a YouTube video, choose this tab and tap Share."
+ :e&&e.message==="nofile"?"This video file is on a different device.":"Couldn't get a picture from the video. Pause it on the part you want and try again.";
+
+/* crop box: drag the picture, zoom with the slider (or pinch / scroll), name it, save it as a button */
+function cropBox(img,o){o=o||{};const d=document.createElement("div");d.className="plmod";d.setAttribute("role","dialog");d.setAttribute("aria-label","Make a button");
+ const v=o.v,words=[...new Set((o.words||[]).filter(Boolean))];
+ d.innerHTML=`<div class="plmodin cropin"><div class="plbar"><b class="plT">Make a button</b><span class="lsSp"></span><button class="btn sm" data-x>Close</button></div>
+  <div class="cropwrap"><div class="cropstage"><canvas width="560" height="560" aria-label="Drag the picture to place it in the square"></canvas></div>
+   <div class="cropside"><label class="f">Zoom<input type="range" min="1" max="5" step="0.01" value="1" data-z></label>
+    <label class="btn sm" style="display:inline-flex;align-items:center">Upload a screenshot instead<input type="file" accept="image/*" hidden data-up></label>
+    <label class="f">Word<input type="text" data-w maxlength="30" placeholder="What is it?" value="${esc(words[0]||"")}"></label>
+    ${words.length>1?`<div class="row">${words.map(w=>`<button class="btn sm" data-sw="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:""}
+    <label class="f">Save as<select data-to><option value="extra">An extra button for this ${esc((o.kind||"story").toLowerCase())}</option><option value="board">The picture on this word's board button</option></select></label>
+    <p class="note" data-m role="status"></p><div class="row"><button class="btn sm y" data-save>Save button</button></div>
+    <p class="note">Pictures you make stay on this device, like your own photos on buttons.</p></div></div></div>`;
+ document.body.appendChild(d);const cv=d.querySelector("canvas"),cx=cv.getContext("2d"),S=cv.width,zr=d.querySelector("[data-z]"),msg=t=>d.querySelector("[data-m]").textContent=t;
+ let im=null,z=1,ox=0,oy=0,base=1;
+ const fit=()=>{if(!im)return;base=S/Math.min(im.width,im.height);z=1;zr.value=1;ox=(S-im.width*base)/2;oy=(S-im.height*base)/2;draw()};
+ const clamp=()=>{const w=im.width*base*z,h=im.height*base*z;ox=Math.min(0,Math.max(S-w,ox));oy=Math.min(0,Math.max(S-h,oy))};
+ function draw(){cx.fillStyle="#fff";cx.fillRect(0,0,S,S);if(!im){cx.fillStyle="#8a929c";cx.font="bold 22px Nunito,sans-serif";cx.textAlign="center";cx.fillText("Upload a screenshot",S/2,S/2);return}clamp();cx.drawImage(im,ox,oy,im.width*base*z,im.height*base*z)}
+ const load=src=>{const i=new Image();i.onload=()=>{im=i;fit()};i.src=src};
+ if(img)load(typeof img==="string"?img:img.toDataURL("image/jpeg",.9));else draw();
+ const zoomAt=(nz,px,py)=>{if(!im)return;nz=Math.max(1,Math.min(5,nz));const k=nz/z;ox=px-(px-ox)*k;oy=py-(py-oy)*k;z=nz;zr.value=z;draw()};
+ zr.oninput=()=>zoomAt(+zr.value,S/2,S/2);
+ const pts=new Map();let last=null,pinch=0;
+ const loc=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*S/r.width,(e.clientY-r.top)*S/r.height]};
+ cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}pts.set(e.pointerId,loc(e));last=loc(e);if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}};
+ cv.onpointermove=e=>{if(!pts.has(e.pointerId)||!im)return;const p=loc(e);pts.set(e.pointerId,p);
+  if(pts.size===2){const[a,b]=[...pts.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoomAt(z*dd/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=dd;return}
+  ox+=p[0]-last[0];oy+=p[1]-last[1];last=p;draw()};
+ cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);pinch=0;if(pts.size===1)last=[...pts.values()][0]};
+ cv.onwheel=e=>{e.preventDefault();const p=loc(e);zoomAt(z*(e.deltaY<0?1.1:1/1.1),p[0],p[1])};
+ d.querySelector("[data-up]").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>load(fr.result);fr.readAsDataURL(f)};
+ const wi=d.querySelector("[data-w]"),to=d.querySelector("[data-to]");
+ d.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{wi.value=b.dataset.sw;upd()});
+ const onBoard=w=>{const bd=v&&v.board||B;for(const id in bd.pages)for(const k of bd.pages[id]||[])if(k&&!k.f&&norm(k.w)===norm(w))return k;return null};
+ const upd=()=>{const ok=!!onBoard(wi.value);to.querySelector('[value="board"]').disabled=!ok;if(!ok)to.value="extra";else if(o.prefer==="board")to.value="board"};wi.oninput=upd;upd();
+ const close=()=>d.remove();d.querySelector("[data-x]").onclick=close;d.onclick=e=>{if(e.target===d)close()};
+ d.querySelector("[data-save]").onclick=()=>{if(!im){msg("Upload a screenshot first.");return}const w=wi.value.trim();if(!w){msg("Type the word for this button.");wi.focus();return}
+  const out=document.createElement("canvas");out.width=out.height=240;out.getContext("2d").drawImage(cv,0,0,S,S,0,0,240,240);const pic=out.toDataURL("image/jpeg",.82);
+  if(to.value==="board"){const bds=[];if(v&&v.board)bds.push(v.board);if(!v||!v.board||RUN&&runV()===v)bds.push(B);
+   bds.forEach(bd=>Object.values(bd.pages).forEach(P=>(P||[]).forEach(k=>{if(k&&!k.f&&norm(k.w)===norm(w))k.p=pic})));save();drawGrid()}
+  else if(v){const ex=(v.words||[]).find(x=>norm(x.w)===norm(w));if(ex)ex.p=pic;else{v.words=v.words||[];v.words.push({id:uid(),w,p:pic,c:"noun"})}}
+  if(v)savePlans();close();if(RUN)drawRun();if(PL.box)drawPlans();toast(to.value==="board"?`Changed the picture on "${w}".`:`Added "${w}" as an extra button.`);if(o.done)o.done()}}
+
+/* Make a button from what's on screen now */
+async function snapNow(pl,host,o){if(!pl){cropBox(null,o);return}
+ try{if(pl.playing())pl.pause();const c=await grabNow(pl,host,960);cropBox(c,o)}catch(e){toast(snapErr(e));cropBox(null,o)}}
+
+/* pictures for every cue: one frame at each cue's time, kept on the cue (c.p) */
+async function cuePics(p,v,say){const cs=(v.cues||[]).slice().sort((a,b)=>a.t-b.t);if(!cs.length){say("Add some cues first.");return}
+ let src;try{src=await frameSource(v.vid,VPV&&VPV.player,VPV&&VPV.box.querySelector(".vfbox"))}catch(e){say(snapErr(e));return}
+ try{for(let i=0;i<cs.length;i++){say(`Getting pictures… ${i+1} of ${cs.length}`);const c=await src.at(cs[i].t+0.3,320);cs[i].p=c.toDataURL("image/jpeg",.7)}}
+ catch(e){say(snapErr(e))}finally{src.close()}savePlans();drawPlans();toast(`Got a picture for ${cs.length} cue${cs.length>1?"s":""}. Tap one to make a button from it.`)}
+
+/* page turns: find the spots where the picture changes a lot, then add a page for each with its picture */
+async function pageTurns(p,v,say){let src;try{src=await frameSource(v.vid,VPV&&VPV.player,VPV&&VPV.box.querySelector(".vfbox"))}catch(e){say(snapErr(e));return}
+ try{const dur=src.dur||v.vid.dur||0;if(!dur){say("Play the preview once so the video's length is known, then try again.");return}
+  const step=dur>900?2:1,tiny=[],ts=[];
+  for(let t=0.5;t<dur-0.3;t+=step){say(`Looking for page turns… ${Math.round(t/dur*100)}%`);const c=await src.at(t,32),g=c.getContext("2d").getImageData(0,0,c.width,c.height).data,a=[];
+   for(let i=0;i<g.length;i+=4)a.push((g[i]*3+g[i+1]*6+g[i+2])/10);tiny.push(a);ts.push(t)}
+  const diff=tiny.map((a,i)=>i?a.reduce((s,x,j)=>s+Math.abs(x-tiny[i-1][j]),0)/a.length:0);
+  const vals=diff.slice(1),mean=vals.reduce((s,x)=>s+x,0)/Math.max(1,vals.length),sd=Math.sqrt(vals.reduce((s,x)=>s+(x-mean)**2,0)/Math.max(1,vals.length)),thr=Math.max(14,mean+1.2*sd);
+  const turns=[ts[0]];diff.forEach((x,i)=>{if(i&&x>=thr&&x>=(diff[i-1]||0)&&x>=(diff[i+1]||0)&&ts[i]-turns[turns.length-1]>=4)turns.push(ts[i])});
+  const pages=[];for(let i=0;i<turns.length;i++){say(`Getting page pictures… ${i+1} of ${turns.length}`);const t=Math.min(turns[i]+1.2,dur-0.2),c=await src.at(t,320);pages.push({t:Math.round(turns[i]*10)/10,p:c.toDataURL("image/jpeg",.7)})}
+  const old=v.lines.slice();if(v.lines.length===1&&!v.lines[0].t.trim()&&!v.lines[0].r&&!v.lines[0].p)v.lines=[];
+  pages.forEach(pg=>v.lines.push({id:uid(),t:"",r:"",p:pg.p,vt:pg.t}));savePlans();drawPlans();
+  toast(`Found ${pages.length} page${pages.length>1?"s":""}. Type the words for each page, or remove extras.`,()=>{v.lines=old;savePlans();drawPlans()})}
+ catch(e){say(snapErr(e))}finally{src.close()}}
+
 /* ---------- editing: the video, its cues and a timeline, in the Stories & lessons editor ---------- */
 let VPV=null;/* floating preview player {box,player,pid,vid,src} */
 function vidSection(p,v,IX){const vd=v.vid,cs=(v.cues||[]).slice().sort((a,b)=>a.t-b.t),dur=vd&&vd.dur||0,sugN=cs.filter(c=>c.sug).length;
@@ -852,13 +958,13 @@ function vidSection(p,v,IX){const vd=v.vid,cs=(v.cues||[]).slice().sort((a,b)=>a
  return `<section class="plsec plvid"><h3>Read-aloud video</h3>
   <p class="plboard"><b contenteditable="true" spellcheck="true" data-v="vname">${esc(vidName(vd))}</b> <small>${vidWhere(vd)}${dur?` · ${fmtT(dur)}`:""} · ${cs.length} cue${cs.length===1?"":"s"}</small></p>
   <div class="row"><button class="btn sm" data-v="prev">${VPV&&VPV.pid===p.id?"Close preview":"Preview"}</button><button class="btn sm y" data-v="rec">Record cues on the board</button><button class="btn sm y" data-v="auto">Auto cues</button>
-   <button class="btn sm" data-v="runm">Run: Model</button><button class="btn sm" data-v="runt">Run: Your turn</button><span class="lsSp"></span><button class="btn sm" data-v="vdel">Remove video</button></div>
+   <button class="btn sm" data-v="cpics">Pictures for cues</button><button class="btn sm" data-v="turns">Find page turns</button><button class="btn sm" data-v="runm">Run: Model</button><button class="btn sm" data-v="runt">Run: Your turn</button><span class="lsSp"></span><button class="btn sm" data-v="vdel">Remove video</button></div>
   ${dur?`<div class="vtl" id="vtl" aria-label="Timeline. Drag a dot to move a cue. Tap to jump there."><div class="vtlph" id="vtlph"></div>${cs.map(c=>`<button class="vdot ${c.sug?"sug":""}" data-dot="${c.id}" style="left:${Math.min(100,c.t/dur*100)}%" title="${fmtT(c.t)} ${esc(c.ws.join(" "))}" aria-label="Cue at ${fmtT(c.t)}: ${esc(c.ws.join(" "))}"></button>`).join("")}</div>
    <div class="vtlx"><span>0:00</span><span>${fmtT(dur)}</span></div>`:`<p class="note">Play the preview once and a timeline shows here.</p>`}
   ${autoPanel(v,IX)}
   ${miss.size?`<p class="note rverr">Not on this board: ${[...miss].map(esc).join(", ")}. Add them to the board or the extra buttons, or change the cue.</p>`:""}
   <div class="vcues" id="vcues">${cs.length?cs.map(c=>`<div class="vcrow ${c.sug?"sug":""}" data-cid="${c.id}">
-    <button class="btn sm vplay" data-cplay="${c.id}" aria-label="Play from ${fmtT(c.t)}">▶</button>
+    <button class="btn sm vplay" data-cplay="${c.id}" aria-label="Play from ${fmtT(c.t)}">▶</button>${c.p?`<button class="vsnap" data-snap="${c.id}" title="Make a button from this picture" aria-label="Make a button from the picture at ${fmtT(c.t)}"><img src="${esc(c.p)}" alt=""></button>`:""}
     <b class="vct" contenteditable="true" spellcheck="false" data-ct="${c.id}" aria-label="Time">${fmtT(c.t)}</b>
     <span class="vnud"><button class="plx" data-nud="${c.id}" data-d="-0.5" aria-label="Half a second earlier">−</button><button class="plx" data-nud="${c.id}" data-d="0.5" aria-label="Half a second later">+</button></span>
     <div class="vcw"><span class="vcwt" contenteditable="true" spellcheck="true" data-cw="${c.id}" data-ph="Words to light up">${esc(c.ws.join(" "))}</span><span class="vcpics">${c.ws.length?picRow(c.ws.join(" "),IX,"ccw sm"):""}</span></div>
@@ -891,6 +997,9 @@ function vidWire(box,p,v,IX){const on=(sel,fn)=>box.querySelectorAll(sel).forEac
  const vn=one("vname");if(vn){vn.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();vn.blur()}};vn.onblur=()=>{v.vid.name=vn.textContent.trim();savePlans();drawPlans()}}
  one("prev").onclick=()=>{VPV&&VPV.pid===p.id?vidPreviewClose():vidPreview(p,v,true)};
  one("rec").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"rec")};
+ const say=t=>{const e=PL.box&&PL.box.querySelector("#vmsg");if(e)e.textContent=t};
+ one("cpics").onclick=()=>cuePics(p,v,say);one("turns").onclick=()=>pageTurns(p,v,say);
+ on("[data-snap]",b=>b.onclick=()=>{const c=cue(b.dataset.snap);cropBox(c.p,{v,kind:p.kind,words:c.ws,prefer:"extra"})});
  one("auto").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"auto")};
  one("awhich").onchange=e=>{v.auto=Object.assign(v.auto||{},{which:e.target.value});savePlans();drawPlans()};
  on("[data-pick]",b=>b.onclick=()=>{const w=b.dataset.pick;v.auto=v.auto||{};v.auto.pick=v.auto.pick||[];const i=v.auto.pick.findIndex(y=>norm(y)===norm(w));if(i>=0)v.auto.pick.splice(i,1);else v.auto.pick.push(w);savePlans();drawPlans()});
@@ -936,9 +1045,10 @@ function parseTx(text){const out=[];let cur=null;const ts=/^\[?(\d{1,2}:\d{2}(?:
 async function vidPreview(p,v,toggle){if(VPV&&VPV.pid===p.id&&VPV.vid===v.vid){if(VPV.ready)await VPV.ready;return}vidPreviewClose();
  const b=document.createElement("div");b.className="vfloat";b.setAttribute("role","dialog");b.setAttribute("aria-label","Video preview");
  const pos=OPT.vpPos||{};if(pos.x!=null){b.style.left=Math.min(innerWidth-160,pos.x)+"px";b.style.top=Math.min(innerHeight-120,pos.y)+"px";b.style.right="auto";b.style.bottom="auto"}if(pos.w)b.style.width=pos.w+"px";
- b.innerHTML=`<div class="vfbar"><span class="grip" aria-hidden="true">⋮⋮</span><b>${esc(vidName(v.vid))}</b><span class="vft" id="vft">0:00</span><span class="lsSp"></span><button class="btn sm" data-f="add">+ Cue here</button><button class="plx" data-f="x" aria-label="Close preview">×</button></div><div class="vfbox"><div class="rvph" id="vfph"></div></div><p class="note vferr" role="status"></p>`;
+ b.innerHTML=`<div class="vfbar"><span class="grip" aria-hidden="true">⋮⋮</span><b>${esc(vidName(v.vid))}</b><span class="vft" id="vft">0:00</span><span class="lsSp"></span><button class="btn sm" data-f="snap">Make a button</button><button class="btn sm" data-f="add">+ Cue here</button><button class="plx" data-f="x" aria-label="Close preview">×</button></div><div class="vfbox"><div class="rvph" id="vfph"></div></div><p class="note vferr" role="status"></p>`;
  document.body.appendChild(b);VPV={box:b,pid:p.id,vid:v.vid,player:null};const me=VPV;
  b.querySelector('[data-f="x"]').onclick=()=>{vidPreviewClose();drawPlans()};
+ b.querySelector('[data-f="snap"]').onclick=()=>{const t=me.player?me.player.time():0;snapNow(me.player,b.querySelector(".vfbox"),{v,kind:p.kind,words:(v.cues||[]).filter(c=>Math.abs(c.t-t)<4).flatMap(c=>c.ws)})};
  b.querySelector('[data-f="add"]').onclick=()=>{if(!me.player)return;if(!v.cues)v.cues=[];const c={id:uid(),t:Math.round(me.player.time()*10)/10,ws:[]};v.cues.push(c);v.cues.sort((a,x)=>a.t-x.t);savePlans();drawPlans();
   setTimeout(()=>{const el=PL.box&&PL.box.querySelector(`[data-cw="${c.id}"]`);if(el)el.focus()},0)};
  const bar=b.querySelector(".vfbar");bar.onpointerdown=e=>{if(e.target.closest("button"))return;e.preventDefault();const r=b.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;try{bar.setPointerCapture(e.pointerId)}catch(x){}
@@ -951,7 +1061,7 @@ async function vidPreview(p,v,toggle){if(VPV&&VPV.pid===p.id&&VPV.vid===v.vid){i
    if(d>0&&Math.abs((v.vid.dur||0)-d)>1){v.vid.dur=Math.round(d*10)/10;savePlans();drawPlans()}
    const ph=PL.box&&PL.box.querySelector("#vtlph");if(ph&&v.vid.dur)ph.style.left=Math.min(100,t/v.vid.dur*100)+"%"},250)});
  await me.ready;if(PL.box)drawPlans()}
-function vidPreviewClose(){if(!VPV)return;clearInterval(VPV.tm);if(VPV.player)VPV.player.destroy();VPV.box.remove();VPV=null}
+function vidPreviewClose(){if(!VPV)return;if(!VID)tabCapOff();clearInterval(VPV.tm);if(VPV.player)VPV.player.destroy();VPV.box.remove();VPV=null}
 
 addEventListener("resize",()=>{});
 drawGrid();drawStrip();preloadRecs();
