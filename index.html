@@ -249,11 +249,43 @@ const LAB=[
  ["misc",[["not",34021],["now",13026],["here",5382],["there",6906],["away",30385],["again",37163]]]];
 function labBoard(){const cols=12,rows=9,flat=[];LAB.forEach(([c,list])=>list.forEach(([w,id])=>flat.push(W(w,id,w==="more"?"misc":w==="not"?"neg":c,UCORE.has(w.toLowerCase())?1:2))));
  const page=new Array(cols*rows).fill(null);flat.forEach((k,i)=>{const x=Math.floor(i/rows),y=i%rows;page[y*cols+x]=k});return{name:"100 Core Words (AAC Language Lab)",desc:"AAC Language Lab's 100 high frequency core words. Level 1 shows the Universal Core words",cols,rows,level:3,pages:{core:page}}}
+/* ---------- more research-based starter boards ----------
+   Pictures: ARASAAC. Words with a known symbol id get it right away; the rest find their ARASAAC picture the first
+   time the board is opened (kept in this browser so the library shows them next time). */
+const SYMID=(()=>{const m={};[...PCORE,...AWCORE].forEach(k=>{const id=(k.p.match(/pictograms\/(\d+)\//)||[])[1];if(id)m[k.w.toLowerCase()]=+id});LAB.forEach(([c,l])=>l.forEach(([w,id])=>{if(id)m[w.toLowerCase()]=id}));return m})();
+const POS={pron:"I me my mine you your he she it we they them him her his their our us this that these those there's who",verb:"want like need get go make look see put do have help is am are was were be been can will turn stop open close eat drink come read play feel say tell find run jump ride sit write use call made did came ate ran saw went said must may could would has had give take think know wait try work",
+ desc:"big little good bad new old happy sad funny pretty red blue yellow black white brown fast slow hot cold same different long first other many",prep:"in on up down out off over under to for with at into from by about of as away",
+ q:"what where who when why how which",neg:"not no don't can't",soc:"yes please thank you hi hello bye goodbye okay sorry well all done finished my turn"};
+const POSMAP=(()=>{const m={};for(const c in POS)POS[c].split(" ").forEach(w=>{w=w.toLowerCase();if(!m[w])m[w]=c});["thank you","all done","my turn"].forEach(w=>m[w]="soc");m.more="misc";return m})();
+const WAUTO=(w,l,c)=>{const id=SYMID[w.toLowerCase()];return Object.assign(K(w,id?SYM(id):"",c||POSMAP[w.toLowerCase()]||"misc",l||1),id?{}:{ap:1})};
+/* lay words out in columns by kind of word (Fitzgerald order), so the same kinds sit together */
+function listBoard(name,desc,cols,rows,words,level){const order=["pron","q","verb","desc","prep","neg","soc","misc"],ks=words.map(x=>Array.isArray(x)?WAUTO(x[0],x[1],x[2]):WAUTO(x));
+ ks.sort((a,b)=>order.indexOf(a.c)-order.indexOf(b.c));const page=new Array(cols*rows).fill(null);ks.slice(0,cols*rows).forEach((k,i)=>{const x=Math.floor(i/rows),y=i%rows;page[y*cols+x]=k});
+ return{name,desc,cols,rows,level:level||3,pages:{core:page}}}
+const MOREBOARDS={
+ toddler:()=>listBoard("Toddler core (Banajee 2003)","The 23 words toddlers used most across routines (Banajee, DiCarlo & Stricklin, 2003)",6,4,
+  ["I","my","mine","you","it","that","what","want","go","help","is","more","some","here","on","in","out","off","no","yes","all done","a","the"]),
+ first9:()=>listBoard("First 9 core","9 big buttons: early requesting, rejecting and commenting core words",3,3,["I","want","more","go","stop","help","all done","not","like"]),
+ dolchpp:()=>listBoard("Dolch pre-primer (40 sight words)","Dolch's pre-primer sight words, so reading and talking use the same words",8,5,
+  ["a","and","away","big","blue","can","come","down","find","for","funny","go","help","here","I","in","is","it","jump","little","look","make","me","my","not","one","play","red","run","said","see","the","three","to","two","up","we","where","yellow","you"]),
+ dolchp:()=>listBoard("Dolch primer (52 sight words)","Dolch's primer sight words, the next set after pre-primer",9,6,
+  ["all","am","are","at","ate","be","black","brown","but","came","did","do","eat","four","get","good","have","he","into","like","must","new","no","now","on","our","out","please","pretty","ran","ride","saw","say","she","so","soon","that","there","they","this","too","under","want","was","well","went","what","white","who","will","with","yes"]),
+ fry100:()=>listBoard("Fry first 100 words","The 100 most frequent words in written English (Fry), for literacy-based AAC",12,9,
+  ["the","of","and","a","to","in","is","you","that","it","he","was","for","on","are","as","with","his","they","I","at","be","this","have","from","or","one","had","by","words","but","not","what","all","were","we","when","your","can","said","there","use","an","each","which","she","do","how","their","if","will","up","other","about","out","many","then","them","these","so","some","her","would","make","like","him","into","time","has","look","two","more","write","go","see","number","no","way","could","people","my","than","first","water","been","called","who","oil","sit","now","find","long","down","day","did","get","come","made","may","part"]),
+ teen:()=>listBoard("Teen & adult core","Everyday conversation words for older students and adults: talking about people, plans, feelings and opinions",10,6,
+  ["I","you","he","she","we","they","it","that","my","your","what","where","who","when","why","how","want","need","like","think","know","go","get","have","do","make","help","feel","work","wait","good","bad","okay","different","same","more","all","later","now","again","in","on","with","for","about","not","don't","yes","no","please","thank you","sorry","hi","bye","finished","my turn","really","maybe","because","later"].filter((w,i,a)=>a.indexOf(w)===i))};
+/* pictures for words that didn't come with one: found once from ARASAAC, then remembered in this browser */
+const SYMKEEP="aac:symkeep";let SYMK={};try{SYMK=JSON.parse(localStorage.getItem(SYMKEEP)||"{}")}catch(e){}
+function applyKept(bd){for(const id in bd.pages)(bd.pages[id]||[]).forEach(k=>{if(k&&k.ap&&!k.p&&SYMK[k.w.toLowerCase()])k.p=SYMK[k.w.toLowerCase()]})}
+async function fillPics(bd,done){if(!window.TDPics||!TDPics.autoFind)return;const all=[];for(const id in bd.pages)(bd.pages[id]||[]).forEach(k=>{if(k&&k.ap&&!k.p)all.push(k)});
+ for(const k of all){const w=k.w.toLowerCase();if(!SYMK[w]){try{SYMK[w]=await TDPics.autoFind(k.w)||""}catch(e){SYMK[w]=""}}if(SYMK[w])k.p=SYMK[w]}
+ try{localStorage.setItem(SYMKEEP,JSON.stringify(SYMK))}catch(e){}if(all.length&&done)done()}
 const PRESETS={
  core40:mkBoard("Core 40","Same spots every time. Levels add words",8,5,corePage(),folders(),1),
  ucore:mkBoard("Universal Core 36 (Project Core)","Project Core's 36 most useful words",6,6,PCORE,{},3),
  awcore:mkBoard("Core Word Classroom (AssistiveWare)","AssistiveWare's Core Word of the Week words",9,5,AWCORE,{},3),
  lab100:labBoard(),
+ ...Object.fromEntries(Object.entries(MOREBOARDS).map(([k,f])=>{const b=f();applyKept(b);return[k,b]})),
  first12:mkBoard("First words","12 big buttons to start",4,3,[K("want","🤲","verb"),K("more","➕","misc"),K("all done","✅","soc"),K("help","🆘","verb"),K("yes","👍","soc"),K("no","👎","neg"),K("stop","✋","verb"),K("go","🟢","verb"),K("eat","🍽️","verb"),K("drink","🥤","verb"),K(FARM?"break":"play",FARM?"☕":"🧸","verb"),K("bathroom","🚻","noun")]),
  feelings:mkBoard("Feelings check-in","I feel… and what I need",4,4,[K("I feel","🙋","pron"),K("happy","😀","desc"),K("sad","😢","desc"),K("mad","😠","desc"),K("I need","🤲","verb"),K("scared","😨","desc"),K("tired","😴","desc"),K("sick","🤒","desc"),K("break","🛋️","noun"),K("calm","😌","desc"),K("worried","😟","desc"),K("hurt","🤕","desc"),K("hug","🤗","noun"),K("help","🆘","verb"),K("quiet","🤫","desc"),K("okay","🙂","desc")]),
  snack:mkBoard("Snack time","Ask for food and drinks",5,3,[K("I want","🤲","verb"),K("more","➕","misc"),K("all done","✅","soc"),K("please","🙏","soc"),K("thank you","💐","soc"),K("cracker","🍘","noun"),K("apple","🍎","noun"),K("cheese","🧀","noun"),K("cookie","🍪","noun"),K("pretzel","🥨","noun"),K("water","💧","noun"),K("milk","🥛","noun"),K("juice","🧃","noun"),K("help","🆘","verb"),K("yucky","🤢","desc")]),
@@ -667,7 +699,7 @@ function pickBoard(cb){const d=document.createElement("div");d.className="plmod"
   <h3>On screen now</h3><div class="plcards">${card(B,'data-cur')}</div>
   <h3>My shelf</h3><div class="plcards">${mine.length?mine.map((b,i)=>card(b,`data-mine="${i}"`)).join(""):`<p class="note">Boards you save with Save at the top show up here.</p>`}</div>
   <h3>Ready-made</h3><div class="plcards">${Object.keys(PRESETS).map(k=>card(PRESETS[k],`data-pre="${k}"`)).join("")}</div></div>`;
- document.body.appendChild(d);const done=b=>{d.remove();cb(deep(b))};
+ document.body.appendChild(d);const done=b=>{d.remove();const x=deep(b);applyKept(x);cb(x);fillPics(x,()=>{savePlans();if(PL.box)drawPlans()})};
  d.querySelector("[data-x]").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
  d.querySelector("[data-cur]").onclick=()=>done(B);
  d.querySelectorAll("[data-mine]").forEach(b=>b.onclick=()=>done(mine[+b.dataset.mine]));
@@ -1188,7 +1220,7 @@ drawGrid();drawStrip();preloadRecs();
 /* 🎒 Pick · 🛠️ Build · 💬 Talk */
 const SHELL=VSShell({get barExtra(){return `<button class="scr syncBtn">${window.aacSync?aacSync.label():"Sync"}</button>`},remember:true,title:"Talk (AAC)",shelfLabel:"Board library",homeCards:[{label:"Stories & lessons",small:"Plan ahead: versions, recordings, boards",cls:"p",icon:BOOKSVG,fn:()=>openPlans()}],icon:"💬",savedKey:"vs:aacBoards",presets:PRESETS,playLabel:"💬 Talk",
  emoji:p=>{const k=(p.pages&&p.pages.core||[]).find(Boolean);return k?k.p:"💬"},chips:p=>[...new Set((p.pages&&p.pages.core||[]).filter(Boolean).map(k=>(CAT[k.c]||CAT.misc)[1]))].slice(0,6),
- load:o=>{B=o;page="core";selI=-1;msg=[];save();drawGrid();drawStrip();if(build)side();preloadRecs().then(()=>{if(build)side()})},current:()=>B,named:n=>{B.name=n;save()},
+ load:o=>{B=o;page="core";selI=-1;msg=[];applyKept(B);save();drawGrid();drawStrip();if(build)side();preloadRecs().then(()=>{if(build)side()});const me=B;fillPics(B,()=>{if(B===me){save();drawGrid();if(build)side()}})},current:()=>B,named:n=>{B.name=n;save()},
  onScreen:s=>{build=s==="build";if(build){catchOff();ccOff()}document.body.classList.toggle("build",build);selI=-1;page="core";drawGrid();if(build)side()}});
 
 /* ---------- sync hosts: what sync.js reads and writes ---------- */

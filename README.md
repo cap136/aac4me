@@ -45,6 +45,14 @@ Starter core word boards (on the shelf):
 - **Core Word Classroom (AssistiveWare)**: the Core Word of the Week words from AssistiveWare's Core Word Classroom.
 - **100 Core Words (AAC Language Lab)**: AAC Language Lab's 100 high frequency core words. Level 1 shows the words that are also Universal Core.
 
+More starter boards (Board library), laid out in columns by kind of word:
+- **Toddler core (Banajee 2003)**: the 23 words toddlers used most across routines (Banajee, DiCarlo & Stricklin, 2003, AAC 19(2)).
+- **First 9 core**: 9 big buttons for early requesting, rejecting and commenting.
+- **Dolch pre-primer (40)** and **Dolch primer (52)**: Dolch sight words, so reading and talking use the same words.
+- **Fry first 100 words**: the 100 most frequent words in written English, for literacy-based AAC.
+- **Teen & adult core**: an aac4me starter set of everyday conversation words for older students and adults (not a published list).
+Words without a built-in symbol find their ARASAAC picture the first time the board opens, and are remembered in that browser.
+
 Listen and Catch words need Chrome, Edge or Safari, and permission to use the microphone.
 
 PDF reading uses PDF.js (Mozilla, Apache 2.0, in vendor/pdfjs). Scanned pages use Tesseract.js (Apache 2.0) from jsDelivr.
