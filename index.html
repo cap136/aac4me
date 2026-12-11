@@ -125,6 +125,8 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .rvph,.rvph iframe,.rvph video{width:100%;height:100%;display:block;border:0}
 .key.vcue,.runw.vcue,#home.vcue{outline:6px solid #ff5a1f;outline-offset:2px;animation:cpulse .8s ease-in-out infinite;z-index:2;position:relative}
 .plvid{grid-column:1/-1}
+#grid .key{transition:opacity .25s,filter .25s}#grid.dim .key:not(.vcue):not(.caught):not(.caughtf):not(.empty):not(.hid){opacity:.25;filter:grayscale(1)}
+.runwords .runw{transition:opacity .25s,filter .25s}.runwords.dim .runw:not(.vcue){opacity:.25;filter:grayscale(1)}
 .vshow{display:flex;flex-direction:column;gap:4px}.vtog{opacity:.5;text-decoration:line-through}.vtog.on{opacity:1;text-decoration:none;background:#dff7e8}
 .pdfpages{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}.pdfpg{display:flex;gap:8px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:4px;background:#fff}.pdfpg img{width:70px;border:1px solid var(--line);border-radius:4px;flex:none}.pdfpg p{margin:2px 0;font-size:13px}
 .pdfwords{display:flex;flex-wrap:wrap;gap:4px;--ccs:30px;max-height:240px;overflow:auto}.pdfwords small{font-size:10px;color:var(--mute)}
@@ -355,7 +357,7 @@ function side(){const P=B.pages[page]||[],k=P[selI];
  <h3>✨ Pictures</h3><button class="btn sm" id="allSym">🔎 Use picture symbols for every word</button><p class="note">Picture symbols by ARASAAC. Emoji stay for any word without a match.</p>
  <h3>🔊 Voice</h3><label class="f">Voice<select id="vc"><option value="">Default</option>${VOICES.map(v=>`<option ${OPT.voice===v.name?"selected":""}>${esc(v.name)}</option>`).join("")}</select></label>
  <div class="row"><span class="note" style="margin:0">Slow</span><input type="range" id="rt" min=".6" max="1.4" step=".1" value="${OPT.rate}" style="flex:1"><span class="note" style="margin:0">Fast</span></div>
- <label class="chk"><input type="checkbox" id="se" ${OPT.speakEach?"checked":""}> Say each word when tapped</label><label class="chk"><input type="checkbox" id="ah" ${OPT.autoHome?"checked":""}> Go back to the main board after a folder word</label>
+ <label class="chk"><input type="checkbox" id="se" ${OPT.speakEach?"checked":""}> Say each word when tapped</label><label class="chk"><input type="checkbox" id="dimo" ${OPT.dimOthers!==false?"checked":""}> Grey out the other words when a word lights up</label><label class="chk"><input type="checkbox" id="ah" ${OPT.autoHome?"checked":""}> Go back to the main board after a folder word</label>
  <h3>🖨️ Print a communication board</h3><div class="row"><button class="btn sm y" id="prOne">This page</button><button class="btn sm" id="prAll">Main board + all folders</button></div>
  <label class="chk" style="margin-top:6px"><input type="checkbox" id="prLvl" checked> Only print words at this level</label>`;
  const E=$("#side"),re=()=>{save();drawGrid();side()};
@@ -378,7 +380,7 @@ function side(){const P=B.pages[page]||[],k=P[selI];
  E.querySelector("#allSym").onclick=async e=>{if(!window.TDPics||!TDPics.autoFind)return;const bt=e.target;bt.disabled=true;let n=0;const all=[];for(const id in B.pages)B.pages[id].forEach(k=>k&&all.push(k));
   for(const k of all){if(TDPics.isImg&&TDPics.isImg(k.p))continue;bt.textContent=`Finding… ${++n} of ${all.length}`;const u=await TDPics.autoFind(k.w);if(u)k.p=u}bt.disabled=false;re()};
  E.querySelector("#vc").onchange=e=>{OPT.voice=e.target.value;saveOpt();say("Hello")};E.querySelector("#rt").onchange=e=>{OPT.rate=+e.target.value;saveOpt();say("Hello")};
- E.querySelector("#se").onchange=e=>{OPT.speakEach=e.target.checked;saveOpt()};E.querySelector("#ah").onchange=e=>{OPT.autoHome=e.target.checked;saveOpt()};
+ E.querySelector("#se").onchange=e=>{OPT.speakEach=e.target.checked;saveOpt()};E.querySelector("#ah").onchange=e=>{OPT.autoHome=e.target.checked;saveOpt()};E.querySelector("#dimo").onchange=e=>{OPT.dimOthers=e.target.checked;saveOpt();vidMark()};
  E.querySelector("#prOne").onclick=()=>printBoards([page]);E.querySelector("#prAll").onclick=()=>printBoards(["core",...Object.keys(B.pages).filter(id=>id!=="core"&&(B.pages.core||[]).some(k=>k&&k.f===id))])}
 /* 📷 make a photo small enough to keep with the board */
 function shrinkPhoto(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
@@ -785,7 +787,10 @@ function vidMark(){const P=B.pages[page]||[];
  if(VID&&VID.wait&&VID.wait.lvl>=1){const st=vidStep();VID.hl=new Set();VID.hlx=new Set();VID.hlHome=false;if(st){if(st.x)VID.hlx.add(st.x);else if(st.pg===page)VID.hl.add(st.k);else VID.hlHome=true}}
  document.querySelectorAll("#grid .key").forEach(el=>{const k=P[+el.dataset.i];el.classList.toggle("vcue",!!(VID&&k&&VID.hl.has(k)))});
  document.querySelectorAll("#run .runw").forEach(el=>el.classList.toggle("vcue",!!(VID&&VID.hlx.has(el.dataset.w))));
- const h=$("#home");if(h)h.classList.toggle("vcue",!!(VID&&VID.hlHome))}
+ const h=$("#home");if(h)h.classList.toggle("vcue",!!(VID&&VID.hlHome));dimOthers()}
+/* grey out the other words while one is lit up, so the lit one stands out */
+function dimOthers(){const on=OPT.dimOthers!==false,g=$("#grid");if(g)g.classList.toggle("dim",on&&!!g.querySelector(".key.vcue,.key.caught,.key.caughtf")||on&&!!(VID&&VID.hlHome));
+ const rw=document.querySelector("#run .runwords");if(rw)rw.classList.toggle("dim",on&&!!rw.querySelector(".vcue")||on&&!!(g&&g.classList.contains("dim")))}
 function vidLight(step){VID.hl=new Set();VID.hlx=new Set();VID.hlHome=false;if(!step){vidMark();return}
  if(step.x){VID.hlx.add(step.x)}else{if(page!==step.pg&&page!=="core"&&step.pg==="core"){VID.hlHome=true}else{if(page!==step.pg){page=step.pg;drawGrid()}VID.hl.add(step.k)}}vidMark()}
 const vWordKey=st=>st.k||(st.w?{w:st.w.w,p:st.w.p||symFor(st.w.w,()=>{})||"",r:""}:null);
@@ -850,7 +855,8 @@ function drawVid(){const el=$("#rvbar");if(!el||!VID)return;const v=VID.v,n=VID.
    ${((v.auto||{}).which)==="pick"?`<span class="note">Pick the words in the editor, under Auto cues.</span>`:""}</div>`:""}
   ${VID.opts&&VID.mode!=="auto"?`<div class="rvopts">${VID.mode==="turn"?`<label>Help <select data-vo="help"><option value="wait" ${OPT.vidHelp!=="now"?"selected":""}>Wait, then light it up</option><option value="now" ${OPT.vidHelp==="now"?"selected":""}>Light it up right away</option></select></label>
    <label>Wait <select data-vo="wait">${[3,5,8,10,15].map(s=>`<option value="${s}" ${(OPT.vidWait||5)===s?"selected":""}>${s} sec</option>`).join("")}</select></label>`:""}
-   <label class="chk"><input type="checkbox" data-vo="say" ${OPT.vidSay?"checked":""}> Say each word as it lights up</label></div>`:""}`;
+   <label class="chk"><input type="checkbox" data-vo="say" ${OPT.vidSay?"checked":""}> Say each word as it lights up</label>
+   <label class="chk"><input type="checkbox" data-vo="dim" ${OPT.dimOthers!==false?"checked":""}> Grey out the other words</label></div>`:""}`;
  el.querySelectorAll("[data-vm]").forEach(b=>b.onclick=()=>{const m=b.dataset.vm;if(m===VID.mode)return;vidSaveRun();clearTimeout(VID.ht);VID.wait=null;VID.mt++;vidLight(null);
   autoOff();VID.mode=m;if(m!=="rec"&&m!=="auto"){OPT.vidMode=m;saveOpt()}VID.recN=0;VID.recLast=null;if(m==="auto"){autoOn();if(VID.au)VID.au.t0=Date.now()}VID.ix=VID.cues.findIndex(c=>c.t>=VID.lastT);if(VID.ix<0)VID.ix=VID.cues.length;
   if(m==="rec"&&VID.player){VID.player.pause()}drawVid()});
@@ -867,6 +873,7 @@ function drawVid(){const el=$("#rvbar");if(!el||!VID)return;const v=VID.v,n=VID.
  on("sm",()=>{OPT.vidSize=Math.max(0,(OPT.vidSize??1)-1);saveOpt();vidSize()});on("lg",()=>{OPT.vidSize=Math.min(3,(OPT.vidSize??1)+1);saveOpt();vidSize()});
  const hs=el.querySelector('[data-vo="help"]');if(hs)hs.onchange=()=>{OPT.vidHelp=hs.value;saveOpt()};
  const ws=el.querySelector('[data-vo="wait"]');if(ws)ws.onchange=()=>{OPT.vidWait=+ws.value;saveOpt()};
+ const dm=el.querySelector('[data-vo="dim"]');if(dm)dm.onchange=()=>{OPT.dimOthers=dm.checked;saveOpt();vidMark()};
  const sy=el.querySelector('[data-vo="say"]');if(sy)sy.onchange=()=>{OPT.vidSay=sy.checked;saveOpt()}}
 
 
