@@ -124,7 +124,8 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .rvbox,.vfbox{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}.rvbox{max-width:var(--rvw);margin:0 auto}
 .rvph,.rvph iframe,.rvph video{width:100%;height:100%;display:block;border:0}
 .key.vcue,.runw.vcue,#home.vcue{outline:6px solid #ff5a1f;outline-offset:2px;animation:cpulse .8s ease-in-out infinite;z-index:2;position:relative}
-.plvid{grid-column:1/-1}
+.plvid{grid-column:1/-1}.vauto{display:flex;flex-direction:column;gap:6px}.vauto select{width:auto}.vpick{display:flex;flex-wrap:wrap;gap:4px;--ccs:30px;max-height:220px;overflow:auto}.vpk{cursor:pointer;background:#fff;opacity:.55}.vpk.on{opacity:1}
+.rvheard{flex:1 1 100%;font-size:14px;padding:4px 10px;background:#fff;border:2px dashed var(--line);border-radius:10px;min-height:28px}.rvheard mark{background:#ffe066;border-radius:4px;padding:0 3px}
 @media(min-width:861px){body.hv:not(.build) .talk{display:grid;grid-template-columns:min(var(--rvw),50%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:stretch}
  body.hv:not(.build) #run{grid-column:1/-1}body.hv:not(.build) #rvid{grid-column:1;grid-row:2/4;align-self:start;max-height:100%;overflow:auto}body.hv:not(.build) .msg{grid-column:2;grid-row:2}body.hv:not(.build) .gridwrap{grid-column:2;grid-row:3}
  body.hv:not(.build) .rvbox{max-width:none}}
@@ -715,14 +716,37 @@ function vPath(w,bd,IX,v){const key=norm(w);if(!key)return null;let hits=IX.map.
 const cueWords=(text,IX)=>chop(text,IX).map(p=>p.t).filter(Boolean);
 
 /* ---------- running a video: Model, Your turn, Free, Record cues ---------- */
-const VMODES=[["model","Model"],["turn","Your turn"],["free","Just watch"],["rec","Record cues"]];
-let VID=null;
+const VMODES=[["model","Model"],["turn","Your turn"],["free","Just watch"],["rec","Record cues"],["auto","Auto cues"]];
+/* Auto cues: listen to the video through the mic and add a cue when a board word is heard */
+const AUTOW=[["all","Every board word"],["l1","Level 1 words + extra buttons"],["folder","Folder words + extra buttons"],["pick","Only words I pick"]];
+function autoOK(key,v,bd,IX){const a=v.auto||{},which=a.which||"l1",path=vPath(key,bd,IX,v);if(!path)return null;const last=path[path.length-1],w=last.x?last.w.w:last.k.w;
+ if(which==="pick")return (a.pick||[]).some(x=>norm(x)===norm(w))?w:null;
+ if(last.x||which==="all")return w;if(which==="l1")return (last.k.l||1)<=1?w:null;if(which==="folder")return path.length>1||last.pg!=="core"?w:null;return w}
+function autoHits(text,IX){const out=[];chop(text,IX).forEach(pc=>{const w=autoOK(pc.t,VID.v,B,IX);if(w)out.push(w)});return out}
+function autoOn(){if(!VID||VID.au)return;if(!SRC){VID.err="This browser can't listen. Try Chrome or Safari.";drawVid();return}
+ const IX=boardIndex();VID.au={seen:[],heard:"",n:0,last:null,quiet:0,IX};
+ VID.au.fn=(fin,mid,err)=>{if(!VID||!VID.au)return;if(err){VID.err=micMsg(err);autoOff();drawVid();return}
+  const A=VID.au,now=()=>Math.max(0,(VID.player?VID.player.time():0)-(OPT.vidAutoLag??0.7));
+  const stamp=(words)=>{words.forEach((w,j)=>{if(j<A.seen.length)A.seen[j].w=w;else A.seen.push({w,t:now()})});A.seen.length=words.length};
+  if(fin){stamp(autoHits(fin,A.IX));A.seen.forEach(x=>autoAdd(x.w,x.t));A.seen=[];A.heard=fin}
+  if(mid){stamp(autoHits(mid,A.IX));A.heard=mid}
+  A.quiet=Date.now();const h=$("#rvheard");if(h)h.innerHTML=autoHeard()};
+ EAR.sub(VID.au.fn)}
+function autoOff(){if(!VID||!VID.au)return;EAR.unsub(VID.au.fn);VID.au=null}
+function autoAdd(w,t){const v=VID.v,A=VID.au;t=Math.round(t*10)/10;
+ if(v.cues.some(c=>Math.abs(c.t-t)<2.5&&c.ws.some(x=>norm(x)===norm(w))))return;
+ const last=A.last;if(last&&v.cues.includes(last)&&t-last.t<1.6&&last.ws.length<4&&!last.ws.some(x=>norm(x)===norm(w)))last.ws.push(w);
+ else{const c={id:uid(),t,ws:[w],sug:true};v.cues.push(c);A.last=c;A.n++}
+ v.cues.sort((a,b)=>a.t-b.t);VID.cues=v.cues.slice();savePlans();const n=$("#rvautoN");if(n)n.textContent=A.n}
+function autoHeard(){const A=VID&&VID.au;if(!A||!A.heard)return `<span class="note">Listening…</span>`;
+ return "Heard: "+chop(A.heard,A.IX).slice(-14).map(pc=>autoOK(pc.t,VID.v,B,A.IX)?`<mark>${esc(pc.t)}</mark>`:esc(pc.t)).join(" ")}
+let VID=null,VID_LASTAUTO=false;
 async function vidOpen(p,v,mode){vidClose(true);if(!v.cues)v.cues=[];
  VID={p,v,mode:mode||OPT.vidMode||"model",player:null,cues:v.cues.slice().sort((a,b)=>a.t-b.t),ix:0,lastT:0,mt:0,hl:new Set(),hlx:new Set(),wait:null,res:{own:0,light:0,voice:0,skip:0,wrong:0},recN:0,recLast:null,err:"",ended:false};
  const el=$("#rvid");el.hidden=false;document.body.classList.add("hv");vidSize();drawVid();
  const me=VID;const pl=await makePlayer($("#rvph"),v.vid,{end:()=>{if(VID===me)vidEnd()},state:()=>{if(VID===me)drawVid()},err:m=>{if(VID===me){VID.err=m;drawVid()}}});
- if(VID!==me){if(pl)pl.destroy();return}VID.player=pl;VID.tm=setInterval(vidTick,150);drawVid()}
-function vidClose(quiet){if(!VID)return;vidSaveRun();clearInterval(VID.tm);clearTimeout(VID.ht);VID.mt++;if(VID.player)VID.player.destroy();VID=null;
+ if(VID!==me){if(pl)pl.destroy();return}VID.player=pl;VID.tm=setInterval(vidTick,150);if(VID.mode==="auto"){autoOn();if(VID.au)VID.au.t0=Date.now()}drawVid()}
+function vidClose(quiet){if(!VID)return;autoOff();vidSaveRun();clearInterval(VID.tm);clearTimeout(VID.ht);VID.mt++;if(VID.player)VID.player.destroy();VID=null;
  const el=$("#rvid");if(el){el.hidden=true;$("#rvph").innerHTML=""}document.body.classList.remove("hv");if(!quiet){if(page!=="core"){page="core"}drawGrid()}else vidMark()}
 function vidSize(){const w=[300,440,620,900][OPT.vidSize??1]+"px";document.body.style.setProperty("--rvw",w);const el=$("#rvid");if(el)el.style.setProperty("--rvw",w)}
 function vidTick(){if(!VID||!VID.player)return;const t=VID.player.time(),cs=VID.cues;
@@ -730,7 +754,7 @@ function vidTick(){if(!VID||!VID.player)return;const t=VID.player.time(),cs=VID.
  if(t<VID.lastT-0.4||t>VID.lastT+2.5){VID.ix=cs.findIndex(c=>c.t>=t-0.05);if(VID.ix<0)VID.ix=cs.length}
  if(VID.mode==="model"){while(VID.ix<cs.length&&cs[VID.ix].t<=t){const c=cs[VID.ix++];if(t-c.t<1.5)vidModel(c)}}
  else if(VID.mode==="turn"&&!VID.wait){while(VID.ix<cs.length&&cs[VID.ix].t<=t){const c=cs[VID.ix++];if(t-c.t<1.5&&vidAsk(c))break}}
- else if(VID.mode==="free"||VID.mode==="rec"){while(VID.ix<cs.length&&cs[VID.ix].t<=t)VID.ix++}
+ else if(VID.mode==="free"||VID.mode==="rec"||VID.mode==="auto"){if(VID.mode==="auto"&&VID.au&&!VID.au.tipped&&VID.player.playing()&&Date.now()-(VID.au.quiet||VID.au.t0||Date.now())>12000){VID.au.tipped=true;drawVid()}while(VID.ix<cs.length&&cs[VID.ix].t<=t)VID.ix++}
  VID.lastT=t;if(VID.mode==="rec"){const n=$("#rvtime");if(n)n.textContent=fmtT(t)}}
 function vidMark(){const P=B.pages[page]||[];
  if(VID&&VID.wait&&VID.wait.lvl>=1){const st=vidStep();VID.hl=new Set();VID.hlx=new Set();VID.hlHome=false;if(st){if(st.x)VID.hlx.add(st.x);else if(st.pg===page)VID.hl.add(st.k);else VID.hlHome=true}}
@@ -783,26 +807,35 @@ function drawVid(){const el=$("#rvbar");if(!el||!VID)return;const v=VID.v,n=VID.
  const IX=boardIndex();let say="";
  if(VID.err)say=`<span class="rverr">${esc(VID.err)}</span>`;
  else if(VID.mode==="rec")say=`<span><b>Recording cues.</b> Play the video and tap the words on the board as you hear them. Taps close together become one cue. <b id="rvtime">${fmtT(VID.player?VID.player.time():0)}</b> · ${VID.recN} new</span>`;
+ else if(VID.mode==="auto"){const quiet=VID.player&&VID.player.playing()&&VID.au&&Date.now()-(VID.au.quiet||VID.au.t0||Date.now())>12000;
+  say=`<span><b>Auto cues.</b> Press play with the sound up. When a board word is heard, a cue is added. <b id="rvautoN">${VID.au?VID.au.n:0}</b> new · catching: ${esc((AUTOW.find(x=>x[0]===((v.auto||{}).which||"l1"))||AUTOW[1])[1].toLowerCase())}</span><button class="btn sm" data-vv="restart">Start from the beginning</button>
+   <div class="rvheard" id="rvheard">${autoHeard()}</div>${quiet?`<span class="note">Not hearing anything? Turn the volume up and take off headphones. If it still hears nothing, play the video on another device next to this one at the same time.</span>`:""}`}
  else if(VID.mode==="turn"&&w)say=`<span class="rvturn"><b>Your turn:</b> ${picRow(w.ws.join(" "),IX,"ccw sm")}</span><button class="btn sm" data-vv="help">${w.lvl<1?"Light it up":"Say it"}</button><button class="btn sm" data-vv="skip">Skip</button>`;
  else if(VID.mode==="turn")say=`<span>The video stops at each cue and waits for a tap.${tot?` So far: ${runSum(Object.assign({n:tot},r))}.`:VID.last?` Last time: ${runSum(VID.last)}.`:""}</span>`;
  else if(VID.mode==="model")say=`<span>Lights up the taps on the board as the words come up${n?"":", once there are cues"}.</span>`;
  else say=`<span>The board works like normal. Nothing lights up.</span>`;
- if(!n&&VID.mode!=="rec"&&!VID.err)say+=` <span class="note">No cues yet. Pick <b>Record cues</b>, or open Edit to paste a transcript.</span>`;
+ if(!n&&VID.mode!=="rec"&&VID.mode!=="auto"&&!VID.err)say+=` <span class="note">No cues yet. Pick <b>Record cues</b>, or open Edit to paste a transcript.</span>`;
  el.innerHTML=`<div class="rvmodes" role="group" aria-label="How the video runs">${VMODES.map(([m,l])=>`<button class="btn sm ${VID.mode===m?"y":""}" data-vm="${m}" aria-pressed="${VID.mode===m}">${l}</button>`).join("")}</div>
-  <span class="lsSp"></span>${VID.mode==="rec"&&VID.recN?`<button class="btn sm" data-vv="undo">Undo last cue</button><button class="btn sm y" data-vv="recdone">Done recording</button>`:""}
-  ${VID.mode==="turn"||VID.mode==="model"?`<button class="btn sm" data-vv="opts" aria-expanded="${!!VID.opts}">Settings</button>`:""}
+  <span class="lsSp"></span>${VID.mode==="rec"&&VID.recN?`<button class="btn sm" data-vv="undo">Undo last cue</button><button class="btn sm y" data-vv="recdone">Done recording</button>`:""}${VID.mode==="auto"?`<button class="btn sm" data-vv="undo">Undo last cue</button><button class="btn sm y" data-vv="recdone">Done</button>`:""}
+  ${VID.mode==="turn"||VID.mode==="model"||VID.mode==="auto"?`<button class="btn sm" data-vv="opts" aria-expanded="${!!VID.opts}">Settings</button>`:""}
   <button class="btn sm" data-vv="sm" aria-label="Smaller video">Smaller</button><button class="btn sm" data-vv="lg" aria-label="Bigger video">Bigger</button>
   <div class="rvsay" role="status">${say}</div>
-  ${VID.opts?`<div class="rvopts">${VID.mode==="turn"?`<label>Help <select data-vo="help"><option value="wait" ${OPT.vidHelp!=="now"?"selected":""}>Wait, then light it up</option><option value="now" ${OPT.vidHelp==="now"?"selected":""}>Light it up right away</option></select></label>
+  ${VID.opts&&VID.mode==="auto"?`<div class="rvopts"><label>Catch <select data-vo="which">${AUTOW.map(([k,l])=>`<option value="${k}" ${((v.auto||{}).which||"l1")===k?"selected":""}>${l}</option>`).join("")}</select></label>
+   <label>Timing <select data-vo="lag">${[[0.3,"Hears fast"],[0.7,"Normal"],[1.2,"Hears slow"]].map(([x,l])=>`<option value="${x}" ${(OPT.vidAutoLag??0.7)===x?"selected":""}>${l}</option>`).join("")}</select></label>
+   ${((v.auto||{}).which)==="pick"?`<span class="note">Pick the words in the editor, under Auto cues.</span>`:""}</div>`:""}
+  ${VID.opts&&VID.mode!=="auto"?`<div class="rvopts">${VID.mode==="turn"?`<label>Help <select data-vo="help"><option value="wait" ${OPT.vidHelp!=="now"?"selected":""}>Wait, then light it up</option><option value="now" ${OPT.vidHelp==="now"?"selected":""}>Light it up right away</option></select></label>
    <label>Wait <select data-vo="wait">${[3,5,8,10,15].map(s=>`<option value="${s}" ${(OPT.vidWait||5)===s?"selected":""}>${s} sec</option>`).join("")}</select></label>`:""}
    <label class="chk"><input type="checkbox" data-vo="say" ${OPT.vidSay?"checked":""}> Say each word as it lights up</label></div>`:""}`;
  el.querySelectorAll("[data-vm]").forEach(b=>b.onclick=()=>{const m=b.dataset.vm;if(m===VID.mode)return;vidSaveRun();clearTimeout(VID.ht);VID.wait=null;VID.mt++;vidLight(null);
-  VID.mode=m;if(m!=="rec"){OPT.vidMode=m;saveOpt()}VID.recN=0;VID.recLast=null;VID.ix=VID.cues.findIndex(c=>c.t>=VID.lastT);if(VID.ix<0)VID.ix=VID.cues.length;
+  autoOff();VID.mode=m;if(m!=="rec"&&m!=="auto"){OPT.vidMode=m;saveOpt()}VID.recN=0;VID.recLast=null;if(m==="auto"){autoOn();if(VID.au)VID.au.t0=Date.now()}VID.ix=VID.cues.findIndex(c=>c.t>=VID.lastT);if(VID.ix<0)VID.ix=VID.cues.length;
   if(m==="rec"&&VID.player){VID.player.pause()}drawVid()});
  const on=(a,fn)=>{const b=el.querySelector(`[data-vv="${a}"]`);if(b)b.onclick=fn};
+ on("restart",()=>{if(VID.player){VID.player.seek(0);VID.player.play()}});
+ const wh=el.querySelector('[data-vo="which"]');if(wh)wh.onchange=()=>{v.auto=Object.assign(v.auto||{},{which:wh.value});savePlans();autoOff();autoOn();drawVid()};
+ const lg=el.querySelector('[data-vo="lag"]');if(lg)lg.onchange=()=>{OPT.vidAutoLag=+lg.value;saveOpt()};
  on("help",()=>{vidHelp((VID.wait.lvl||0)+1);vidSched()});on("skip",vidSkip);
- on("undo",()=>{const c=VID.recLast||VID.v.cues[VID.v.cues.length-1];if(!c)return;if(c.ws.length>1&&VID.recLast)c.ws.pop();else{VID.v.cues=VID.v.cues.filter(x=>x!==c);VID.recN=Math.max(0,VID.recN-1);VID.recLast=null}VID.cues=VID.v.cues.slice();savePlans();drawVid()});
- on("recdone",()=>{const p=VID.p,vi=p.versions.indexOf(VID.v);RUN=null;vidClose();drawRun();openPlans(p.id);PL.vi=Math.max(0,vi);drawPlans();toast(`Saved the cues. Drag dots on the timeline or change times here to fine-tune.`)});
+ on("undo",()=>{if(VID.au){const c=VID.au.last;if(!c)return;VID.v.cues=VID.v.cues.filter(x=>x!==c);VID.au.n=Math.max(0,VID.au.n-1);VID.au.last=null;VID.cues=VID.v.cues.slice();savePlans();drawVid();return}const c=VID.recLast||VID.v.cues[VID.v.cues.length-1];if(!c)return;if(c.ws.length>1&&VID.recLast)c.ws.pop();else{VID.v.cues=VID.v.cues.filter(x=>x!==c);VID.recN=Math.max(0,VID.recN-1);VID.recLast=null}VID.cues=VID.v.cues.slice();savePlans();drawVid()});
+ on("recdone",()=>{VID_LASTAUTO=VID.mode==="auto";const p=VID.p,vi=p.versions.indexOf(VID.v);RUN=null;vidClose();drawRun();openPlans(p.id);PL.vi=Math.max(0,vi);drawPlans();toast(VID_LASTAUTO?`Added auto cues as suggestions. Keep all, or delete the ones you don't want.`:`Saved the cues. Drag dots on the timeline or change times here to fine-tune.`)});
  on("opts",()=>{VID.opts=!VID.opts;drawVid()});
  on("sm",()=>{OPT.vidSize=Math.max(0,(OPT.vidSize??1)-1);saveOpt();vidSize()});on("lg",()=>{OPT.vidSize=Math.min(3,(OPT.vidSize??1)+1);saveOpt();vidSize()});
  const hs=el.querySelector('[data-vo="help"]');if(hs)hs.onchange=()=>{OPT.vidHelp=hs.value;saveOpt()};
@@ -818,10 +851,11 @@ function vidSection(p,v,IX){const vd=v.vid,cs=(v.cues||[]).slice().sort((a,b)=>a
  const miss=new Set();cs.forEach(c=>c.ws.forEach(w=>{if(!vPath(w,boardOf(v),IX,v))miss.add(w)}));
  return `<section class="plsec plvid"><h3>Read-aloud video</h3>
   <p class="plboard"><b contenteditable="true" spellcheck="true" data-v="vname">${esc(vidName(vd))}</b> <small>${vidWhere(vd)}${dur?` · ${fmtT(dur)}`:""} · ${cs.length} cue${cs.length===1?"":"s"}</small></p>
-  <div class="row"><button class="btn sm" data-v="prev">${VPV&&VPV.pid===p.id?"Close preview":"Preview"}</button><button class="btn sm y" data-v="rec">Record cues on the board</button>
+  <div class="row"><button class="btn sm" data-v="prev">${VPV&&VPV.pid===p.id?"Close preview":"Preview"}</button><button class="btn sm y" data-v="rec">Record cues on the board</button><button class="btn sm y" data-v="auto">Auto cues</button>
    <button class="btn sm" data-v="runm">Run: Model</button><button class="btn sm" data-v="runt">Run: Your turn</button><span class="lsSp"></span><button class="btn sm" data-v="vdel">Remove video</button></div>
   ${dur?`<div class="vtl" id="vtl" aria-label="Timeline. Drag a dot to move a cue. Tap to jump there."><div class="vtlph" id="vtlph"></div>${cs.map(c=>`<button class="vdot ${c.sug?"sug":""}" data-dot="${c.id}" style="left:${Math.min(100,c.t/dur*100)}%" title="${fmtT(c.t)} ${esc(c.ws.join(" "))}" aria-label="Cue at ${fmtT(c.t)}: ${esc(c.ws.join(" "))}"></button>`).join("")}</div>
    <div class="vtlx"><span>0:00</span><span>${fmtT(dur)}</span></div>`:`<p class="note">Play the preview once and a timeline shows here.</p>`}
+  ${autoPanel(v,IX)}
   ${miss.size?`<p class="note rverr">Not on this board: ${[...miss].map(esc).join(", ")}. Add them to the board or the extra buttons, or change the cue.</p>`:""}
   <div class="vcues" id="vcues">${cs.length?cs.map(c=>`<div class="vcrow ${c.sug?"sug":""}" data-cid="${c.id}">
     <button class="btn sm vplay" data-cplay="${c.id}" aria-label="Play from ${fmtT(c.t)}">▶</button>
@@ -837,6 +871,15 @@ function vidSection(p,v,IX){const vd=v.vid,cs=(v.cues||[]).slice().sort((a,b)=>a
   <p class="note" id="vmsg" role="status"></p>
   ${(v.runs||[]).length?`<h3>Story time data</h3><div class="vruns">${v.runs.slice(0,12).map((r,i)=>`<div class="vrun"><b>${esc(new Date(r.d).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</b><span>${runSum(r)}${r.wrong?` · ${r.wrong} other tap${r.wrong>1?"s":""}`:""}</span><button class="plx" data-rundel="${i}" aria-label="Remove this result">×</button></div>`).join("")}</div>`:""}</section>`}
 
+/* which words Auto cues listens for (saved with the version) */
+function allWords(v){const bd=boardOf(v),out=[],seen=new Set(),add=(w,k,f)=>{const n=norm(w);if(!n||seen.has(n))return;seen.add(n);out.push({w,k,f})};
+ (bd.pages.core||[]).forEach(k=>{if(k&&!k.f)add(k.w,k,"")});Object.keys(bd.pages).filter(id=>id!=="core").forEach(id=>(bd.pages[id]||[]).forEach(k=>{if(k&&!k.f)add(k.w,k,folderNameOf(bd,id))}));
+ (v.words||[]).forEach(x=>add(x.w,{w:x.w,p:x.p||symFor(x.w,drawPlans)||"",c:x.c||"misc"},"Extra buttons"));return out}
+const folderNameOf=(bd,id)=>{const k=(bd.pages.core||[]).find(k=>k&&k.f===id);return k?k.w:id};
+function autoPanel(v,IX){const a=v.auto||{},which=a.which||"l1";
+ return `<div class="vauto"><label class="note"><b>Auto cues catch</b> <select data-v="awhich">${AUTOW.map(([k,l])=>`<option value="${k}" ${which===k?"selected":""}>${l}</option>`).join("")}</select></label>
+  ${which==="pick"?`<p class="note">Tap the words to catch. ${(a.pick||[]).length} picked.</p><div class="vpick">${allWords(v).map(x=>{const on=(a.pick||[]).some(y=>norm(y)===norm(x.w));
+   return `<button class="ccw sm ${on?"on":""} vpk" data-pick="${esc(x.w)}" style="${on?keyStyle(x.k.c):""}" aria-pressed="${on}" title="${esc(x.f||"Main board")}">${PIC(x.k.p)}<span>${esc(x.w)}</span></button>`}).join("")}</div>`:""}</div>`}
 function vidWire(box,p,v,IX){const on=(sel,fn)=>box.querySelectorAll(sel).forEach(fn),one=s=>box.querySelector(`[data-v="${s}"]`),m=t=>{const e=box.querySelector("#vmsg");if(e)e.textContent=t};
  const lf=one("link");if(lf)lf.onsubmit=e=>{e.preventDefault();const u=lf.querySelector("input").value.trim(),id=vytId(u);if(!id){m("That doesn't look like a YouTube link. Copy it from the Share button on the video.");return}
   v.vid={yt:id,name:"",dur:0};if(!v.cues)v.cues=[];savePlans();drawPlans();vidPreview(p,v,true)};
@@ -848,6 +891,9 @@ function vidWire(box,p,v,IX){const on=(sel,fn)=>box.querySelectorAll(sel).forEac
  const vn=one("vname");if(vn){vn.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();vn.blur()}};vn.onblur=()=>{v.vid.name=vn.textContent.trim();savePlans();drawPlans()}}
  one("prev").onclick=()=>{VPV&&VPV.pid===p.id?vidPreviewClose():vidPreview(p,v,true)};
  one("rec").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"rec")};
+ one("auto").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"auto")};
+ one("awhich").onchange=e=>{v.auto=Object.assign(v.auto||{},{which:e.target.value});savePlans();drawPlans()};
+ on("[data-pick]",b=>b.onclick=()=>{const w=b.dataset.pick;v.auto=v.auto||{};v.auto.pick=v.auto.pick||[];const i=v.auto.pick.findIndex(y=>norm(y)===norm(w));if(i>=0)v.auto.pick.splice(i,1);else v.auto.pick.push(w);savePlans();drawPlans()});
  one("runm").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"model")};
  one("runt").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"turn")};
  one("vdel").onclick=()=>{const old=v.vid,oc=v.cues;vidPreviewClose();v.vid=null;savePlans();drawPlans();toast("Removed the video. Its cues are kept in case you add it back.",()=>{v.vid=old;v.cues=oc;savePlans();drawPlans()})};

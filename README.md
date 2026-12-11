@@ -24,6 +24,7 @@ Core-word communication boards: words stay in the same spots, levels add more, a
 - Edit in place: tap text to change it, drag the dotted handles to reorder, × removes with Undo. Everything saves as you go.
 - **Read-aloud video**: add a YouTube link (or a video file kept on this device) to any version, then add cues: a time in the video plus the words to light up.
   - **Record cues on the board**: play the video and tap the words on the board as you hear them. Taps close together become one cue.
+  - **Auto cues**: play the video with the sound up and the site listens through the mic. When it hears a board word, it adds a suggested cue. Choose what it catches: every board word, level 1 words + extra buttons, folder words + extra buttons, or only words you pick. Needs Chrome or Safari and the microphone.
   - **Paste a transcript**: copy YouTube's "Show transcript" (or an .srt / .vtt captions file) and board words in each line become suggested cues. Keep the ones you want.
   - Fine-tune by dragging dots on the timeline, tapping a time to type a new one, or the − / + half-second nudges. Tap the words in a cue to change them.
   - Cues keep words, not spots. If a word is in a folder, the cue lights up the folder first, then the word inside it (the real motor plan).
