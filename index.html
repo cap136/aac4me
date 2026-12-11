@@ -125,6 +125,17 @@ label.f{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:13p
 .rvph,.rvph iframe,.rvph video{width:100%;height:100%;display:block;border:0}
 .key.vcue,.runw.vcue,#home.vcue{outline:6px solid #ff5a1f;outline-offset:2px;animation:cpulse .8s ease-in-out infinite;z-index:2;position:relative}
 .plvid{grid-column:1/-1}
+.vshow{display:flex;flex-direction:column;gap:4px}.vtog{opacity:.5;text-decoration:line-through}.vtog.on{opacity:1;text-decoration:none;background:#dff7e8}
+.pdfpages{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}.pdfpg{display:flex;gap:8px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:4px;background:#fff}.pdfpg img{width:70px;border:1px solid var(--line);border-radius:4px;flex:none}.pdfpg p{margin:2px 0;font-size:13px}
+.pdfwords{display:flex;flex-wrap:wrap;gap:4px;--ccs:30px;max-height:240px;overflow:auto}.pdfwords small{font-size:10px;color:var(--mute)}
+.aacp h2 small{font-size:11pt;color:#666}.aacrow{display:flex;gap:5mm;align-items:flex-start}.aacimg{width:58mm;border:.4mm solid #ccc;border-radius:2mm;flex:none}
+.aactext{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.5mm 1.2mm;flex:1}
+.aw{display:inline-flex;flex-direction:column;align-items:center;padding:.8mm 1mm;border:.6mm solid transparent;border-radius:2mm;font:800 12pt Nunito,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.aw.on{border-color:var(--kc);background:var(--kb)}.aw .tdpic{width:var(--aw);height:var(--aw);object-fit:contain}.aw .tdpic-emoji{font-size:calc(var(--aw)*.8);line-height:1.1}.awn{display:block;height:var(--aw)}
+.aacstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(17mm,1fr));gap:1mm;margin-top:5mm;border-top:.5mm dashed #aaa;padding-top:3mm}
+.aacstrip .pk{font-size:8pt!important;padding:1mm!important;display:flex;flex-direction:column;align-items:center;border:.6mm solid var(--kc);background:var(--kb);border-radius:2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.aacstrip .pk .tdpic{width:9mm!important;height:9mm!important}.aacstrip .pk .tdpic-emoji{font-size:16pt!important}
+.aaccr{font-size:8pt;color:#666}
+
 .cropin{max-width:900px;width:100%}.cropwrap{display:flex;flex-wrap:wrap;gap:12px}.cropstage{flex:1 1 300px;max-width:460px}.cropstage canvas{width:100%;aspect-ratio:1;border:3px solid var(--ink);border-radius:12px;touch-action:none;cursor:grab;background:#fff}
 .cropside{flex:1 1 220px;display:flex;flex-direction:column;gap:8px}.cropside select{width:100%}
 .vsnap,.plimg{padding:0;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;flex:none;position:relative;overflow:hidden}.vsnap img{display:block;width:72px;height:40px;object-fit:cover}
@@ -552,7 +563,7 @@ function closePlans(){vidPreviewClose();if(PL.box){PL.box.remove();PL.box=null}s
 function drawPlans(){const box=PL.box;if(!box)return;const fs=document.activeElement&&box.contains(document.activeElement)&&document.activeElement.isContentEditable;if(fs)return;
  if(PL.view==="edit"&&plan())return drawEditor(box);PL.view="list";
  const q=PL.q.toLowerCase(),list=PLANS.filter(p=>(!PL.kind||p.kind===PL.kind)&&(!q||p.title.toLowerCase().includes(q)||p.versions.some(v=>v.lines.some(l=>l.t.toLowerCase().includes(q)))));
- box.innerHTML=`<div class="plbar"><b class="plT">Stories &amp; lessons</b><span class="lsSp"></span>${KINDS.map(k=>`<button class="btn sm" data-new="${k}">+ New ${k.toLowerCase()}</button>`).join("")}<button class="btn sm syncBtn">${window.aacSync?aacSync.label():"Sync"}</button><button class="btn sm" data-a="x">Close</button></div>
+ box.innerHTML=`<div class="plbar"><b class="plT">Stories &amp; lessons</b><span class="lsSp"></span>${KINDS.map(k=>`<button class="btn sm" data-new="${k}">+ New ${k.toLowerCase()}</button>`).join("")}<button class="btn sm y" data-pdf>+ From a PDF</button><button class="btn sm syncBtn">${window.aacSync?aacSync.label():"Sync"}</button><button class="btn sm" data-a="x">Close</button></div>
  <div class="plbar"><input type="search" id="plq" placeholder="Search titles and words" value="${esc(PL.q)}" aria-label="Search"><select id="plk" aria-label="Show"><option value="">All kinds</option>${KINDS.map(k=>`<option ${PL.kind===k?"selected":""}>${k}</option>`).join("")}</select></div>
  <div class="plcards">${list.length?list.map(p=>{const v=p.versions[p.cur||0]||p.versions[0],n=v.lines.filter(l=>l.t.trim()).length,rec=v.lines.filter(l=>l.r).length;
   return `<div class="plc" data-id="${p.id}"><span class="plkind">${esc(p.kind)}</span><b class="pltitle" contenteditable="true" spellcheck="true" data-ren="${p.id}">${esc(p.title)}</b>
@@ -560,6 +571,7 @@ function drawPlans(){const box=PL.box;if(!box)return;const fs=document.activeEle
    <div class="row"><button class="btn sm y" data-run="${p.id}">Run</button><button class="btn sm" data-ed="${p.id}">Edit</button><button class="btn sm" data-dup="${p.id}">Copy</button><button class="plx" data-del="${p.id}" aria-label="Remove ${esc(p.title)}">×</button></div></div>`}).join("")
   :`<p class="lsEmpty">${PLANS.length?"Nothing matches.":"Plan stories, lessons and activities ahead of time. Each one can have different versions, a board from your library, extra buttons, and lines you read or record."}</p>`}</div>`;
  box.querySelector('[data-a="x"]').onclick=closePlans;
+ box.querySelectorAll("[data-pdf]").forEach(b=>b.onclick=()=>openPdf());
  box.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>{const p={id:uid(),title:"New "+b.dataset.new.toLowerCase(),kind:b.dataset.new,versions:[newVer()],cur:0};p.versions[0].board=deep(B);PLANS.unshift(p);savePlans();openPlans(p.id)});
  const qi=box.querySelector("#plq");qi.oninput=()=>{PL.q=qi.value;drawPlans();const n=PL.box.querySelector("#plq");n.focus();n.setSelectionRange(n.value.length,n.value.length)};
  box.querySelector("#plk").onchange=e=>{PL.kind=e.target.value;drawPlans()};
@@ -584,6 +596,7 @@ function drawEditor(box){const p=plan();if(PL.vi>=p.versions.length)PL.vi=0;cons
   <div class="pllines" id="pllines">${v.lines.map((l,i)=>`<div class="pll" data-id="${l.id}"><span class="grip" aria-hidden="true">⋮⋮</span><b class="pln">${i+1}</b>
    ${l.p?`<button class="plimg" data-limg="${l.id}" title="Make a button from this page" aria-label="Make a button from this page's picture"><img src="${esc(l.p)}" alt="">${l.vt!=null?`<span>${fmtT(l.vt)}</span>`:""}</button>`:""}<div class="plbody"><div class="pltext" contenteditable="true" spellcheck="true" data-lid="${l.id}" data-ph="Type a ${lw==="Pages"?"page":lw==="Steps"?"step":"line"}…">${esc(l.t)}</div><div class="plpics">${l.t.trim()?picRow(l.t,IX,"ccw sm"):""}</div></div>
    <div class="plbtns">${REC2&&REC2.l===l?`<button class="btn sm rec" data-stop="${l.id}">Stop (${dur(REC2.sec)})</button>`:`<button class="btn sm" data-rec="${l.id}">${l.r?"Record again":"Record"}</button>`}${l.t.trim()||l.r?`<button class="btn sm" data-play="${l.id}">Play</button>`:""}${l.r?`<button class="btn sm" data-rdel="${l.id}">Delete recording</button>`:""}<button class="plx" data-ldel="${l.id}" aria-label="Remove line ${i+1}">×</button></div></div>`).join("")}</div>
+  <div class="row"><button class="btn sm" data-a="pdfadd">Add pages from a PDF</button><button class="btn sm" data-a="praac">Print the AAC version</button></div>
   <div class="row"><button class="btn sm" data-a="ladd">+ Add ${lw==="Pages"?"page":lw==="Steps"?"step":"line"}</button><button class="btn sm" data-a="paste">${PL.paste?"Hide paste box":"Paste a whole "+p.kind.toLowerCase()}</button></div>
   ${PL.paste?`<form data-a="pastef"><textarea rows="6" placeholder="Paste or type it here. Each new line becomes its own ${lw==="Pages"?"page":"line"}." aria-label="Paste text"></textarea><div class="row"><button class="btn sm y">Add these lines</button></div></form>`:""}
   <p class="note" id="plmsg" role="status"></p></section>${vidSection(p,v,IX)}</div>`;
@@ -612,6 +625,8 @@ function drawEditor(box){const p=plan();if(PL.vi>=p.versions.length)PL.vi=0;cons
    if(e.key==="Backspace"&&!el.textContent&&v.lines.length>1&&!l.r){e.preventDefault();v.lines.splice(i,1);savePlans();el.blur();drawPlans();focusLine(v.lines[Math.max(0,i-1)].id,true)}}});
  sortable(box.querySelector("#pllines"),".pll",".grip",ids=>{v.lines=reorder(v.lines,ids);savePlans();drawPlans()});
  on("[data-ldel]",b=>b.onclick=()=>{const i=v.lines.findIndex(x=>x.id===b.dataset.ldel),gone=v.lines.splice(i,1)[0];if(!v.lines.length)v.lines.push(newLine());savePlans();drawPlans();toast(`Removed ${lw==="Pages"?"page":"line"} ${i+1}.`,()=>{v.lines.splice(i,0,gone);savePlans();drawPlans()})});
+ box.querySelector('[data-a="pdfadd"]').onclick=()=>openPdf({pid:p.id,vi:PL.vi});
+ box.querySelector('[data-a="praac"]').onclick=()=>printAAC(p,v);
  box.querySelector('[data-a="ladd"]').onclick=()=>{const n=newLine();v.lines.push(n);savePlans();drawPlans();focusLine(n.id)};
  box.querySelector('[data-a="paste"]').onclick=()=>{PL.paste=!PL.paste;drawPlans()};
  const pf=box.querySelector('[data-a="pastef"]');if(pf)pf.onsubmit=e=>{e.preventDefault();const rows=pf.querySelector("textarea").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);if(!rows.length)return;
@@ -669,7 +684,7 @@ function drawRun(){const el=$("#run");if(!el)return;const p=RUN&&PLANS.find(x=>x
   ${hv?"":`<button class="btn sm" data-r="back" ${RUN.li<=0?"disabled":""}>◂ Back</button><span class="runn">${lw==="Pages"?"Page":lw==="Steps"?"Step":"Line"} ${lines.length?RUN.li+1:0} of ${lines.length}</span><button class="btn sm" data-r="next" ${RUN.li>=lines.length-1?"disabled":""}>Next ▸</button>
   <button class="btn sm y" data-r="play" ${l?"":"disabled"}>${l&&l.r?"Play recording":"Read aloud"}</button>
   <label class="note"><input type="checkbox" data-r="auto" ${OPT.runAuto?"checked":""}> Play when I go to the next one</label>`}
-  <button class="btn sm" data-r="edit">Edit</button><button class="btn sm" data-r="x">Done</button></div>
+  ${shows(p,"edit")?`<button class="btn sm" data-r="edit">Edit</button>`:""}<button class="btn sm" data-r="x">Done</button></div>
   ${hv?"":`<div class="runline">${l&&l.p?`<img class="runimg" src="${esc(l.p)}" alt="">`:""}${l&&l.t.trim()?picRow(l.t,RUN.IX,"ccw"):`<span class="note">${l?"(recording only)":"Nothing to show yet. Tap Edit to add lines."}</span>`}</div>`}
   ${v.words.length?`<div class="runwords">${v.words.map(w=>`<button class="ccw on runw" data-w="${w.id}" style="${keyStyle(w.c||"misc")}">${PIC(w.p||symFor(w.w,drawRun)||"")}<span>${esc(w.w)}</span></button>`).join("")}</div>`:""}`;
  const go=d=>{RUN.li+=d;runIX();drawRun();markCaught();if(OPT.runAuto&&lines[RUN.li])playLine(lines[RUN.li])};
@@ -747,8 +762,12 @@ function autoAdd(w,t){const v=VID.v,A=VID.au;t=Math.round(t*10)/10;
 function autoHeard(){const A=VID&&VID.au;if(!A||!A.heard)return `<span class="note">Listening…</span>`;
  return "Heard: "+chop(A.heard,A.IX).slice(-14).map(pc=>autoOK(pc.t,VID.v,B,A.IX)?`<mark>${esc(pc.t)}</mark>`:esc(pc.t)).join(" ")}
 let VID=null,VID_LASTAUTO=false;
+/* what shows while a story runs (saved with the story, so it syncs) */
+const SHOWS=[["model","Model"],["turn","Your turn"],["free","Just watch"],["rec","Record cues"],["auto","Auto cues"],["snap","Make a button"],["opts","Settings"],["size","Smaller / Bigger"],["edit","Edit button"]];
+const shows=(p,k)=>!(p&&p.hide&&p.hide.includes(k));
 async function vidOpen(p,v,mode){vidClose(true);if(!v.cues)v.cues=[];
- VID={p,v,mode:mode||OPT.vidMode||"model",player:null,cues:v.cues.slice().sort((a,b)=>a.t-b.t),ix:0,lastT:0,mt:0,hl:new Set(),hlx:new Set(),wait:null,res:{own:0,light:0,voice:0,skip:0,wrong:0},recN:0,recLast:null,err:"",ended:false};
+ const firstShown=(VMODES.find(([m])=>shows(p,m))||VMODES[0])[0],want=mode||OPT.vidMode||"model";
+ VID={p,v,mode:mode||(shows(p,want)?want:firstShown),player:null,cues:v.cues.slice().sort((a,b)=>a.t-b.t),ix:0,lastT:0,mt:0,hl:new Set(),hlx:new Set(),wait:null,res:{own:0,light:0,voice:0,skip:0,wrong:0},recN:0,recLast:null,err:"",ended:false};
  const el=$("#rvid");el.hidden=false;document.body.classList.add("hv");vidSize();drawVid();
  const me=VID;const pl=await makePlayer($("#rvph"),v.vid,{end:()=>{if(VID===me)vidEnd()},state:()=>{if(VID===me)drawVid()},err:m=>{if(VID===me){VID.err=m;drawVid()}}});
  if(VID!==me){if(pl)pl.destroy();return}VID.player=pl;VID.tm=setInterval(vidTick,150);if(VID.mode==="auto"){autoOn();if(VID.au)VID.au.t0=Date.now()}drawVid()}
@@ -821,10 +840,10 @@ function drawVid(){const el=$("#rvbar");if(!el||!VID)return;const v=VID.v,n=VID.
  else if(VID.mode==="model")say=`<span>Lights up the taps on the board as the words come up${n?"":", once there are cues"}.</span>`;
  else say=`<span>The board works like normal. Nothing lights up.</span>`;
  if(!n&&VID.mode!=="rec"&&VID.mode!=="auto"&&!VID.err)say+=` <span class="note">No cues yet. Pick <b>Record cues</b>, or open Edit to paste a transcript.</span>`;
- el.innerHTML=`<div class="rvmodes" role="group" aria-label="How the video runs">${VMODES.map(([m,l])=>`<button class="btn sm ${VID.mode===m?"y":""}" data-vm="${m}" aria-pressed="${VID.mode===m}">${l}</button>`).join("")}</div>
+ el.innerHTML=`<div class="rvmodes" role="group" aria-label="How the video runs">${VMODES.filter(([m])=>shows(VID.p,m)||VID.mode===m).map(([m,l])=>`<button class="btn sm ${VID.mode===m?"y":""}" data-vm="${m}" aria-pressed="${VID.mode===m}">${l}</button>`).join("")}</div>
   <span class="lsSp"></span>${VID.mode==="rec"&&VID.recN?`<button class="btn sm" data-vv="undo">Undo last cue</button><button class="btn sm y" data-vv="recdone">Done recording</button>`:""}${VID.mode==="auto"?`<button class="btn sm" data-vv="undo">Undo last cue</button><button class="btn sm y" data-vv="recdone">Done</button>`:""}
-  ${VID.mode==="turn"||VID.mode==="model"||VID.mode==="auto"?`<button class="btn sm" data-vv="opts" aria-expanded="${!!VID.opts}">Settings</button>`:""}
-  <button class="btn sm" data-vv="snap">Make a button</button><button class="btn sm" data-vv="sm" aria-label="Smaller video">Smaller</button><button class="btn sm" data-vv="lg" aria-label="Bigger video">Bigger</button>
+  ${(VID.mode==="turn"||VID.mode==="model"||VID.mode==="auto")&&shows(VID.p,"opts")?`<button class="btn sm" data-vv="opts" aria-expanded="${!!VID.opts}">Settings</button>`:""}
+  ${shows(VID.p,"snap")?`<button class="btn sm" data-vv="snap">Make a button</button>`:""}${shows(VID.p,"size")?`<button class="btn sm" data-vv="sm" aria-label="Smaller video">Smaller</button><button class="btn sm" data-vv="lg" aria-label="Bigger video">Bigger</button>`:""}
   <div class="rvsay" role="status">${say}</div>
   ${VID.opts&&VID.mode==="auto"?`<div class="rvopts"><label>Catch <select data-vo="which">${AUTOW.map(([k,l])=>`<option value="${k}" ${((v.auto||{}).which||"l1")===k?"selected":""}>${l}</option>`).join("")}</select></label>
    <label>Timing <select data-vo="lag">${[[0.3,"Hears fast"],[0.7,"Normal"],[1.2,"Hears slow"]].map(([x,l])=>`<option value="${x}" ${(OPT.vidAutoLag??0.7)===x?"selected":""}>${l}</option>`).join("")}</select></label>
@@ -961,6 +980,7 @@ function vidSection(p,v,IX){const vd=v.vid,cs=(v.cues||[]).slice().sort((a,b)=>a
    <button class="btn sm" data-v="cpics">Pictures for cues</button><button class="btn sm" data-v="turns">Find page turns</button><button class="btn sm" data-v="runm">Run: Model</button><button class="btn sm" data-v="runt">Run: Your turn</button><span class="lsSp"></span><button class="btn sm" data-v="vdel">Remove video</button></div>
   ${dur?`<div class="vtl" id="vtl" aria-label="Timeline. Drag a dot to move a cue. Tap to jump there."><div class="vtlph" id="vtlph"></div>${cs.map(c=>`<button class="vdot ${c.sug?"sug":""}" data-dot="${c.id}" style="left:${Math.min(100,c.t/dur*100)}%" title="${fmtT(c.t)} ${esc(c.ws.join(" "))}" aria-label="Cue at ${fmtT(c.t)}: ${esc(c.ws.join(" "))}"></button>`).join("")}</div>
    <div class="vtlx"><span>0:00</span><span>${fmtT(dur)}</span></div>`:`<p class="note">Play the preview once and a timeline shows here.</p>`}
+  ${showPanel(p)}
   ${autoPanel(v,IX)}
   ${miss.size?`<p class="note rverr">Not on this board: ${[...miss].map(esc).join(", ")}. Add them to the board or the extra buttons, or change the cue.</p>`:""}
   <div class="vcues" id="vcues">${cs.length?cs.map(c=>`<div class="vcrow ${c.sug?"sug":""}" data-cid="${c.id}">
@@ -977,6 +997,7 @@ function vidSection(p,v,IX){const vd=v.vid,cs=(v.cues||[]).slice().sort((a,b)=>a
   <p class="note" id="vmsg" role="status"></p>
   ${(v.runs||[]).length?`<h3>Story time data</h3><div class="vruns">${v.runs.slice(0,12).map((r,i)=>`<div class="vrun"><b>${esc(new Date(r.d).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</b><span>${runSum(r)}${r.wrong?` · ${r.wrong} other tap${r.wrong>1?"s":""}`:""}</span><button class="plx" data-rundel="${i}" aria-label="Remove this result">×</button></div>`).join("")}</div>`:""}</section>`}
 
+function showPanel(p){return `<div class="vshow"><span class="note"><b>Show while it runs</b> (tap to turn on or off)</span><div class="row">${SHOWS.map(([k,l])=>{const on=shows(p,k);return `<button class="btn sm vtog ${on?"on":""}" data-show="${k}" aria-pressed="${on}">${l}</button>`}).join("")}<button class="btn sm" data-v="showall">Use these for all stories</button></div></div>`}
 /* which words Auto cues listens for (saved with the version) */
 function allWords(v){const bd=boardOf(v),out=[],seen=new Set(),add=(w,k,f)=>{const n=norm(w);if(!n||seen.has(n))return;seen.add(n);out.push({w,k,f})};
  (bd.pages.core||[]).forEach(k=>{if(k&&!k.f)add(k.w,k,"")});Object.keys(bd.pages).filter(id=>id!=="core").forEach(id=>(bd.pages[id]||[]).forEach(k=>{if(k&&!k.f)add(k.w,k,folderNameOf(bd,id))}));
@@ -1000,6 +1021,9 @@ function vidWire(box,p,v,IX){const on=(sel,fn)=>box.querySelectorAll(sel).forEac
  const say=t=>{const e=PL.box&&PL.box.querySelector("#vmsg");if(e)e.textContent=t};
  one("cpics").onclick=()=>cuePics(p,v,say);one("turns").onclick=()=>pageTurns(p,v,say);
  on("[data-snap]",b=>b.onclick=()=>{const c=cue(b.dataset.snap);cropBox(c.p,{v,kind:p.kind,words:c.ws,prefer:"extra"})});
+ on("[data-show]",b=>b.onclick=()=>{const k=b.dataset.show;p.hide=p.hide||[];const i=p.hide.indexOf(k);
+  if(i>=0)p.hide.splice(i,1);else{if(VMODES.some(([m])=>m===k)&&VMODES.filter(([m])=>shows(p,m)).length<=1){say("Keep at least one way to run it.");return}p.hide.push(k)}savePlans();drawPlans()});
+ one("showall").onclick=()=>{const old=PLANS.map(x=>x.hide);PLANS.forEach(x=>{x.hide=(p.hide||[]).slice()});savePlans();drawPlans();toast(`Every story now shows the same buttons when it runs.`,()=>{PLANS.forEach((x,i)=>x.hide=old[i]);savePlans();drawPlans()})};
  one("auto").onclick=()=>{p.cur=PL.vi;savePlans();runPlan(p,PL.vi,"auto")};
  one("awhich").onchange=e=>{v.auto=Object.assign(v.auto||{},{which:e.target.value});savePlans();drawPlans()};
  on("[data-pick]",b=>b.onclick=()=>{const w=b.dataset.pick;v.auto=v.auto||{};v.auto.pick=v.auto.pick||[];const i=v.auto.pick.findIndex(y=>norm(y)===norm(w));if(i>=0)v.auto.pick.splice(i,1);else v.auto.pick.push(w);savePlans();drawPlans()});
@@ -1062,6 +1086,95 @@ async function vidPreview(p,v,toggle){if(VPV&&VPV.pid===p.id&&VPV.vid===v.vid){i
    const ph=PL.box&&PL.box.querySelector("#vtlph");if(ph&&v.vid.dur)ph.style.left=Math.min(100,t/v.vid.dur*100)+"%"},250)});
  await me.ready;if(PL.box)drawPlans()}
 function vidPreviewClose(){if(!VPV)return;if(!VID)tabCapOff();clearInterval(VPV.tm);if(VPV.player)VPV.player.destroy();VPV.box.remove();VPV=null}
+
+/* ---------- PDF to AAC: read a PDF (text, or scanned pages with OCR) into a story, and print a symbol version ---------- */
+const STOPW=new Set("the a an and or but of to in on at by for with from as is are was were be been being am it its it's this that these those he she they we you i me my your his her their our them him us there here then than so if not no yes do does did have has had will would can could should shall may might must just very too also into out up down over under again once about after before when where who what why how which all any each few more most other some such only own same both said says say one two three oh".split(" "));
+let PDFJS=null;
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("load "+src));document.head.appendChild(s)})}
+async function pdfLib(){if(PDFJS)return PDFJS;if(!window.pdfjsLib)await loadScript("vendor/pdfjs/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc="vendor/pdfjs/pdf.worker.min.js";PDFJS=pdfjsLib;return PDFJS}
+let OCRW=null;
+async function ocrWorker(){if(OCRW)return OCRW;const T=window.AAC_TESS||{};if(!window.Tesseract)await loadScript(T.script||"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+ const o={};if(T.worker)o.workerPath=T.worker;if(T.core)o.corePath=T.core;if(T.lang)o.langPath=T.lang;OCRW=await Tesseract.createWorker("eng",1,o);return OCRW}
+function cleanText(t){return String(t||"").replace(/(\w)-\s*\n\s*(\w)/g,"$1$2").replace(/[ \t]+/g," ").replace(/\s*\n\s*/g," ").replace(/\s+([,.!?;:])/g,"$1").trim()}
+async function readPdf(file,opt,say){const L=await pdfLib(),doc=await L.getDocument({data:await file.arrayBuffer()}).promise,pages=[];
+ for(let n=1;n<=doc.numPages;n++){say(`Reading page ${n} of ${doc.numPages}…`);const pg=await doc.getPage(n),vp1=pg.getViewport({scale:1});
+  const tc=await pg.getTextContent();let text=tc.items.map(it=>it.str+(it.hasEOL?"\n":" ")).join("");text=cleanText(text);
+  const sc=Math.min(2.5,900/vp1.width),vp=pg.getViewport({scale:sc}),c=document.createElement("canvas");c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+  const cx=c.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:cx,viewport:vp}).promise;
+  let ocr=false;if(text.replace(/[^a-z]/gi,"").length<12&&opt.ocr){say(`Reading the words on scanned page ${n} of ${doc.numPages}… (this one is a picture, so it takes longer)`);
+   try{const w=await ocrWorker(),r=await w.recognize(c);text=cleanText(r.data.text);ocr=true}catch(e){say("Couldn't read the scanned page. Check the internet connection; reading scanned pages needs it the first time.");await vsleep(1500)}}
+  const th=toCanvas(c,0,0,c.width,c.height,480);pages.push({n,text,ocr,p:th.toDataURL("image/jpeg",.72)})}
+ return{pages,title:file.name.replace(/\.pdf$/i,"").replace(/[_-]+/g," ").trim()}}
+/* words in the PDF that aren't on the board, most used first */
+function newWords(pages,IX,v){const cnt=new Map(),have=new Set((v.words||[]).map(x=>norm(x.w)));
+ pages.forEach(pg=>chop(pg.text,IX).forEach(pc=>{if(pc.hit)return;const w=pc.t;if(w.length<3||/\d/.test(w)||STOPW.has(w)||have.has(w))return;cnt.set(w,(cnt.get(w)||0)+1)}));
+ return [...cnt.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,40).map(([w,n])=>({w,n}))}
+
+/* the PDF box: pick a file, read it, choose extra buttons, make the story (and print) */
+function openPdf(target){const d=document.createElement("div");d.className="plmod";d.setAttribute("role","dialog");d.setAttribute("aria-label","PDF to AAC");document.body.appendChild(d);
+ const st={opt:{ocr:OPT.pdfOcr!==false},res:null,pick:new Set(),busy:false};const close=()=>{if(!st.busy)d.remove()};
+ const tp=target&&PLANS.find(x=>x.id===target.pid),tv=tp&&tp.versions[target.vi];
+ function draw(){const r=st.res;
+  d.innerHTML=`<div class="plmodin"><div class="plbar"><b class="plT">PDF to AAC</b><span class="lsSp"></span><button class="btn sm" data-x>Close</button></div>
+  ${!r?`<p class="note">Pick a PDF of a story, lesson or worksheet. Each page becomes a ${tp?"page in "+esc(tp.title):"page in a new story"}, with a picture of the page and its words in pictures. Words that aren't on the board can become extra buttons.</p>
+   <label class="chk"><input type="checkbox" data-ocr ${st.opt.ocr?"checked":""}> Read scanned pages too (pages that are just a picture). Slower, and you may need to fix a few words.</label>
+   <div class="row"><label class="btn sm y" style="display:inline-flex;align-items:center">Pick a PDF<input type="file" accept="application/pdf,.pdf" hidden data-file></label></div>
+   <p class="note" data-m role="status"></p>`
+  :`<p class="note">${r.pages.length} page${r.pages.length>1?"s":""} read${r.pages.some(p=>p.ocr)?` · ${r.pages.filter(p=>p.ocr).length} scanned (check those words)`:""}. You can change any page's words after.</p>
+   ${tp?"":`<label class="f">Title<input type="text" data-title value="${esc(r.title)}"></label>`}
+   <div class="pdfpages">${r.pages.map(pg=>`<div class="pdfpg"><img src="${pg.p}" alt="Page ${pg.n}"><div><b>Page ${pg.n}${pg.ocr?" (scanned)":""}</b><p>${esc(pg.text.slice(0,220))||`<span class="note">No words found</span>`}${pg.text.length>220?"…":""}</p></div></div>`).join("")}</div>
+   <h3>Extra buttons</h3><p class="note">Words in the PDF that aren't on the board, most used first. Tap to add or remove. ${st.pick.size} picked.</p>
+   <div class="pdfwords">${r.words.length?r.words.map(x=>`<button class="ccw sm vpk ${st.pick.has(x.w)?"on":""}" data-pw="${esc(x.w)}" aria-pressed="${st.pick.has(x.w)}">${PIC(symFor(x.w,draw)||"")}<span>${esc(x.w)}</span><small>${x.n}×</small></button>`).join(""):`<span class="note">Every word is already on the board.</span>`}</div>
+   <div class="row"><button class="btn sm y" data-make>${tp?"Add these pages":"Make the story"}</button><button class="btn sm" data-makep>${tp?"Add and print the AAC version":"Make it and print the AAC version"}</button><button class="btn sm" data-again>Pick a different PDF</button></div>`}</div>`;
+  d.querySelector("[data-x]").onclick=close;d.onclick=e=>{if(e.target===d)close()};
+  const oc=d.querySelector("[data-ocr]");if(oc)oc.onchange=()=>{st.opt.ocr=oc.checked;OPT.pdfOcr=oc.checked;saveOpt()};
+  const fi=d.querySelector("[data-file]");if(fi)fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const m=d.querySelector("[data-m]"),say=t=>{if(m)m.textContent=t};st.busy=true;
+   try{const out=await readPdf(f,st.opt,say),v=tv||{words:[],board:deep(B)},keep=B;B=boardOf(v);const IX=boardIndex();B=keep;out.words=newWords(out.pages,IX,v);
+    out.words.filter(x=>x.n>=2).slice(0,12).forEach(x=>st.pick.add(x.w));st.res=out}
+   catch(e){say("That file didn't open as a PDF. If it has a password, open it and save a copy without one.")}st.busy=false;if(st.res)draw()};
+  d.querySelectorAll("[data-pw]").forEach(b=>b.onclick=()=>{const w=b.dataset.pw;st.pick.has(w)?st.pick.delete(w):st.pick.add(w);draw()});
+  const ag=d.querySelector("[data-again]");if(ag)ag.onclick=()=>{st.res=null;st.pick=new Set();draw()};
+  const mk=pr=>{const r=st.res;let p=tp,v=tv;
+   if(!p){const ti=d.querySelector("[data-title]");p={id:uid(),title:(ti&&ti.value.trim())||r.title||"New story",kind:"Story",versions:[newVer()],cur:0};v=p.versions[0];v.board=deep(B);v.lines=[];PLANS.unshift(p)}
+   else if(v.lines.length===1&&!v.lines[0].t.trim()&&!v.lines[0].r&&!v.lines[0].p)v.lines=[];
+   r.pages.forEach(pg=>v.lines.push({id:uid(),t:pg.text,r:"",p:pg.p,pdf:pg.n}));
+   [...st.pick].forEach(w=>{if(!v.words.some(x=>norm(x.w)===norm(w)))v.words.push({id:uid(),w,p:"",c:"noun"})});
+   savePlans();d.remove();openPlans(p.id);PL.vi=p.versions.indexOf(v);p.cur=PL.vi;drawPlans();toast(`Added ${r.pages.length} page${r.pages.length>1?"s":""} from the PDF.`);if(pr)printAAC(p,v)};
+  const m1=d.querySelector("[data-make]");if(m1)m1.onclick=()=>mk(false);const m2=d.querySelector("[data-makep]");if(m2)m2.onclick=()=>mk(true)}
+ draw()}
+
+/* printable AAC version: every page's words with a picture over each word, plus the page picture and a core board strip */
+function printAAC(p,v){const d=document.createElement("div");d.className="plmod";d.setAttribute("role","dialog");d.setAttribute("aria-label","Print the AAC version");document.body.appendChild(d);
+ const o=Object.assign({syms:"all",img:true,strip:true,size:1},OPT.prAAC||{});
+ d.innerHTML=`<div class="plmodin"><div class="plbar"><b class="plT">Print the AAC version</b><span class="lsSp"></span><button class="btn sm" data-x>Close</button></div>
+  <p class="note">Each ${esc(linesWord(p.kind).toLowerCase().replace(/s$/,""))} prints with a picture over each word. Board words use your board's pictures and colors. To save it as a PDF, choose Save as PDF in the print box.</p>
+  <label class="f">Pictures over<select data-o="syms"><option value="all" ${o.syms==="all"?"selected":""}>Every word</option><option value="board" ${o.syms==="board"?"selected":""}>Board words and extra buttons only</option></select></label>
+  <label class="f">Size<select data-o="size">${["Small","Medium","Large"].map((l,i)=>`<option value="${i}" ${o.size==i?"selected":""}>${l}</option>`).join("")}</select></label>
+  <label class="chk"><input type="checkbox" data-o="img" ${o.img?"checked":""}> Show the picture of each page</label>
+  <label class="chk"><input type="checkbox" data-o="strip" ${o.strip?"checked":""}> Core board strip at the bottom of each page</label>
+  <p class="note" data-m role="status"></p><div class="row"><button class="btn sm y" data-go>Print</button></div></div>`;
+ const close=()=>d.remove();d.querySelector("[data-x]").onclick=close;d.onclick=e=>{if(e.target===d)close()};
+ d.querySelector("[data-go]").onclick=async()=>{d.querySelectorAll("[data-o]").forEach(el=>{const k=el.dataset.o;o[k]=el.type==="checkbox"?el.checked:k==="size"?+el.value:el.value});OPT.prAAC=o;saveOpt();
+  const m=d.querySelector("[data-m]");m.textContent="Getting pictures ready…";await buildAAC(p,v,o,t=>m.textContent=t);close();setTimeout(()=>window.print(),100)}}
+const symWait=w=>new Promise(res=>{const u=symFor(w,()=>res(SYMC.get(w)||""));if(u!==null)res(u||"");setTimeout(()=>res(SYMC.get(w)||""),8000)});
+async function buildAAC(p,v,o,say){const keep=B;B=boardOf(v);const IX=boardIndex(),bd=B;B=keep;
+ const xw=new Map((v.words||[]).map(x=>[norm(x.w),x])),lines=v.lines.filter(l=>l.t.trim()||l.p);
+ /* split into display words, matching board phrases first */
+ const toks=t=>{const raw=t.split(/\s+/).filter(Boolean),nm=raw.map(norm),out=[];
+  for(let i=0;i<raw.length;){let n=Math.min(IX.longest,raw.length-i),hit=null;
+   for(;n>=1;n--){const ph=nm.slice(i,i+n).join(" ");if(!ph)continue;if(n>1&&IX.map.has(ph)){hit=IX.map.get(ph)[0].k;break}if(n===1){const c=chop(ph,IX)[0];hit=c&&c.hit?c.hit[0].k:null;break}}
+   n=Math.max(1,n);out.push({show:raw.slice(i,i+n).join(" "),key:nm.slice(i,i+n).join(" "),k:hit,x:!hit&&xw.get(nm[i])});i+=n}return out};
+ const all=lines.map(l=>toks(l.t));const need=new Set();
+ all.flat().forEach(t=>{if(!t.k&&t.key&&(o.syms==="all"||t.x)&&!(t.x&&t.x.p))need.add(t.key)});
+ const list=[...need];let done=0;await Promise.all(Array.from({length:6},async()=>{while(list.length){const w=list.shift();await symWait(w);done++;say(`Getting pictures ready… ${done} of ${need.size}`)}}));
+ const mm=[10,14,20][o.size],cell=t=>{const k=t.k,pic=k?k.p:t.x&&t.x.p?t.x.p:(o.syms==="all"||t.x)?SYMC.get(t.key)||"":"";
+  return `<span class="aw ${k?"on":""}" style="${k?keyStyle(k.c):t.x?keyStyle(t.x.c||"misc"):""}">${pic?PIC(pic):`<span class="awn"></span>`}<span>${esc(t.show)}</span></span>`};
+ const core=(bd.pages.core||[]).filter(k=>k&&(k.l||1)<=(bd.level||3)).slice(0,bd.cols*2);
+ const strip=o.strip?`<div class="aacstrip">${core.map(k=>`<span class="pk" style="${keyStyle(k.c)}">${PIC(k.p)}<span>${esc(k.w)}</span></span>`).join("")}</div>`:"";
+ $("#printArea").innerHTML=lines.map((l,i)=>`<div class="pp aacp" style="--aw:${mm}mm"><h2>${esc(p.title)}<small> · ${i+1} of ${lines.length}</small></h2>
+  <div class="aacrow">${o.img&&l.p?`<img class="aacimg" src="${l.p}" alt="">`:""}<div class="aactext">${all[i].map(cell).join("")}</div></div>${strip}</div>`).join("")
+  +`<p class="aaccr">Picture symbols by Sergio Palao, ARASAAC (arasaac.org), CC BY-NC-SA.</p>`;
+ say("Almost ready…");await Promise.all([...$("#printArea").querySelectorAll("img")].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,8000)})))}
 
 addEventListener("resize",()=>{});
 drawGrid();drawStrip();preloadRecs();

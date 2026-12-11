@@ -32,6 +32,9 @@ Core-word communication boards: words stay in the same spots, levels add more, a
   - Cues keep words, not spots. If a word is in a folder, the cue lights up the folder first, then the word inside it (the real motor plan).
   - Run modes: **Model** lights up the taps as the video plays and builds the message; **Your turn** pauses at each cue and waits for the tap, then lights it up after a wait (or right away), then says it; **Just watch**; **Record cues**.
   - Your turn results (on their own, with light-up help, with light-up + voice, skipped) save under **Story time data** in the editor and sync with the plan.
+- **Show while it runs**: in the editor's Read-aloud video box, tap to turn each run mode (Model, Your turn, Just watch, Record cues, Auto cues) and button (Make a button, Settings, Smaller / Bigger, Edit) on or off for that story. **Use these for all stories** copies the choice to every story. Saved with the story, so it syncs.
+- **PDF to AAC**: **+ From a PDF** (Stories & lessons) or **Add pages from a PDF** (in a story) reads each PDF page into a page with a picture of it and its words. Scanned pages are read with OCR (Tesseract, loaded the first time it's needed; needs the internet). Words not on the board are suggested as extra buttons.
+- **Print the AAC version**: prints every page with a picture over each word (board words use the board's pictures and colors), the page picture, and a core board strip. Choose Save as PDF in the print box to keep a PDF.
 - Plans and recordings are kept in this browser. Turn on **Sync** (below) to keep them the same on every device.
 
 **Sync** (button at the top): keeps Stories & lessons and your saved boards (My shelf) the same on every device, through a Google Sheet in your own Drive. Recorded voices go to a private Drive folder. Your own photos on buttons stay on the device where you added them. One-time setup: [sync/SETUP.md](sync/SETUP.md).
@@ -42,6 +45,8 @@ Starter core word boards (on the shelf):
 - **100 Core Words (AAC Language Lab)**: AAC Language Lab's 100 high frequency core words. Level 1 shows the words that are also Universal Core.
 
 Listen and Catch words need Chrome, Edge or Safari, and permission to use the microphone.
+
+PDF reading uses PDF.js (Mozilla, Apache 2.0, in vendor/pdfjs). Scanned pages use Tesseract.js (Apache 2.0) from jsDelivr.
 
 Picture symbols by Sergio Palao, ARASAAC (arasaac.org), CC BY-NC-SA.
 
